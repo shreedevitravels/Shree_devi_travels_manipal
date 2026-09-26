@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHREE DEVI TRAVELS MANIPAL | Fare Calculator</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    background: #02070b;
+    padding: 20px;
+}
+.section {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, rgba(0,198,255,.12), rgba(3,15,26,.85));
+    border: 1px solid rgba(0,198,255,.35);
+    border-radius: 28px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 35px rgba(0,0,0,.5);
+}
+.section-title {
+    text-align: center;
+    color: #00c6ff;
+    font-size: 26px;
+    margin-top: 0;
+}
+.section-subtitle {
+    text-align: center;
+    color: #ddd;
+    font-size: 13.5px;
+    margin-bottom: 25px;
+}
+.input-box {
+    margin: 15px 0;
+}
+.input-box label {
+    display: block;
+    font-size: 13px;
+    color: #ddd;
+    margin-bottom: 6px;
+}
+.input-box input, .input-box select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.07);
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+.input-box input:focus, .input-box select:focus {
+    border-color: #00c6ff;
+    background: rgba(0,198,255,0.1);
+}
+.main-btn, .whatsapp-book-btn {
+    width: 100%;
+    padding: 15px;
+    border: 0;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+.main-btn {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    box-shadow: 0 6px 20px rgba(0,114,255,.4);
+}
+.whatsapp-book-btn {
+    background: linear-gradient(45deg, #20c66b, #25d366);
+    box-shadow: 0 6px 20px rgba(37,211,102,.4);
+    display: none;
+    margin-top: 15px;
+}
+.main-btn:hover, .whatsapp-book-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* Slide-down and Fade Animation for Result Box */
+#fareResultBox {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.5s ease-out, opacity 0.4s ease-out, margin-top 0.4s ease-out;
+    margin-top: 0;
+    padding: 0 15px;
+    background: rgba(0,198,255,0.1);
+    border: 1px solid rgba(0,198,255,0);
+    border-radius: 18px;
+    text-align: center;
+}
+
+#fareResultBox.show {
+    max-height: 350px;
+    opacity: 1;
+    margin-top: 20px;
+    padding: 20px 15px;
+    border-color: #00c6ff;
+}
+
+/* Professional Toast Popup Style */
+#toastPopup {
+    position: fixed;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 75, 75, 0.95);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    z-index: 9999;
+    transition: top 0.4s ease-in-out;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+#toastPopup.show {
+    top: 20px;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #00c6ff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<!-- Professional Toast Popup Notification -->
+<div id="toastPopup">Please fill out all fields correctly!</div>
+
+<section class="section">
+    <h2 class="section-title">🧮 Cab Fare Calculator</h2>
+    <p class="section-subtitle">Calculate fare for your trip & book instantly.</p>
+
+    <div class="input-box">
+        <label>📍 Pickup Location</label>
+        <input type="text" id="calcPickup" placeholder="Enter pickup place (e.g. Manipal)">
+    </div>
+
+    <div class="input-box">
+        <label>🏁 Drop Location</label>
+        <input type="text" id="calcDrop" placeholder="Enter destination (e.g. Mangalore Airport)">
+    </div>
+
+    <div class="input-box">
+        <label>🔄 Trip Type</label>
+        <select id="calcTripType">
+            <option value="One Way">One Way (Single Side Distance)</option>
+            <option value="Round Trip">Round Trip (Double Distance)</option>
+        </select>
+    </div>
+
+    <div class="input-box">
+        <label>🛣️ Total Distance (in KM)</label>
+        <input type="number" id="calcKm" placeholder="Enter kilometers manually (e.g. 50)" min="1">
+    </div>
+
+    <button class="main-btn" onclick="calculateFare()">Calculate Fare ➔</button>
+
+    <!-- Result Box with Slide Down Animation Effect -->
+    <div id="fareResultBox">
+        <div style="font-size:14px;color:#ddd;" id="tripTypeDisplay">-</div>
+        <div style="font-size:14px;color:#ddd;margin-top:4px;" id="routeDisplay">-</div>
+        <div style="font-size:14px;color:#ddd;margin-top:6px;">Estimated Total Fare:</div>
+        <div id="fareAmountDisplay" style="font-size:26px;font-weight:bold;color:#00c6ff;margin-top:5px;">₹0</div>
+        <div style="font-size:11px;color:#aaa;margin-top:5px;">*Note: Toll and parking charges extra as per actuals.</div>
+
+        <!-- WhatsApp Booking Button -->
+        <button class="whatsapp-book-btn" id="whatsappBtn" onclick="bookViaCalculatorWhatsApp()">
+            <i class="fa-brands fa-whatsapp"></i> Book via WhatsApp 🚀
+        </button>
+    </div>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+</section>
+
+<script>
+var finalCalculatedFare = 0;
+
+function showToast(message) {
+    var toast = document.getElementById("toastPopup");
+    toast.innerText = message;
+    toast.classList.add("show");
+    setTimeout(function() {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+function calculateFare() {
+    var pickup = document.getElementById("calcPickup").value.trim();
+    var drop = document.getElementById("calcDrop").value.trim();
+    var tripType = document.getElementById("calcTripType").value;
+    var km = parseFloat(document.getElementById("calcKm").value);
+    var ratePerKm = 15; 
+
+    var resultBox = document.getElementById("fareResultBox");
+    var display = document.getElementById("fareAmountDisplay");
+    var routeDisplay = document.getElementById("routeDisplay");
+    var tripTypeDisplay = document.getElementById("tripTypeDisplay");
+    var whatsappBtn = document.getElementById("whatsappBtn");
+
+    if (!pickup || !drop || isNaN(km) || km <= 0) {
+        showToast("⚠️ Please enter Pickup, Drop and valid Kilometers!");
+        resultBox.classList.remove("show");
+        whatsappBtn.style.display = "none";
+        return;
+    }
+
+    var effectiveKm = km;
+    if (tripType === "Round Trip") {
+        effectiveKm = km * 2; 
+    }
+
+    finalCalculatedFare = effectiveKm * ratePerKm;
+
+    tripTypeDisplay.innerHTML = `🔄 <b>${tripType}</b> (${effectiveKm} KM total)`;
+    routeDisplay.innerHTML = `📍 <b>${pickup}</b> ➔ <b>${drop}</b>`;
+    display.innerText = "₹ " + finalCalculatedFare.toFixed(2);
+    
+    // Triggers smooth slide-down effect
+    resultBox.classList.add("show");
+    whatsappBtn.style.display = "block";
+}
+
+function bookViaCalculatorWhatsApp() {
+    var pickup = document.getElementById("calcPickup").value.trim();
+    var drop = document.getElementById("calcDrop").value.trim();
+    var tripType = document.getElementById("calcTripType").value;
+    var km = document.getElementById("calcKm").value;
+
+    var msg = `🚖 SHREE DEVI TRAVELS MANIPAL
+━━━━━━━━━━━━━━━━━━
+🚗 CALCULATOR BOOKING REQUEST
+
+📍 Pickup: ${pickup}
+🏁 Drop: ${drop}
+🔄 Trip Type: ${tripType}
+🛣️ Distance: ${km} KM
+💰 Estimated Fare: ₹${finalCalculatedFare.toFixed(2)}
+━━━━━━━━━━━━━━━━━━
+Your Journey, Our Responsibility`;
+
+    window.open("https://wa.me/916362635718?text=" + encodeURIComponent(msg), "_blank");
+}
+</script>
+
+</body>
+</html>

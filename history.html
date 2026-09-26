@@ -1,246 +1,456 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Booking History</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking History | SHREE DEVI TRAVELS MANIPAL</title>
+
+<meta name="description" content="View and manage your previous trip booking requests with SHREE DEVI TRAVELS MANIPAL.">
+<meta name="author" content="SHREE DEVI TRAVELS MANIPAL">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    scroll-behavior:smooth;
+}
+
 body{
     margin:0;
-    font-family: 'Segoe UI', sans-serif;
+    font-family:'Segoe UI', Arial, sans-serif;
     color:white;
-    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-    padding:20px;
-    padding-bottom:80px;
+    background:#02070b;
+    padding:16px 12px 90px;
+    min-height:100vh;
 }
 
-/* TITLE */
-h2{
-    text-align:center;
-    margin-bottom:20px;
+/* BACKGROUND GLOW */
+.bg-glow{
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at 50% 15%, rgba(0, 198, 255, 0.12), rgba(2, 7, 11, 0.96) 75%);
+    z-index:-1;
 }
 
-/* CARD */
-.card{
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(12px);
-    border-radius: 15px;
-    padding: 15px;
-    margin-bottom: 15px;
-    border:1px solid rgba(255,255,255,0.1);
-    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
-    animation: fadeIn 0.4s ease;
+/* NAVBAR */
+.nav-header{
+    max-width:650px;
+    margin:0 auto 20px;
+    padding:14px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(2, 12, 22, 0.85);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(0, 198, 255, 0.3);
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.5);
 }
 
-.card b{
+.nav-back{
     color:#00c6ff;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition:.3s;
 }
 
-/* EMPTY TEXT */
-.empty{
-    text-align:center;
-    margin-top:50px;
-    color:#ccc;
+.nav-back:hover{
+    text-shadow:0 0 10px #00c6ff;
+    transform:translateX(-3px);
+}
+
+.nav-title{
+    font-size:15px;
+    font-weight:900;
+    color:white;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+}
+
+/* CONTAINER */
+#list{
+    max-width:650px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+/* GLASSMORPHISM CARD */
+.card{
+    background:linear-gradient(135deg, rgba(0, 198, 255, 0.08), rgba(2, 15, 28, 0.78));
+    border:1px solid rgba(0, 198, 255, 0.28);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-radius:22px;
+    padding:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.55), 0 0 20px rgba(0, 198, 255, 0.08);
+    animation:fadeIn 0.35s ease forwards;
+    transition:transform .3s ease, border-color .3s ease;
+}
+
+.card:hover{
+    border-color:rgba(0, 198, 255, 0.55);
+    transform:translateY(-3px);
+}
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-bottom:10px;
+    margin-bottom:12px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.card-name{
+    font-size:16px;
+    font-weight:800;
+    color:#00c6ff;
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.card-badge{
+    font-size:10.5px;
+    font-weight:700;
+    padding:4px 9px;
+    border-radius:12px;
+    background:rgba(0, 230, 118, 0.15);
+    color:#00e676;
+    border:1px solid rgba(0, 230, 118, 0.35);
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 12px;
+    font-size:13px;
+    color:#cbd5e1;
+}
+
+.card-row{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.card-label{
+    font-size:10.5px;
+    color:#88a0b0;
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+}
+
+.card-val{
+    color:white;
+    font-weight:600;
+}
+
+.card-full{
+    grid-column:1 / -1;
 }
 
 /* BUTTONS */
+.card-actions{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px dashed rgba(255,255,255,0.1);
+}
+
 .btn{
-    margin-top:10px;
-    padding:8px 12px;
+    flex:1;
+    padding:10px 8px;
     border:none;
-    border-radius:20px;
+    border-radius:16px;
     font-size:12px;
+    font-weight:700;
     cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    transition:.3s;
+}
+
+.btn:active{
+    transform:scale(0.97);
 }
 
 .repeat{
-    background: linear-gradient(45deg,#00c6ff,#0072ff);
+    background:linear-gradient(45deg, #00c6ff, #0072ff);
     color:white;
+    box-shadow:0 3px 12px rgba(0, 114, 255, 0.35);
+}
+
+.repeat:hover{
+    box-shadow:0 0 18px rgba(0, 198, 255, 0.6);
+    transform:translateY(-2px);
 }
 
 .delete{
-    background: linear-gradient(45deg,#ff4d4d,#ff0000);
-    color:white;
+    background:rgba(239, 68, 68, 0.15);
+    border:1px solid rgba(239, 68, 68, 0.4);
+    color:#ff6b6b;
 }
 
-/* BOTTOM MENU */
+.delete:hover{
+    background:linear-gradient(45deg, #ef4444, #dc2626);
+    color:white;
+    border-color:transparent;
+    box-shadow:0 0 15px rgba(239, 68, 68, 0.6);
+    transform:translateY(-2px);
+}
+
+/* EMPTY STATE */
+.empty{
+    background:rgba(255, 255, 255, 0.04);
+    border:1px solid rgba(255, 255, 255, 0.12);
+    padding:45px 20px;
+    border-radius:22px;
+    text-align:center;
+    color:#88a0b0;
+    margin-top:20px;
+}
+
+.empty i{
+    font-size:38px;
+    color:#00c6ff;
+    margin-bottom:12px;
+}
+
+.empty h3{
+    font-size:17px;
+    color:white;
+    margin-bottom:6px;
+}
+
+.empty p{
+    font-size:13px;
+    margin-bottom:18px;
+}
+
+.btn-book-now{
+    display:inline-block;
+    padding:10px 24px;
+    border-radius:20px;
+    background:linear-gradient(45deg, #00c6ff, #0072ff);
+    color:white;
+    font-weight:bold;
+    font-size:12.5px;
+    text-decoration:none;
+    box-shadow:0 4px 15px rgba(0,114,255,0.4);
+}
+
+/* BOTTOM BAR */
 .bottom-bar{
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: #111;
-    display: flex;
-    justify-content: space-around;
-    padding: 8px 0;
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:rgba(2, 10, 18, 0.94);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-top:1px solid rgba(0, 198, 255, 0.25);
+    display:flex;
+    justify-content:space-around;
+    padding:8px 0;
+    z-index:998;
 }
 
 .bottom-bar a{
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    font-size: 13px;
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    font-size:11px;
+    min-width:60px;
+    transition:.3s;
 }
 
-/* ANIMATION */
+.bottom-bar a.active,
+.bottom-bar a:hover{
+    color:#00c6ff;
+    text-shadow:0 0 8px #00c6ff;
+}
+
 @keyframes fadeIn{
-    from{opacity:0; transform:translateY(10px);}
-    to{opacity:1;}
+    from{ opacity:0; transform:translateY(12px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+@media(max-width:480px){
+    .card-grid{ grid-template-columns:1fr; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Hidden AutoPlay -->
+<div class="bg-glow"></div>
 
-<iframe 
-src="music.mp3"
-allow="autoplay"
-style="display:none">
-</iframe>
-
-<!-- Background Music -->
-
+<!-- Background Audio (Autoplay handling) -->
+<iframe src="music.mp3" allow="autoplay" style="display:none"></iframe>
 <audio id="bgmusic" loop autoplay playsinline>
     <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<h2>📄 Booking History</h2>
+<!-- TOP NAVBAR -->
+<div class="nav-header">
+    <a href="index.html" class="nav-back"><i class="fa-solid fa-arrow-left"></i> Home</a>
+    <div class="nav-title">Booking History</div>
+</div>
 
+<!-- BOOKING LIST -->
 <div id="list"></div>
 
-<!-- BOTTOM MENU -->
-
+<!-- BOTTOM BAR -->
 <div class="bottom-bar">
     <a href="index.html">🏠<br>Home</a>
-    <a href="history.html">📄<br>History</a>
-    <a href="#" onclick="callNow()">📞<br>Call</a>
+    <a href="history.html" class="active">📄<br>History</a>
+    <a href="javascript:void(0)" onclick="callNow()">📞<br>Call</a>
 </div>
 
 <script>
-
 let data = JSON.parse(localStorage.getItem("bookings")) || [];
+let listContainer = document.getElementById("list");
 
-let output="";
+function renderBookings(){
+    let data = JSON.parse(localStorage.getItem("bookings")) || [];
+    
+    if(data.length === 0){
+        listContainer.innerHTML = `
+            <div class="empty">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <h3>No Bookings Saved Yet</h3>
+                <p>You haven't booked any rides on this device yet.</p>
+                <a href="index.html#booking" class="btn-book-now">🚗 Book a Ride Now</a>
+            </div>
+        `;
+        return;
+    }
 
-if(data.length === 0){
-
-    output = "<div class='empty'>No bookings yet 😔</div>";
-
-}else{
-
-    data.reverse().forEach((b,index) => {
+    let output = "";
+    // Reversing array to show most recent at the top
+    data.slice().reverse().forEach((b, revIndex) => {
+        // Find original index in data array for accurate delete/repeat
+        let originalIndex = data.length - 1 - revIndex;
 
         output += `
         <div class="card">
+            <div class="card-header">
+                <div class="card-name"><i class="fa-solid fa-circle-user"></i> ${escapeHTML(b.name || 'Customer')}</div>
+                <span class="card-badge"><i class="fa-solid fa-check"></i> Requested</span>
+            </div>
 
-        <b>👤 ${b.name}</b><br>
+            <div class="card-grid">
+                <div class="card-row card-full">
+                    <span class="card-label">Route</span>
+                    <span class="card-val">📍 ${escapeHTML(b.pickup)} ➔ ${escapeHTML(b.drop)}</span>
+                </div>
+                <div class="card-row">
+                    <span class="card-label">Contact</span>
+                    <span class="card-val">📞 ${escapeHTML(b.phone)}</span>
+                </div>
+                <div class="card-row">
+                    <span class="card-label">Passengers</span>
+                    <span class="card-val">👥 ${escapeHTML(b.persons || '1')} Persons</span>
+                </div>
+                <div class="card-row card-full">
+                    <span class="card-label">Date & Pickup Time</span>
+                    <span class="card-val">📅 ${escapeHTML(b.date)} • ⏰ ${escapeHTML(b.time)}</span>
+                </div>
+            </div>
 
-        📞 ${b.phone}<br>
-
-        📍 ${b.pickup} ➝ ${b.drop}<br>
-
-        📅 ${b.date} ⏰ ${b.time}<br>
-
-        👥 ${b.persons} persons
-
-        <br>
-
-        <button class="btn repeat" onclick="repeatBooking(${index})">
-        Repeat
-        </button>
-
-        <button class="btn delete" onclick="deleteBooking(${index})">
-        Delete
-        </button>
-
+            <div class="card-actions">
+                <button class="btn repeat" onclick="repeatBooking(${originalIndex})">
+                    <i class="fa-brands fa-whatsapp"></i> Repeat Ride
+                </button>
+                <button class="btn delete" onclick="deleteBooking(${originalIndex})">
+                    <i class="fa-solid fa-trash"></i> Delete
+                </button>
+            </div>
         </div>
         `;
-
     });
 
+    listContainer.innerHTML = output;
 }
 
-document.getElementById("list").innerHTML = output;
+function escapeHTML(value){
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
 
-/* CALL */
-
+/* CALL FUNCTION */
 function callNow(){
-
-    window.open("tel:6362635718");
-
+    window.location.href = "tel:6362635718";
 }
 
-/* DELETE */
-
+/* DELETE BOOKING */
 function deleteBooking(i){
-
     let data = JSON.parse(localStorage.getItem("bookings")) || [];
-
-    data.splice(i,1);
-
-    localStorage.setItem("bookings", JSON.stringify(data));
-
-    location.reload();
-
+    if(confirm("Are you sure you want to delete this booking history?")){
+        data.splice(i, 1);
+        localStorage.setItem("bookings", JSON.stringify(data));
+        renderBookings();
+    }
 }
 
-/* REPEAT BOOKING */
-
+/* REPEAT BOOKING VIA WHATSAPP */
 function repeatBooking(i){
-
     let data = JSON.parse(localStorage.getItem("bookings")) || [];
-
     let b = data[i];
 
-    let msg=`🚗 Booking Request
+    let msg = `🚖 SHREE DEVI TRAVELS MANIPAL
+━━━━━━━━━━━━━━━━━━
+🚗 REPEAT BOOKING REQUEST
 
-Name: ${b.name}
-Phone: ${b.phone}
-From: ${b.pickup}
-To: ${b.drop}
-Date: ${b.date}
-Time: ${b.time}
-Passengers: ${b.persons}`;
+👤 Customer: ${b.name}
+📞 Phone: ${b.phone}
+📍 Pickup: ${b.pickup}
+🏁 Drop: ${b.drop}
+📅 Date: ${b.date}
+⏰ Time: ${b.time}
+👥 Passengers: ${b.persons}
+━━━━━━━━━━━━━━━━━━
+Your Journey, Our Responsibility`;
 
-window.open(
-"https://wa.me/916362635718?text="+encodeURIComponent(msg)
-);
-
+    window.open("https://wa.me/916362635718?text=" + encodeURIComponent(msg), "_blank");
 }
 
-/* Background Music */
-
-const bgmusic=document.getElementById("bgmusic");
-
-/* Soft Background Volume */
-
-bgmusic.volume=0.00;
-
-/* Auto Play */
-
-document.addEventListener("DOMContentLoaded",function(){
-
-let playPromise=bgmusic.play();
-
-if(playPromise!==undefined){
-
-playPromise.catch(()=>{
-
-document.body.addEventListener("click",function(){
-
-bgmusic.play();
-
-},{once:true});
-
-});
-
+/* BACKGROUND MUSIC SETUP */
+const bgmusic = document.getElementById("bgmusic");
+if(bgmusic){
+    bgmusic.volume = 0.00;
+    document.addEventListener("DOMContentLoaded", function(){
+        let playPromise = bgmusic.play();
+        if(playPromise !== undefined){
+            playPromise.catch(() => {
+                document.body.addEventListener("click", function(){
+                    bgmusic.play();
+                }, { once:true });
+            });
+        }
+    });
 }
 
-});
-
+// Initial render
+renderBookings();
 </script>
-
 </body>
 </html>

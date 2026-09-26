@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07111f">
+
+    <title>Store | SHREE DEVI TRAVELS & STORE MANIPAL</title>
+
+    <meta name="description"
+          content="SHREE DEVI TRAVELS & STORE MANIPAL - Travel services, accessories, tour packages and more.">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(0, 174, 255, .12),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at top right,
+                    rgba(255, 193, 7, .08),
+                    transparent 30%
+                ),
+                #050b14;
+
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            backdrop-filter: blur(18px);
+
+            background:
+                rgba(5, 11, 20, .88);
+
+            border-bottom:
+                1px solid rgba(255,255,255,.08);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: auto;
+
+            min-height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 12px 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+
+            border-radius: 14px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00b7ff,
+                    #006eff
+                );
+
+            box-shadow:
+                0 8px 25px rgba(0,140,255,.25);
+        }
+
+        .brand-icon i {
+            font-size: 21px;
+        }
+
+        .brand-text strong {
+            display: block;
+
+            font-size: 14px;
+            font-weight: 800;
+
+            letter-spacing: .5px;
+        }
+
+        .brand-text span {
+            display: block;
+
+            font-size: 10px;
+            opacity: .55;
+
+            margin-top: 2px;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 10px 15px;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            color: #fff;
+
+            background:
+                rgba(255,255,255,.06);
+
+            border:
+                1px solid rgba(255,255,255,.1);
+
+            transition: .25s;
+        }
+
+        .home-btn:hover {
+            background:
+                rgba(255,255,255,.12);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding:
+                65px 20px
+                35px;
+
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            border-radius: 50px;
+
+            background:
+                rgba(0,174,255,.1);
+
+            border:
+                1px solid rgba(0,174,255,.2);
+
+            color: #69d7ff;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size:
+                clamp(32px, 6vw, 58px);
+
+            line-height: 1.05;
+
+            font-weight: 800;
+
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            background:
+                linear-gradient(
+                    90deg,
+                    #fff,
+                    #5fd8ff
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 650px;
+
+            margin: auto;
+
+            color: rgba(255,255,255,.6);
+
+            line-height: 1.7;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           CONTROLS
+        ========================= */
+
+        .controls {
+            max-width: 1200px;
+
+            margin:
+                15px auto 30px;
+
+            padding: 0 20px;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 230px;
+
+            gap: 12px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+
+            left: 17px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: rgba(255,255,255,.45);
+        }
+
+        .search-box input,
+        .controls select {
+
+            width: 100%;
+
+            height: 50px;
+
+            border-radius: 14px;
+
+            border:
+                1px solid rgba(255,255,255,.1);
+
+            background:
+                rgba(255,255,255,.055);
+
+            color: #fff;
+
+            outline: none;
+
+            padding: 0 16px;
+
+            transition: .25s;
+        }
+
+        .search-box input {
+            padding-left: 45px;
+        }
+
+        .search-box input:focus,
+        .controls select:focus {
+
+            border-color:
+                rgba(0,174,255,.5);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(0,174,255,.08);
+        }
+
+        .controls select option {
+            background: #101a29;
+            color: #fff;
+        }
+
+
+        /* =========================
+           PRODUCT AREA
+        ========================= */
+
+        .store-container {
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding:
+                0 20px
+                70px;
+        }
+
+        .store-top {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 20px;
+        }
+
+        .store-top h2 {
+            font-size: 20px;
+        }
+
+        #productCount {
+            font-size: 12px;
+            opacity: .5;
+        }
+
+
+        /* =========================
+           PRODUCTS GRID
+        ========================= */
+
+        .products-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fill,
+                    minmax(245px, 1fr)
+                );
+
+            gap: 20px;
+        }
+
+
+        /* =========================
+           PRODUCT CARD
+        ========================= */
+
+        .product-card {
+
+            overflow: hidden;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.075),
+                    rgba(255,255,255,.025)
+                );
+
+            border:
+                1px solid rgba(255,255,255,.09);
+
+            box-shadow:
+                0 15px 45px
+                rgba(0,0,0,.18);
+
+            transition:
+                transform .3s,
+                border-color .3s,
+                box-shadow .3s;
+
+            position: relative;
+        }
+
+        .product-card:hover {
+
+            transform:
+                translateY(-7px);
+
+            border-color:
+                rgba(0,174,255,.25);
+
+            box-shadow:
+                0 20px 55px
+                rgba(0,0,0,.28);
+        }
+
+
+        /* IMAGE */
+
+        .product-image {
+
+            position: relative;
+
+            width: 100%;
+
+            height: 235px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255,255,255,.04);
+        }
+
+        .product-image img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition:
+                transform .5s;
+        }
+
+        .product-card:hover
+        .product-image img {
+
+            transform:
+                scale(1.06);
+        }
+
+
+        .no-image {
+
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 55px;
+
+            opacity: .2;
+        }
+
+
+        /* DISCOUNT */
+
+        .discount-badge {
+
+            position: absolute;
+
+            top: 13px;
+            left: 13px;
+
+            padding: 7px 10px;
+
+            border-radius: 9px;
+
+            background:
+                #111;
+
+            color: #fff;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.3);
+        }
+
+
+        /* CONTENT */
+
+        .product-content {
+
+            padding: 18px;
+        }
+
+        .category {
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            color: #61d5ff;
+
+            margin-bottom: 7px;
+        }
+
+        .product-name {
+
+            font-size: 18px;
+
+            font-weight: 800;
+
+            line-height: 1.3;
+
+            margin-bottom: 9px;
+        }
+
+        .product-description {
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+            color:
+                rgba(255,255,255,.52);
+
+            min-height: 38px;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* PRICE */
+
+        .price-area {
+
+            display: flex;
+
+            align-items: baseline;
+
+            gap: 9px;
+
+            margin-bottom: 12px;
+        }
+
+        .selling-price {
+
+            font-size: 23px;
+
+            font-weight: 800;
+        }
+
+        .original-price {
+
+            font-size: 12px;
+
+            text-decoration:
+                line-through;
+
+            color:
+                rgba(255,255,255,.38);
+        }
+
+
+        /* STATUS */
+
+        .product-meta {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 14px;
+        }
+
+        .stock-status {
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            padding: 6px 9px;
+
+            border-radius: 20px;
+        }
+
+        .available {
+
+            background:
+                rgba(0,255,160,.1);
+
+            color:
+                #63f0b0;
+        }
+
+        .out-of-stock {
+
+            background:
+                rgba(255,70,70,.1);
+
+            color:
+                #ff8585;
+        }
+
+        .stock-count {
+
+            font-size: 10px;
+
+            opacity: .45;
+        }
+
+
+        /* ORDER BUTTON */
+
+        .order-btn {
+
+            width: 100%;
+
+            min-height: 47px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            cursor: pointer;
+
+            color: #fff;
+
+            font-weight: 800;
+
+            font-size: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #087cff,
+                    #00b8ff
+                );
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,130,255,.18);
+
+            transition: .25s;
+        }
+
+        .order-btn:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 12px 30px
+                rgba(0,130,255,.3);
+        }
+
+        .order-btn:disabled {
+
+            cursor: not-allowed;
+
+            opacity: .4;
+
+            transform: none;
+
+            box-shadow: none;
+        }
+
+
+        /* =========================
+           LOADING
+        ========================= */
+
+        .loading {
+
+            grid-column:
+                1 / -1;
+
+            min-height: 250px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            opacity: .6;
+        }
+
+        .loading i {
+
+            font-size: 32px;
+        }
+
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty {
+
+            grid-column:
+                1 / -1;
+
+            text-align: center;
+
+            padding: 70px 20px;
+
+            opacity: .6;
+        }
+
+        .empty i {
+
+            display: block;
+
+            font-size: 50px;
+
+            margin-bottom: 15px;
+
+            opacity: .4;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            border-top:
+                1px solid rgba(255,255,255,.07);
+
+            padding:
+                30px 20px;
+
+            text-align: center;
+
+            background:
+                rgba(0,0,0,.15);
+        }
+
+        footer strong {
+
+            display: block;
+
+            font-size: 13px;
+
+            margin-bottom: 6px;
+        }
+
+        footer span {
+
+            font-size: 11px;
+
+            opacity: .45;
+        }
+
+
+        /* =========================
+           TOAST
+        ========================= */
+
+        #toast {
+
+            position: fixed;
+
+            left: 50%;
+
+            bottom: 25px;
+
+            transform:
+                translate(-50%,120px);
+
+            z-index: 9999;
+
+            padding:
+                13px 18px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(15,25,40,.95);
+
+            border:
+                1px solid
+                rgba(255,255,255,.12);
+
+            box-shadow:
+                0 15px 40px
+                rgba(0,0,0,.35);
+
+            font-size: 12px;
+
+            transition:
+                transform .3s;
+
+            max-width:
+                calc(100% - 30px);
+
+            text-align: center;
+        }
+
+        #toast.show {
+
+            transform:
+                translate(-50%,0);
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width:700px) {
+
+            .header-inner {
+                padding:
+                    10px 14px;
+            }
+
+            .brand-text strong {
+                font-size: 12px;
+            }
+
+            .brand-text span {
+                font-size: 9px;
+            }
+
+            .home-btn {
+                padding:
+                    9px 11px;
+
+                font-size: 11px;
+            }
+
+            .hero {
+                padding:
+                    45px 18px 25px;
+            }
+
+            .controls {
+
+                grid-template-columns:
+                    1fr;
+
+                padding:
+                    0 14px;
+            }
+
+            .store-container {
+                padding:
+                    0 14px 50px;
+            }
+
+            .products-grid {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(0,1fr)
+                    );
+
+                gap: 12px;
+            }
+
+            .product-image {
+                height: 170px;
+            }
+
+            .product-content {
+                padding: 13px;
+            }
+
+            .product-name {
+                font-size: 14px;
+            }
+
+            .product-description {
+                font-size: 10px;
+            }
+
+            .selling-price {
+                font-size: 18px;
+            }
+
+            .order-btn {
+                min-height: 42px;
+                font-size: 11px;
+            }
+
+            .product-meta {
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+                gap: 7px;
+            }
+        }
+
+        @media(max-width:390px) {
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 210px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+    <div class="header-inner">
+
+        <a href="index.html"
+           class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-car"></i>
+            </div>
+
+            <div class="brand-text">
+
+                <strong>
+                    SHREE DEVI TRAVELS & STORE MANIPAL
+                </strong>
+
+                <span>
+                    Your Journey, Our Responsibility
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <a href="index.html"
+           class="home-btn">
+
+            <i class="fa-solid fa-house"></i>
+
+            Home
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-badge">
+
+        <i class="fa-solid fa-store"></i>
+
+        SHREE DEVI TRAVELS & STORE
+
+    </div>
+
+
+    <h1>
+
+        Travel Services & <span>Store</span>
+
+    </h1>
+
+
+    <p>
+
+        Explore our tour packages, travel accessories,
+        and essential products.
+        Simple ordering through WhatsApp.
+
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     SEARCH + FILTER
+===================================================== -->
+
+<div class="controls">
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search products or services..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <select id="categoryFilter">
+
+        <option value="all">
+            All Categories
+        </option>
+
+    </select>
+
+</div>
+
+
+
+<!-- =====================================================
+     PRODUCTS
+===================================================== -->
+
+<main class="store-container">
+
+    <div class="store-top">
+
+        <h2>
+            <i class="fa-solid fa-box"></i>
+            Catalog & Products
+        </h2>
+
+        <span id="productCount">
+            Loading...
+        </span>
+
+    </div>
+
+
+    <div
+        id="productsGrid"
+        class="products-grid"
+    >
+
+        <div class="loading">
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            <span>
+                Loading items...
+            </span>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <strong>
+        SHREE DEVI TRAVELS & STORE MANIPAL
+    </strong>
+
+    <span>
+        Your Journey, Our Responsibility
+    </span>
+
+</footer>
+
+
+
+<!-- TOAST -->
+
+<div id="toast"></div>
+
+
+
+<!-- =====================================================
+     FIREBASE
+===================================================== -->
+
+<script type="module">
+
+    import {
+        initializeApp
+    }
+    from
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+
+    import {
+        getFirestore,
+        collection,
+        getDocs
+    }
+    from
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+    /* =========================================
+       FIREBASE CONFIG
+    ========================================= */
+
+    const firebaseConfig = {
+
+        apiKey:
+            "AIzaSyAhjwzCxbJGCH9gugYwOSi1y8a_KMF9i4A",
+
+        authDomain:
+            "shree-devi-travels-cab-manipal.firebaseapp.com",
+
+        projectId:
+            "shree-devi-travels-cab-manipal",
+
+        storageBucket:
+            "shree-devi-travels-cab-manipal.firebasestorage.app",
+
+        messagingSenderId:
+            "1053219618665",
+
+        appId:
+            "1:1053219618665:web:8425445106e1b3e494c7f8"
+    };
+
+
+    /* =========================================
+       INITIALIZE
+    ========================================= */
+
+    const app =
+        initializeApp(firebaseConfig);
+
+    const db =
+        getFirestore(app);
+
+
+    /* =========================================
+       SETTINGS
+    ========================================= */
+
+    const WHATSAPP_NUMBER =
+        "917259021694";
+
+
+    /* =========================================
+       VARIABLES
+    ========================================= */
+
+    let allProducts = [];
+
+    let filteredProducts = [];
+
+
+    /* =========================================
+       DOM
+    ========================================= */
+
+    const productsGrid =
+        document.getElementById(
+            "productsGrid"
+        );
+
+    const searchInput =
+        document.getElementById(
+            "searchInput"
+        );
+
+    const categoryFilter =
+        document.getElementById(
+            "categoryFilter"
+        );
+
+    const productCount =
+        document.getElementById(
+            "productCount"
+        );
+
+
+    /* =========================================
+       ESCAPE HTML
+    ========================================= */
+
+    function escapeHTML(value) {
+
+        if (value === null ||
+            value === undefined) {
+
+            return "";
+        }
+
+        return String(value)
+
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+
+            .replace(
+                /</g,
+                "&lt;"
+            )
+
+            .replace(
+                />/g,
+                "&gt;"
+            )
+
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+    }
+
+
+    /* =========================================
+       LOAD PRODUCTS
+    ========================================= */
+
+    async function loadProducts() {
+
+        productsGrid.innerHTML = `
+
+            <div class="loading">
+
+                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                <span>
+                    Loading items...
+                </span>
+
+            </div>
+        `;
+
+        try {
+
+            const snapshot =
+                await getDocs(
+                    collection(
+                        db,
+                        "products"
+                    )
+                );
+
+
+            allProducts = [];
+
+
+            snapshot.forEach(
+                item => {
+
+                    const data =
+                        item.data();
+
+
+                    /*
+                       Only show products
+                       marked Available
+                    */
+
+                    if (
+                        data.status !==
+                        "Out of Stock"
+                    ) {
+
+                        allProducts.push({
+
+                            id:
+                                item.id,
+
+                            ...data
+
+                        });
+
+                    }
+
+                }
+            );
+
+
+            /*
+               Sort newest first
+            */
+
+            allProducts.sort(
+                (a,b) => {
+
+                    const aTime =
+                        a.createdAt?.seconds ||
+                        0;
+
+                    const bTime =
+                        b.createdAt?.seconds ||
+                        0;
+
+                    return bTime - aTime;
+
+                }
+            );
+
+
+            createCategories();
+
+            applyFilters();
+
+        }
+
+        catch(error) {
+
+            console.error(
+                "Store error:",
+                error
+            );
+
+
+            productsGrid.innerHTML = `
+
+                <div class="empty">
+
+                    <i class="
+                        fa-solid
+                        fa-triangle-exclamation
+                    "></i>
+
+                    <h3>
+                        Unable to load items
+                    </h3>
+
+                    <p style="
+                        margin-top:8px;
+                        font-size:11px;
+                    ">
+                        Please try again later.
+                    </p>
+
+                </div>
+
+            `;
+
+            productCount.textContent =
+                "Error";
+
+        }
+
+    }
+
+
+    /* =========================================
+       CREATE CATEGORIES
+    ========================================= */
+
+    function createCategories() {
+
+        const categories =
+            [
+                ...new Set(
+                    allProducts
+                        .map(
+                            product =>
+                                product.category
+                        )
+                        .filter(Boolean)
+                )
+            ];
+
+
+        categoryFilter.innerHTML = `
+
+            <option value="all">
+                All Categories
+            </option>
+
+        `;
+
+
+        categories
+            .sort()
+            .forEach(
+                category => {
+
+                    const option =
+                        document.createElement(
+                            "option"
+                        );
+
+                    option.value =
+                        category;
+
+                    option.textContent =
+                        category;
+
+                    categoryFilter
+                        .appendChild(
+                            option
+                        );
+
+                }
+            );
+
+    }
+
+
+    /* =========================================
+       APPLY FILTERS
+    ========================================= */
+
+    function applyFilters() {
+
+        const search =
+            searchInput
+                .value
+                .trim()
+                .toLowerCase();
+
+
+        const category =
+            categoryFilter.value;
+
+
+        filteredProducts =
+            allProducts.filter(
+                product => {
+
+                    const name =
+                        String(
+                            product.name || ""
+                        )
+                        .toLowerCase();
+
+
+                    const description =
+                        String(
+                            product.description || ""
+                        )
+                        .toLowerCase();
+
+
+                    const productCategory =
+                        String(
+                            product.category || ""
+                        );
+
+
+                    const matchesSearch =
+                        !search ||
+                        name.includes(search) ||
+                        description.includes(search) ||
+                        productCategory
+                            .toLowerCase()
+                            .includes(search);
+
+
+                    const matchesCategory =
+                        category === "all" ||
+                        productCategory ===
+                            category;
+
+
+                    return (
+                        matchesSearch &&
+                        matchesCategory
+                    );
+
+                }
+            );
+
+
+        renderProducts();
+
+    }
+
+
+    /* =========================================
+       RENDER
+    ========================================= */
+
+    function renderProducts() {
+
+        productCount.textContent =
+            `${filteredProducts.length} ${
+                filteredProducts.length === 1
+                    ? "item"
+                    : "items"
+            }`;
+
+
+        if (
+            filteredProducts.length === 0
+        ) {
+
+            productsGrid.innerHTML = `
+
+                <div class="empty">
+
+                    <i class="
+                        fa-solid
+                        fa-box-open
+                    "></i>
+
+                    <h3>
+                        No items found
+                    </h3>
+
+                    <p style="
+                        margin-top:8px;
+                        font-size:11px;
+                    ">
+                        Try another search
+                        or category.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        productsGrid.innerHTML =
+            filteredProducts
+                .map(
+                    product =>
+                        createProductCard(
+                            product
+                        )
+                )
+                .join("");
+
+    }
+
+
+    /* =========================================
+       PRODUCT CARD
+    ========================================= */
+
+    function createProductCard(
+        product
+    ) {
+
+        const price =
+            Number(
+                product.price || 0
+            );
+
+
+        const sellingPrice =
+            Number(
+                product.discountPrice || 0
+            );
+
+
+        const hasDiscount =
+            sellingPrice > 0 &&
+            sellingPrice < price;
+
+
+        const finalPrice =
+            hasDiscount
+                ? sellingPrice
+                : price;
+
+
+        let discountHTML = "";
+
+
+        if (hasDiscount) {
+
+            const discountPercent =
+                Math.round(
+                    (
+                        (price - sellingPrice)
+                        / price
+                    ) * 100
+                );
+
+
+            discountHTML = `
+
+                <span class="discount-badge">
+
+                    ${discountPercent}% OFF
+
+                </span>
+
+            `;
+
+        }
+
+
+        let priceHTML = "";
+
+
+        if (hasDiscount) {
+
+            priceHTML = `
+
+                <span class="selling-price">
+
+                    ₹${finalPrice.toLocaleString("en-IN")}
+
+                </span>
+
+                <span class="original-price">
+
+                    ₹${price.toLocaleString("en-IN")}
+
+                </span>
+
+            `;
+
+        }
+
+        else {
+
+            priceHTML = `
+
+                <span class="selling-price">
+
+                    ₹${finalPrice.toLocaleString("en-IN")}
+
+                </span>
+
+            `;
+
+        }
+
+
+        const stock =
+            Number(
+                product.stock || 0
+            );
+
+
+        const isAvailable =
+            product.status ===
+                "Available" &&
+            stock > 0;
+
+
+        const imageHTML =
+            product.image
+
+            ?
+
+            `
+
+                <img
+                    src="${escapeHTML(product.image)}"
+                    alt="${escapeHTML(product.name || "Item")}"
+                    loading="lazy"
+                    onerror="this.parentElement.innerHTML='<div class=&quot;no-image&quot;><i class=&quot;fa-solid fa-image&quot;></i></div>'"
+                >
+
+            `
+
+            :
+
+            `
+
+                <div class="no-image">
+
+                    <i class="
+                        fa-solid
+                        fa-image
+                    "></i>
+
+                </div>
+
+            `;
+
+
+        return `
+
+            <article
+                class="product-card"
+            >
+
+                <div class="product-image">
+
+                    ${imageHTML}
+
+                    ${discountHTML}
+
+                </div>
+
+
+                <div class="product-content">
+
+
+                    <div class="category">
+
+                        ${escapeHTML(
+                            product.category ||
+                            "Other"
+                        )}
+
+                    </div>
+
+
+                    <h3
+                        class="product-name"
+                    >
+
+                        ${escapeHTML(
+                            product.name ||
+                            "Item"
+                        )}
+
+                    </h3>
+
+
+                    <p
+                        class="product-description"
+                    >
+
+                        ${escapeHTML(
+                            product.description ||
+                            "Quality service/product from SHREE DEVI TRAVELS & STORE MANIPAL."
+                        )}
+
+                    </p>
+
+
+                    <div
+                        class="price-area"
+                    >
+
+                        ${priceHTML}
+
+                    </div>
+
+
+                    <div
+                        class="product-meta"
+                    >
+
+                        <span class="
+                            stock-status
+                            ${
+                                isAvailable
+                                    ? "available"
+                                    : "out-of-stock"
+                            }
+                        ">
+
+                            ${
+                                isAvailable
+                                    ? "✓ Available"
+                                    : "✕ Out of Stock"
+                            }
+
+                        </span>
+
+
+                        ${
+                            stock > 0
+                            ?
+
+                            `
+                            <span
+                                class="stock-count"
+                            >
+                                ${stock}
+                                ${
+                                    stock === 1
+                                        ? " item"
+                                        : " items"
+                                }
+                            </span>
+                            `
+
+                            :
+
+                            ""
+                        }
+
+                    </div>
+
+
+                    <button
+                        class="order-btn"
+                        ${
+                            !isAvailable
+                                ? "disabled"
+                                : ""
+                        }
+                        onclick="orderProduct('${product.id}')"
+                    >
+
+                        ${
+                            isAvailable
+
+                                ?
+
+                                `
+                                <i class="
+                                    fa-brands
+                                    fa-whatsapp
+                                "></i>
+
+                                Order on WhatsApp
+                                `
+
+                                :
+
+                                `
+                                <i class="
+                                    fa-solid
+                                    fa-ban
+                                "></i>
+
+                                Out of Stock
+                                `
+                        }
+
+                    </button>
+
+
+                </div>
+
+            </article>
+
+        `;
+
+    }
+
+
+    /* =========================================
+       WHATSAPP ORDER
+    ========================================= */
+
+    window.orderProduct =
+        function(id) {
+
+            const product =
+                allProducts.find(
+                    item =>
+                        item.id === id
+                );
+
+
+            if (!product) {
+
+                showToast(
+                    "Item not found."
+                );
+
+                return;
+            }
+
+
+            const price =
+                Number(
+                    product.discountPrice ||
+                    product.price ||
+                    0
+                );
+
+
+            const message =
+
+`Hello SHREE DEVI TRAVELS & STORE MANIPAL 👋
+
+I would like to order/book:
+
+🛍️ Item: ${product.name}
+
+📂 Category: ${product.category || "Other"}
+
+💰 Price: ₹${price.toLocaleString("en-IN")}
+
+Please share the availability and details.
+
+Thank you!`;
+
+
+
+            const whatsappURL =
+                "https://wa.me/" +
+                WHATSAPP_NUMBER +
+                "?text=" +
+                encodeURIComponent(
+                    message
+                );
+
+
+            window.open(
+                whatsappURL,
+                "_blank"
+            );
+
+        };
+
+
+    /* =========================================
+       TOAST
+    ========================================= */
+
+    function showToast(message) {
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+
+        toast.textContent =
+            message;
+
+
+        toast.classList.add(
+            "show"
+        );
+
+
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            2500
+        );
+
+    }
+
+
+    /* =========================================
+       SEARCH EVENTS
+    ========================================= */
+
+    searchInput.addEventListener(
+        "input",
+        applyFilters
+    );
+
+
+    categoryFilter.addEventListener(
+        "change",
+        applyFilters
+    );
+
+
+    /* =========================================
+       START
+    ========================================= */
+
+    loadProducts();
+
+</script>
+
+</body>
+</html>
