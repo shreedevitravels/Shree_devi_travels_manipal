@@ -54,22 +54,27 @@ body {
     font-size: 15px;
     outline: none;
     transition: 0.3s;
+    box-sizing: border-box;
 }
 .input-box input:focus, .input-box select:focus {
     border-color: #00c6ff;
     background: rgba(0,198,255,0.1);
 }
-.main-btn, .whatsapp-book-btn {
+.main-btn, .whatsapp-book-btn, .call-btn {
     width: 100%;
-    padding: 15px;
+    padding: 14px;
     border: 0;
     border-radius: 30px;
     color: white;
     font-weight: bold;
-    font-size: 15px;
+    font-size: 14.5px;
     cursor: pointer;
-    margin-top: 15px;
+    margin-top: 12px;
     transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    box-sizing: border-box;
 }
 .main-btn {
     background: linear-gradient(45deg, #00c6ff, #0072ff);
@@ -78,34 +83,30 @@ body {
 .whatsapp-book-btn {
     background: linear-gradient(45deg, #20c66b, #25d366);
     box-shadow: 0 6px 20px rgba(37,211,102,.4);
-    display: none;
-    margin-top: 15px;
 }
-.main-btn:hover, .whatsapp-book-btn:hover {
+.call-btn {
+    background: linear-gradient(45deg, #ff9900, #ff5500);
+    box-shadow: 0 6px 20px rgba(255,100,0,.4);
+}
+.main-btn:hover, .whatsapp-book-btn:hover, .call-btn:hover {
     transform: translateY(-2px);
     filter: brightness(1.1);
 }
 
-/* Slide-down and Fade Animation for Result Box */
+/* Fixed Result Box with box-sizing */
 #fareResultBox {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: max-height 0.5s ease-out, opacity 0.4s ease-out, margin-top 0.4s ease-out;
-    margin-top: 0;
-    padding: 0 15px;
+    display: none; 
+    margin-top: 20px;
+    padding: 20px 15px;
     background: rgba(0,198,255,0.1);
-    border: 1px solid rgba(0,198,255,0);
+    border: 1px solid #00c6ff;
     border-radius: 18px;
     text-align: center;
+    box-sizing: border-box; /* Ensures padding stays inside the box width/height */
 }
 
 #fareResultBox.show {
-    max-height: 350px;
-    opacity: 1;
-    margin-top: 20px;
-    padding: 20px 15px;
-    border-color: #00c6ff;
+    display: block; 
 }
 
 /* Professional Toast Popup Style */
@@ -174,13 +175,24 @@ body {
 
     <button class="main-btn" onclick="calculateFare()">Calculate Fare ➔</button>
 
-    <!-- Result Box with Slide Down Animation Effect -->
+    <!-- Result Box -->
     <div id="fareResultBox">
         <div style="font-size:14px;color:#ddd;" id="tripTypeDisplay">-</div>
         <div style="font-size:14px;color:#ddd;margin-top:4px;" id="routeDisplay">-</div>
         <div style="font-size:14px;color:#ddd;margin-top:6px;">Estimated Total Fare:</div>
         <div id="fareAmountDisplay" style="font-size:26px;font-weight:bold;color:#00c6ff;margin-top:5px;">₹0</div>
-        <div style="font-size:11px;color:#aaa;margin-top:5px;">*Note: Toll and parking charges extra as per actuals.</div>
+        
+        <!-- Professional Note in English and Kannada -->
+        <div style="font-size:11px;color:#ffd700;margin-top:12px;line-height:1.4;text-align:left;">
+            <b>*Please note:</b> The fare displayed above is an estimate for reference purposes only and may vary based on actual trip conditions. Please call us for more details.<br>
+            <span style="font-size:10.5px;color:#bbb;">(ದಯವಿಟ್ಟು ಗಮನಿಸಿ: ಮೇಲೆ ತೋರಿಸಿರುವ ಬೆಲೆಯು ಕೇವಲ ಅಂದಾಜಿಗೆ ಮಾತ್ರ ಆಗಿದ್ದು, ವಾಸ್ತವಿಕ ಪರಿಸ್ಥಿತಿಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗಬಹುದು. ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ ಕರೆ ಮಾಡಿ.)</span>
+        </div>
+        <div style="font-size:11px;color:#aaa;margin-top:8px;text-align:left;">*Toll and parking charges extra as per actuals.</div>
+
+        <!-- Call Button -->
+        <a href="tel:+916362635718" class="call-btn" id="callBtn">
+            <i class="fa-solid fa-phone"></i> Call Us for Details 📞
+        </a>
 
         <!-- WhatsApp Booking Button -->
         <button class="whatsapp-book-btn" id="whatsappBtn" onclick="bookViaCalculatorWhatsApp()">
@@ -214,12 +226,10 @@ function calculateFare() {
     var display = document.getElementById("fareAmountDisplay");
     var routeDisplay = document.getElementById("routeDisplay");
     var tripTypeDisplay = document.getElementById("tripTypeDisplay");
-    var whatsappBtn = document.getElementById("whatsappBtn");
 
     if (!pickup || !drop || isNaN(km) || km <= 0) {
         showToast("⚠️ Please enter Pickup, Drop and valid Kilometers!");
         resultBox.classList.remove("show");
-        whatsappBtn.style.display = "none";
         return;
     }
 
@@ -234,9 +244,7 @@ function calculateFare() {
     routeDisplay.innerHTML = `📍 <b>${pickup}</b> ➔ <b>${drop}</b>`;
     display.innerText = "₹ " + finalCalculatedFare.toFixed(2);
     
-    // Triggers smooth slide-down effect
     resultBox.classList.add("show");
-    whatsappBtn.style.display = "block";
 }
 
 function bookViaCalculatorWhatsApp() {
