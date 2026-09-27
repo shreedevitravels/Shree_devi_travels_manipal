@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Booking History | SHREE DEVI TRAVELS MANIPAL</title>
+<title>Booking History & Status | SHREE DEVI TRAVELS MANIPAL</title>
 
-<meta name="description" content="View and manage your previous trip booking requests with SHREE DEVI TRAVELS MANIPAL.">
+<meta name="description" content="View and manage your previous trip booking requests and live ride status with SHREE DEVI TRAVELS MANIPAL.">
 <meta name="author" content="SHREE DEVI TRAVELS MANIPAL">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -123,11 +123,11 @@ body{
 .card-badge{
     font-size:10.5px;
     font-weight:700;
-    padding:4px 9px;
-    border-radius:12px;
-    background:rgba(0, 230, 118, 0.15);
-    color:#00e676;
-    border:1px solid rgba(0, 230, 118, 0.35);
+    padding:5px 12px;
+    border-radius:14px;
+    background:rgba(0, 198, 255, 0.15);
+    color:#00c6ff;
+    border:1px solid rgba(0, 198, 255, 0.35);
 }
 
 .card-grid{
@@ -160,6 +160,30 @@ body{
     grid-column:1 / -1;
 }
 
+/* DRIVER BOX INSIDE HISTORY CARD */
+.history-driver-card{
+    background:linear-gradient(135deg, rgba(0, 198, 255, 0.1), rgba(0, 230, 118, 0.08));
+    border:1px solid rgba(0, 198, 255, 0.3);
+    border-radius:14px;
+    padding:12px;
+    margin-top:12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.history-driver-avatar{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:linear-gradient(45deg, #00c6ff, #0072ff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    color:white;
+}
+
 /* BUTTONS */
 .card-actions{
     display:flex;
@@ -182,6 +206,7 @@ body{
     justify-content:center;
     gap:6px;
     transition:.3s;
+    text-decoration:none;
 }
 
 .btn:active{
@@ -308,7 +333,7 @@ body{
 <!-- TOP NAVBAR -->
 <div class="nav-header">
     <a href="index.html" class="nav-back"><i class="fa-solid fa-arrow-left"></i> Home</a>
-    <div class="nav-title">Booking History</div>
+    <div class="nav-title">Booking History & Status</div>
 </div>
 
 <!-- BOOKING LIST -->
@@ -322,11 +347,9 @@ body{
 </div>
 
 <script>
-let data = JSON.parse(localStorage.getItem("bookings")) || [];
-let listContainer = document.getElementById("list");
-
 function renderBookings(){
-    let data = JSON.parse(localStorage.getItem("bookings")) || [];
+    let data = JSON.parse(localStorage.getItem("shreeDeviBookings")) || JSON.parse(localStorage.getItem("bookings")) ||[span_0](start_span)[span_0](end_span);
+    let listContainer = document.getElementById("list");
     
     if(data.length === 0){
         listContainer.innerHTML = `
@@ -341,16 +364,41 @@ function renderBookings(){
     }
 
     let output = "";
-    // Reversing array to show most recent at the top
     data.slice().reverse().forEach((b, revIndex) => {
-        // Find original index in data array for accurate delete/repeat
         let originalIndex = data.length - 1 - revIndex;
+
+        // Dynamic Status & Colors
+        let status = b.status || "Pending";
+        let badgeColor = "#eab308";
+        let badgeBg = "rgba(234, 179, 8, 0.15)";
+        
+        if(status === "Confirmed") { badgeColor = "#00c6ff"; badgeBg = "rgba(0, 198, 255, 0.15)"; }
+        else if(status === "Driver Assigned") { badgeColor = "#f97316"; badgeBg = "rgba(249, 115, 22, 0.15)"; }
+        else if(status === "Completed") { badgeColor = "#22c55e"; badgeBg = "rgba(34, 197, 94, 0.15)"; }
+        else if(status === "Cancelled") { badgeColor = "#ef4444"; badgeBg = "rgba(239, 68, 68, 0.15)"; }
+
+        // Vikram auto assign details
+        let driverName = b.driverName && b.driverName.trim() !== "" ? b.driverName : "Vikram";
+        let driverPhone = b.driverPhone && b.driverPhone.trim() !== "" ? b.driverPhone : "6362635718";
+        let carNumber = b.carNumber && b.carNumber.trim() !== "" ? b.carNumber : "KA20AC8892";
+
+        let driverSection = `
+        <div class="history-driver-card">
+            <div class="history-driver-avatar">👨‍✈️</div>
+            <div style="flex:1;">
+                <div style="color:#00c6ff; font-weight:bold; font-size:13px;">${escapeHTML(driverName)}</div>
+                <div style="color:#cbd5e1; font-size:11.5px;">🚘 ${escapeHTML(carNumber)}</div>
+            </div>
+            <a href="tel:${escapeHTML(driverPhone)}" class="btn" style="flex:unset; padding:6px 12px; background:#22c55e; color:#000; font-size:11.5px;">
+                <i class="fa-solid fa-phone"></i> Call
+            </a>
+        </div>`;
 
         output += `
         <div class="card">
             <div class="card-header">
-                <div class="card-name"><i class="fa-solid fa-circle-user"></i> ${escapeHTML(b.name || 'Customer')}</div>
-                <span class="card-badge"><i class="fa-solid fa-check"></i> Requested</span>
+                <div class="card-name"><i class="fa-solid fa-circle-user"></i> ${escapeHTML(b.name || 'Customer')} <span style="font-size:11px; color:#88a0b0; font-weight:normal; margin-left:6px;">(${b.id || 'BK' + originalIndex})</span></div>
+                <span class="card-badge" style="color:${badgeColor}; background:${badgeBg}; border-color:${badgeColor}55;">● ${status}</span>
             </div>
 
             <div class="card-grid">
@@ -363,14 +411,16 @@ function renderBookings(){
                     <span class="card-val">📞 ${escapeHTML(b.phone)}</span>
                 </div>
                 <div class="card-row">
-                    <span class="card-label">Passengers</span>
-                    <span class="card-val">👥 ${escapeHTML(b.persons || '1')} Persons</span>
+                    <span class="card-label">Vehicle</span>
+                    <span class="card-val">🚘 ${escapeHTML(b.vehicle || 'Innova Crysta')}</span>
                 </div>
                 <div class="card-row card-full">
                     <span class="card-label">Date & Pickup Time</span>
                     <span class="card-val">📅 ${escapeHTML(b.date)} • ⏰ ${escapeHTML(b.time)}</span>
                 </div>
             </div>
+
+            ${driverSection}
 
             <div class="card-actions">
                 <button class="btn repeat" onclick="repeatBooking(${originalIndex})">
@@ -396,24 +446,22 @@ function escapeHTML(value){
         .replace(/'/g,"&#039;");
 }
 
-/* CALL FUNCTION */
 function callNow(){
     window.location.href = "tel:6362635718";
 }
 
-/* DELETE BOOKING */
 function deleteBooking(i){
-    let data = JSON.parse(localStorage.getItem("bookings")) || [];
+    let data = JSON.parse(localStorage.getItem("shreeDeviBookings")) || JSON.parse(localStorage.getItem("bookings")) ||[span_1](start_span)[span_1](end_span);
     if(confirm("Are you sure you want to delete this booking history?")){
         data.splice(i, 1);
+        localStorage.setItem("shreeDeviBookings", JSON.stringify(data));
         localStorage.setItem("bookings", JSON.stringify(data));
         renderBookings();
     }
 }
 
-/* REPEAT BOOKING VIA WHATSAPP */
 function repeatBooking(i){
-    let data = JSON.parse(localStorage.getItem("bookings")) || [];
+    let data = JSON.parse(localStorage.getItem("shreeDeviBookings")) || JSON.parse(localStorage.getItem("bookings")) ||[span_2](start_span)[span_2](end_span);
     let b = data[i];
 
     let msg = `🚖 SHREE DEVI TRAVELS MANIPAL
@@ -426,14 +474,14 @@ function repeatBooking(i){
 🏁 Drop: ${b.drop}
 📅 Date: ${b.date}
 ⏰ Time: ${b.time}
-👥 Passengers: ${b.persons}
+👥 Passengers: ${b.persons || b.passengers || '1'}
+🚘 Vehicle: ${b.vehicle}
 ━━━━━━━━━━━━━━━━━━
 Your Journey, Our Responsibility`;
 
     window.open("https://wa.me/916362635718?text=" + encodeURIComponent(msg), "_blank");
 }
 
-/* BACKGROUND MUSIC SETUP */
 const bgmusic = document.getElementById("bgmusic");
 if(bgmusic){
     bgmusic.volume = 0.00;
@@ -449,7 +497,6 @@ if(bgmusic){
     });
 }
 
-// Initial render
 renderBookings();
 </script>
 </body>

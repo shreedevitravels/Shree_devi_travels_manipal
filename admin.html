@@ -2,93 +2,122 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | SHREE DEVI TRAVELS MANIPAL</title>
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Admin management portal for SHREE DEVI TRAVELS MANIPAL.">
+<meta name="author" content="SHREE DEVI TRAVELS MANIPAL">
 
-<title>SHREE DEVI TRAVELS MANIPAL - Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
-
+/* ==============================
+   RESET & BASE STYLES
+============================== */
 *{
     box-sizing:border-box;
-}
-
-html{
+    margin:0;
+    padding:0;
     scroll-behavior:smooth;
 }
 
 body{
-    margin:0;
-    min-height:100vh;
-    font-family:Arial,sans-serif;
-    background:
-    linear-gradient(135deg,#6f8fd8,#234c9c);
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:#02070b;
     color:white;
+    min-height:100vh;
+    padding:16px 12px 60px;
+}
+
+/* BACKGROUND GLOW */
+.bg-glow{
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at 50% 15%, rgba(0, 198, 255, 0.12), rgba(2, 7, 11, 0.96) 75%);
+    z-index:-1;
 }
 
 /* ================= LOGIN ================= */
-
 #loginCard{
-    width:370px;
+    width:390px;
     max-width:92%;
-    margin:120px auto 0;
+    margin:100px auto 0;
 }
 
-.card{
-    background:#315fb5;
-    padding:35px;
-    border-radius:28px;
-    box-shadow:0 15px 40px rgba(0,0,0,.3);
+.login-glass-card{
+    background:linear-gradient(135deg, rgba(0, 198, 255, 0.12), rgba(2, 15, 28, 0.85));
+    border:1px solid rgba(0, 198, 255, 0.35);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    padding:35px 25px;
+    border-radius:26px;
+    box-shadow:0 15px 45px rgba(0,0,0,0.6), 0 0 30px rgba(0, 198, 255, 0.15);
+    text-align:center;
 }
 
-.logo{
-    width:100px;
-    height:100px;
-    margin:-85px auto 20px;
+.logo-badge{
+    width:90px;
+    height:90px;
+    margin:-80px auto 16px;
     border-radius:50%;
+    background:#07131e;
+    border:2px solid #00c6ff;
+    padding:4px;
+    box-shadow:0 0 20px rgba(0, 198, 255, 0.5);
     overflow:hidden;
-    background:white;
-    box-shadow:0 5px 20px rgba(0,0,0,.3);
 }
 
-.logo img{
+.logo-badge img{
     width:100%;
     height:100%;
     object-fit:cover;
+    border-radius:50%;
 }
 
-.brand{
-    text-align:center;
-    font-size:25px;
+.brand-title{
+    font-size:20px;
     font-weight:900;
+    color:white;
     letter-spacing:1px;
+    text-transform:uppercase;
 }
 
-.manipal{
-    text-align:center;
-    color:#dce9ff;
-    letter-spacing:7px;
-    margin-bottom:30px;
+.brand-sub{
+    color:#00c6ff;
+    letter-spacing:5px;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:20px;
 }
 
-h2{
-    text-align:center;
-}
-
+/* FORM INPUTS */
 input,
 textarea,
 select{
-
     width:100%;
-    padding:14px;
-    margin:7px 0;
-    border:none;
-    border-radius:10px;
+    padding:13px 15px;
+    margin:8px 0;
+    border:1px solid rgba(255, 255, 255, 0.18);
+    background:rgba(255, 255, 255, 0.07);
+    border-radius:14px;
     outline:none;
-    font-size:15px;
+    font-size:13.5px;
+    color:white;
+    transition:.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    border-color:#00c6ff;
+    background:rgba(0, 198, 255, 0.1);
+    box-shadow:0 0 15px rgba(0, 198, 255, 0.35);
+}
+
+select option{
+    background:#051421;
+    color:white;
 }
 
 textarea{
@@ -98,11 +127,20 @@ textarea{
 
 button{
     border:none;
-    border-radius:12px;
-    padding:13px 18px;
+    border-radius:20px;
+    padding:12px 18px;
     cursor:pointer;
     font-weight:bold;
-    font-size:15px;
+    font-size:13.5px;
+    transition:.3s;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+}
+
+button:active{
+    transform:scale(0.97);
 }
 
 button:disabled{
@@ -110,1944 +148,1981 @@ button:disabled{
     cursor:not-allowed;
 }
 
-/* LOGIN */
-
-.login{
+.btn-primary{
     width:100%;
-    background:#dceaff;
-    color:#234c9c;
+    background:linear-gradient(45deg, #00c6ff, #0072ff);
+    color:white;
     margin-top:10px;
+    box-shadow:0 4px 15px rgba(0, 114, 255, 0.4);
 }
 
-.login:hover{
-    background:white;
+.btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 20px rgba(0, 198, 255, 0.7);
 }
 
 .login-error{
     text-align:center;
-    color:#ffd1d1;
+    color:#ff5252;
     margin-top:12px;
-    font-size:13px;
+    font-size:12.5px;
+    font-weight:600;
 }
 
 /* ================= DASHBOARD ================= */
-
 #dashboard{
     display:none;
-    padding:20px;
+    max-width:1200px;
+    margin:0 auto;
 }
 
-.header{
-    max-width:1200px;
-    margin:auto;
-
+.admin-header{
+    padding:14px 20px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-
     gap:10px;
     flex-wrap:wrap;
+    background:rgba(2, 12, 22, 0.85);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(0, 198, 255, 0.3);
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.5);
+    margin-bottom:20px;
 }
 
-.header h1{
-    margin:0;
+.admin-header h1{
+    font-size:18px;
+    font-weight:800;
+    color:white;
+    letter-spacing:.5px;
 }
 
-.header small{
-    font-size:14px;
-    opacity:.8;
+.admin-header h1 span{
+    color:#00c6ff;
 }
 
-.logout{
-    background:#ff4d4d;
+.btn-logout{
+    background:linear-gradient(45deg, #ef4444, #dc2626);
+    color:white;
+    box-shadow:0 3px 12px rgba(239,68,68,0.3);
+}
+
+.btn-logout:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 15px rgba(239,68,68,0.6);
+}
+
+/* 📊 STATS DASHBOARD ROW */
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.stat-card{
+    background:linear-gradient(135deg, rgba(0, 198, 255, 0.09), rgba(2, 12, 22, 0.75));
+    border:1px solid rgba(0, 198, 255, 0.25);
+    border-radius:18px;
+    padding:12px;
+    text-align:center;
+    box-shadow:0 6px 20px rgba(0,0,0,0.4);
+}
+
+.stat-card i{
+    font-size:20px;
+    color:#00c6ff;
+    margin-bottom:4px;
+}
+
+.stat-number{
+    font-size:18px;
+    font-weight:900;
     color:white;
 }
 
-.logout:hover{
-    background:#dc2626;
+.stat-label{
+    font-size:10px;
+    color:#88a0b0;
+    font-weight:bold;
+    text-transform:uppercase;
 }
 
-.container{
-    max-width:1200px;
-    margin:20px auto;
-}
-
-/* ================= TABS ================= */
-
+/* TABS */
 .tabs{
     display:flex;
-    gap:10px;
+    gap:8px;
     flex-wrap:wrap;
     margin-bottom:20px;
 }
 
 .tab{
-    background:#ffffff22;
-    color:white;
+    flex:1;
+    min-width:100px;
+    background:rgba(255, 255, 255, 0.06);
+    border:1px solid rgba(255, 255, 255, 0.14);
+    color:#cbd5e1;
+    border-radius:16px;
+    padding:10px 8px;
+    font-size:12px;
 }
 
 .tab:hover{
-    background:#ffffff44;
+    background:rgba(0, 198, 255, 0.15);
+    color:white;
 }
 
 .tab.active{
-    background:white;
-    color:#234c9c;
+    background:linear-gradient(45deg, #00c6ff, #0072ff);
+    border-color:transparent;
+    color:white;
+    box-shadow:0 4px 15px rgba(0, 114, 255, 0.4);
 }
 
-/* ================= SECTIONS ================= */
-
+/* SECTIONS */
 .section{
     display:none;
 }
 
 .section.active{
     display:block;
+    animation:fadeIn 0.35s ease;
 }
 
 .panel{
-    background:#315fb5;
-    padding:25px;
-    border-radius:22px;
-    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    background:linear-gradient(135deg, rgba(0, 198, 255, 0.08), rgba(2, 15, 28, 0.8));
+    border:1px solid rgba(0, 198, 255, 0.3);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    padding:24px;
+    border-radius:24px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.55);
     margin-bottom:20px;
 }
 
-/* ================= POSTS ================= */
+.panel h2{
+    font-size:18px;
+    color:#00c6ff;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
 
-.publish{
-    background:#00c968;
+/* 📅 QUICK FILTER BUTTONS */
+.filter-bar{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin:10px 0 14px;
+}
+
+.filter-btn{
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:11.5px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    color:#cbd5e1;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.filter-btn.active, .filter-btn:hover{
+    background:linear-gradient(45deg, #00c6ff, #0072ff);
     color:white;
-    width:100%;
-    margin-top:10px;
+    border-color:transparent;
 }
 
-.publish:hover{
-    background:#00ad59;
+/* CUSTOMERS */
+.customer-top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
 }
-
-.image-preview{
-    display:none;
-    width:100%;
-    max-height:350px;
-    object-fit:contain;
-    background:white;
-    border-radius:12px;
-    margin-top:12px;
-    padding:5px;
-}
-
-/* ================= CUSTOMERS ================= */
 
 .customer-grid{
     display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(280px,1fr));
-
-    gap:15px;
-    margin-top:20px;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:16px;
+    margin-top:16px;
 }
 
-.customer{
-    background:white;
-    color:#222;
-
-    border-radius:18px;
+.customer-card{
+    background:linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(2, 12, 22, 0.7));
+    border:1px solid rgba(0, 198, 255, 0.22);
+    border-radius:20px;
     padding:18px;
-
-    box-shadow:
-    0 5px 15px rgba(0,0,0,.15);
+    box-shadow:0 8px 25px rgba(0,0,0,0.5);
+    transition:transform .3s ease, border-color .3s ease;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
 }
 
-.customer h3{
+.customer-card:hover{
+    border-color:rgba(0, 198, 255, 0.55);
+    transform:translateY(-3px);
+}
+
+.customer-card h3{
     margin-top:0;
-    color:#234c9c;
+    color:#00c6ff;
+    font-size:16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    padding-bottom:8px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
 }
 
-.customer p{
+.trip-status-tag{
+    font-size:10px;
+    font-weight:bold;
+    padding:3px 8px;
+    border-radius:10px;
+    text-transform:uppercase;
+}
+
+.status-scheduled{ background:rgba(0, 198, 255, 0.2); color:#00c6ff; border:1px solid rgba(0,198,255,0.4); }
+.status-completed{ background:rgba(0, 200, 83, 0.2); color:#00e676; border:1px solid rgba(0,200,83,0.4); }
+.status-cancelled{ background:rgba(239, 68, 68, 0.2); color:#ef4444; border:1px solid rgba(239,68,68,0.4); }
+
+.customer-card p{
     margin:7px 0;
+    font-size:13px;
+    color:#cbd5e1;
     word-break:break-word;
+}
+
+.customer-card p b{
+    color:white;
 }
 
 .customer-buttons{
     display:flex;
-    gap:8px;
+    gap:5px;
     flex-wrap:wrap;
-    margin-top:15px;
+    margin-top:14px;
+    padding-top:10px;
+    border-top:1px dashed rgba(255,255,255,0.1);
 }
 
-.customer-buttons button{
+.customer-buttons button,
+.customer-buttons a{
     flex:1;
-    min-width:100px;
-}
-
-.whatsapp{
-    background:#25D366;
-    color:white;
-}
-
-.feedback-btn{
-    background:#ff9800;
-    color:white;
-}
-
-.edit{
-    background:#3478db;
-    color:white;
-}
-
-.delete{
-    background:#ef4444;
-    color:white;
-}
-
-.whatsapp:hover{
-    background:#1db954;
-}
-
-.feedback-btn:hover{
-    background:#f57c00;
-}
-
-.edit:hover{
-    background:#2563c7;
-}
-
-.delete:hover{
-    background:#dc2626;
-}
-
-/* ================= SAVE ================= */
-
-.save{
-    background:#00c968;
-    color:white;
-    width:100%;
-    margin-top:10px;
-}
-
-.save:hover{
-    background:#00ad59;
-}
-
-.cancel{
-    background:#777;
-    color:white;
-    width:100%;
-    margin-top:10px;
-}
-
-.cancel:hover{
-    background:#555;
-}
-
-.search{
-    margin-bottom:10px;
-}
-
-.status{
+    min-width:50px;
+    font-size:10.5px;
+    padding:8px 5px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    border-radius:20px;
     font-weight:bold;
+    border:none;
 }
 
-.on{
-    color:green;
-}
+.btn-call{ background:linear-gradient(45deg, #0284c7, #0369a1); color:white; }
+.btn-whatsapp{ background:linear-gradient(45deg, #00c853, #00e676); color:white; }
+.btn-dispatch{ background:linear-gradient(45deg, #00c6ff, #0072ff); color:white; }
+.btn-bill{ background:linear-gradient(45deg, #eab308, #ca8a04); color:black; }
+.btn-feedback{ background:linear-gradient(45deg, #ff9800, #f57c00); color:white; }
+.btn-edit{ background:rgba(255, 255, 255, 0.1); border:1px solid rgba(255,255,255,0.2); color:white; }
+.btn-delete{ background:rgba(239, 68, 68, 0.2); border:1px solid rgba(239, 68, 68, 0.4); color:#ff6b6b; }
 
-.off{
-    color:red;
-}
-
-.small{
-    font-size:13px;
-    opacity:.8;
-}
-
-.success{
-    text-align:center;
-    color:#baffd2;
-    font-weight:bold;
-    margin-top:10px;
-}
-
-.progress{
-    text-align:center;
-    color:#fff;
-    margin-top:10px;
-    font-weight:bold;
-}
-
-/* ================= FEEDBACK ================= */
-
-.feedback-preview{
-    background:white;
-    color:#222;
-    border-radius:15px;
-    padding:20px;
-    margin-top:20px;
+/* FEEDBACK & BILL PREVIEWS */
+.feedback-preview, .driver-preview-card, .bill-preview-card{
+    background:rgba(0, 0, 0, 0.4);
+    border:1px solid rgba(255, 255, 255, 0.15);
+    color:#e0e0e0;
+    border-radius:16px;
+    padding:16px;
+    margin-top:16px;
     line-height:1.6;
     white-space:pre-line;
-    overflow-wrap:anywhere;
-}
-
-.feedback-title{
-    color:#234c9c;
-    font-weight:bold;
-    margin-bottom:10px;
-}
-
-/* ================= POST INFO ================= */
-
-.post-note{
-    background:#ffffff15;
-    border:1px solid #ffffff22;
-    padding:12px;
-    border-radius:12px;
-    margin-top:12px;
     font-size:13px;
+}
+
+.status{ font-weight:bold; }
+.status.on{ color:#00e676; }
+.status.off{ color:#ef4444; }
+
+.small{ font-size:12px; color:#88a0b0; }
+.progress{ text-align:center; color:#00c6ff; margin-top:10px; font-weight:bold; font-size:13px; }
+
+/* 📢 BROADCAST LIST */
+.broadcast-customer-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:14px;
+    margin-bottom:8px;
+    font-size:13px;
+}
+
+/* 👥 LOGGED-IN USERS TABLE */
+.users-table-container{
+    width:100%;
+    overflow-x:auto;
+    margin-top:14px;
+    border-radius:16px;
+    border:1px solid rgba(0, 198, 255, 0.2);
+}
+
+.users-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    text-align:left;
+}
+
+.users-table th{
+    background:rgba(0, 198, 255, 0.15);
+    color:#00c6ff;
+    padding:12px 14px;
+    font-weight:bold;
+    border-bottom:1px solid rgba(0, 198, 255, 0.3);
+}
+
+.users-table td{
+    padding:12px 14px;
+    border-bottom:1px solid rgba(255, 255, 255, 0.08);
+    color:#cbd5e1;
+}
+
+.users-table tr:hover td{
+    background:rgba(255, 255, 255, 0.04);
+}
+
+/* 🟢 TOAST NOTIFICATION */
+.app-toast{
+    position:fixed;
+    top:25px;
+    left:50%;
+    transform:translateX(-50%) translateY(-60px);
+    background:linear-gradient(135deg, rgba(2, 15, 28, 0.96), rgba(5, 25, 45, 0.96));
+    border:1px solid #00c6ff;
+    border-radius:30px;
+    padding:12px 24px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.8), 0 0 25px rgba(0,198,255,0.4);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    z-index:999999;
+    font-size:13px;
+    font-weight:700;
+    color:white;
+    opacity:0;
+    transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events:none;
+}
+
+.app-toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+.app-toast i{
+    font-size:17px;
+    color:#00e676;
+}
+
+/* 🚘 DRIVER DETAILS MODAL */
+.driver-modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0, 0, 0, 0.85);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:999999;
+    padding:16px;
+}
+
+.driver-modal-card{
+    width:100%;
+    max-width:400px;
+    background:linear-gradient(135deg, rgba(0, 198, 255, 0.15), rgba(2, 12, 22, 0.96));
+    border:1px solid rgba(0, 198, 255, 0.4);
+    border-radius:26px;
+    padding:26px 20px;
+    box-shadow:0 15px 50px rgba(0,0,0,0.8), 0 0 35px rgba(0, 198, 255, 0.25);
+    position:relative;
+    animation:modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.driver-modal-header{
+    text-align:center;
+    margin-bottom:16px;
+}
+
+.driver-modal-header i{
+    font-size:36px;
+    color:#00c6ff;
+    text-shadow:0 0 15px rgba(0,198,255,0.6);
+    margin-bottom:6px;
+}
+
+.driver-modal-header h3{
+    font-size:17px;
+    color:white;
+    font-weight:800;
+}
+
+.driver-modal-header p{
+    font-size:12px;
+    color:#cbd5e1;
+    margin-top:2px;
+}
+
+.trip-preview-box{
+    background:rgba(255, 255, 255, 0.05);
+    border:1px solid rgba(255, 255, 255, 0.12);
+    border-radius:14px;
+    padding:12px;
+    margin-bottom:14px;
+    font-size:12px;
+    line-height:1.5;
+    color:#cbd5e1;
+}
+
+.trip-preview-box b{
+    color:white;
+}
+
+.driver-modal-close{
+    position:absolute;
+    top:14px;
+    right:16px;
+    background:none;
+    border:none;
+    color:#88a0b0;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.driver-modal-close:hover{
+    color:#ff5252;
+}
+
+/* 🔴 DELETE CONFIRMATION MODAL */
+.confirm-modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0, 0, 0, 0.85);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:999999;
+    padding:16px;
+}
+
+.confirm-modal-card{
+    width:100%;
+    max-width:350px;
+    background:linear-gradient(135deg, #15090a, #07131e);
+    border:1px solid rgba(239, 68, 68, 0.5);
+    border-radius:24px;
+    padding:26px 20px;
+    text-align:center;
+    box-shadow:0 15px 50px rgba(0,0,0,0.8), 0 0 30px rgba(239, 68, 68, 0.25);
+    animation:modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalPop{
+    from{ opacity:0; transform:scale(0.85); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+.confirm-modal-card i{
+    font-size:40px;
+    color:#ef4444;
+    margin-bottom:12px;
+    text-shadow:0 0 15px rgba(239,68,68,0.6);
+}
+
+.confirm-modal-card h3{
+    font-size:18px;
+    color:white;
+    margin-bottom:6px;
+}
+
+.confirm-modal-card p{
+    font-size:13px;
+    color:#cbd5e1;
+    margin-bottom:20px;
     line-height:1.5;
 }
 
-/* ================= MOBILE ================= */
-
-@media(max-width:600px){
-
-    #loginCard{
-        margin-top:110px;
-    }
-
-    .card{
-        padding:25px;
-    }
-
-    .header h1{
-        font-size:21px;
-    }
-
-    .tabs{
-        display:grid;
-        grid-template-columns:1fr 1fr;
-    }
-
-    .tab{
-        width:100%;
-    }
-
-    #dashboard{
-        padding:12px;
-    }
-
-    .panel{
-        padding:18px;
-    }
-
-    .customer-buttons button{
-        min-width:90px;
-        font-size:12px;
-        padding:11px 8px;
-    }
-
+.confirm-actions{
+    display:flex;
+    gap:10px;
 }
 
-</style>
+.confirm-btn-cancel{
+    flex:1;
+    padding:11px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    color:white;
+    font-size:12.5px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
 
+.confirm-btn-danger{
+    flex:1;
+    padding:11px;
+    border-radius:20px;
+    background:linear-gradient(45deg, #ef4444, #dc2626);
+    border:none;
+    color:white;
+    font-size:12.5px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 3px 12px rgba(239,68,68,0.4);
+    transition:.3s;
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+@media(max-width:600px){
+    .tabs{ display:grid; grid-template-columns:1fr 1fr; }
+    .customer-buttons button, .customer-buttons a{ min-width:50px; font-size:10.5px; }
+}
+</style>
 </head>
 
 <body>
 
+<div class="bg-glow"></div>
 
-<!-- ================================================= -->
 <!-- LOGIN -->
-<!-- ================================================= -->
+<div id="loginCard">
+    <div class="login-glass-card">
+        <div class="logo-badge">
+            <img src="logo.png" alt="SHREE DEVI TRAVELS">
+        </div>
+        <div class="brand-title">SHREE DEVI TRAVELS</div>
+        <div class="brand-sub">MANIPAL</div>
+        <h2 style="font-size:16px;margin-bottom:14px;color:#cbd5e1;">ADMIN PORTAL LOGIN</h2>
 
-<div
-id="loginCard"
-class="card">
+        <input type="email" id="email" placeholder="Admin Email Address" autocomplete="username">
+        <input type="password" id="password" placeholder="Admin Password" autocomplete="current-password">
 
-    <div class="logo">
-
-        <img
-        src="logo.png"
-        alt="SHREE DEVI TRAVELS">
-
-    </div>
-
-    <div class="brand">
-        SHREE DEVI TRAVELS
-    </div>
-
-    <div class="manipal">
-        MANIPAL
-    </div>
-
-    <h2>
-        ADMIN LOGIN
-    </h2>
-
-    <input
-    type="email"
-    id="email"
-    placeholder="Admin Email"
-    autocomplete="username">
-
-    <input
-    type="password"
-    id="password"
-    placeholder="Password"
-    autocomplete="current-password">
-
-    <button
-    class="login"
-    id="loginButton"
-    onclick="login()">
-
-        🔐 LOGIN
-
-    </button>
-
-    <div
-    id="loginError"
-    class="login-error">
-    </div>
-
-</div>
-
-
-<!-- ================================================= -->
-<!-- DASHBOARD -->
-<!-- ================================================= -->
-
-<div id="dashboard">
-
-    <div class="header">
-
-        <h1>
-            SHREE DEVI TRAVELS
-            <small>ADMIN</small>
-        </h1>
-
-        <button
-        class="logout"
-        onclick="logout()">
-
-            🚪 Logout
-
+        <button class="btn-primary" id="loginButton" onclick="login()">
+            <i class="fa-solid fa-lock"></i> Login to Portal
         </button>
-
+        <div id="loginError" class="login-error"></div>
     </div>
-
-
-    <div class="container">
-
-
-        <!-- TABS -->
-
-        <div class="tabs">
-
-            <button
-            class="tab active"
-            onclick="showSection('posts',this)">
-
-                📰 Posts
-
-            </button>
-
-            <button
-            class="tab"
-            onclick="showSection('customers',this)">
-
-                👥 Customers
-
-            </button>
-
-            <button
-            class="tab"
-            onclick="showSection('feedback',this)">
-
-                📝 Feedback
-
-            </button>
-
-            <button
-            class="tab"
-            onclick="showSection('addCustomer',this)">
-
-                ➕ Add Customer
-
-            </button>
-
-        </div>
-
-
-        <!-- ================================================= -->
-        <!-- POSTS -->
-        <!-- ================================================= -->
-
-        <div
-        id="posts"
-        class="section active">
-
-            <div class="panel">
-
-                <h2>
-                    📰 CREATE POST
-                </h2>
-
-                <input
-                type="text"
-                id="title"
-                placeholder="Post Title">
-
-                <input
-                type="file"
-                id="image"
-                accept="image/jpeg,image/png,image/webp"
-                onchange="previewImage(event)">
-
-                <img
-                id="imagePreview"
-                class="image-preview"
-                alt="Selected Image">
-
-                <textarea
-                id="content"
-                placeholder="Post Content"></textarea>
-
-                <button
-                class="publish"
-                id="publishButton"
-                onclick="addPost()">
-
-                    🚀 Publish Post
-
-                </button>
-
-                <div
-                id="uploadProgress"
-                class="progress">
-                </div>
-
-                <div
-                id="postMsg"
-                class="success">
-                </div>
-
-                <div class="post-note">
-
-                    💡 <b>Image:</b>
-                    JPG, PNG or WebP only.
-                    Maximum size: 10 MB.
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ================================================= -->
-        <!-- CUSTOMERS -->
-        <!-- ================================================= -->
-
-        <div
-        id="customers"
-        class="section">
-
-            <div class="panel">
-
-                <h2>
-                    👥 CUSTOMER MANAGEMENT
-                </h2>
-
-                <input
-                class="search"
-                type="text"
-                id="searchCustomer"
-                placeholder="🔎 Search customer..."
-                oninput="searchCustomers()">
-
-                <div
-                id="customerCount"
-                class="small">
-
-                    Loading...
-
-                </div>
-
-                <div
-                id="customerGrid"
-                class="customer-grid">
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ================================================= -->
-        <!-- FEEDBACK -->
-        <!-- ================================================= -->
-
-        <div
-        id="feedback"
-        class="section">
-
-            <div class="panel">
-
-                <h2>
-                    📝 CUSTOMER FEEDBACK
-                </h2>
-
-                <p style="text-align:center">
-
-                    Select a customer and send a
-                    professional feedback request.
-
-                </p>
-
-                <select
-                id="feedbackCustomer"
-                onchange="previewFeedback()">
-
-                    <option value="">
-                        Select Customer
-                    </option>
-
-                </select>
-
-                <div
-                id="feedbackPreview"
-                class="feedback-preview"
-                style="display:none">
-                </div>
-
-                <button
-                class="save"
-                onclick="sendFeedback()">
-
-                    💬 Send Feedback Request
-
-                </button>
-
-                <div
-                id="feedbackMsg"
-                class="success">
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ================================================= -->
-        <!-- ADD CUSTOMER -->
-        <!-- ================================================= -->
-
-        <div
-        id="addCustomer"
-        class="section">
-
-            <div class="panel">
-
-                <h2 id="customerFormTitle">
-                    ➕ ADD CUSTOMER
-                </h2>
-
-                <input
-                type="text"
-                id="customerName"
-                placeholder="Customer Name">
-
-                <input
-                type="tel"
-                id="customerPhone"
-                placeholder="WhatsApp Number e.g. 919876543210">
-
-                <input
-                type="text"
-                id="pickupLocation"
-                placeholder="📍 Pickup Location">
-
-                <input
-                type="text"
-                id="dropLocation"
-                placeholder="📍 Drop Location">
-
-                <input
-                type="date"
-                id="travelDate">
-
-                <input
-                type="text"
-                id="vehicle"
-                placeholder="🚕 Vehicle / Trip Details">
-
-                <select id="reminder">
-
-                    <option value="true">
-                        🔔 Monthly Reminder ON
-                    </option>
-
-                    <option value="false">
-                        🔕 Monthly Reminder OFF
-                    </option>
-
-                </select>
-
-                <button
-                class="save"
-                onclick="saveCustomer()">
-
-                    💾 Save Customer
-
-                </button>
-
-                <button
-                id="cancelEdit"
-                class="cancel"
-                onclick="cancelEdit()"
-                style="display:none">
-
-                    Cancel Edit
-
-                </button>
-
-                <div
-                id="customerMsg"
-                class="success">
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
 </div>
 
+<!-- DASHBOARD -->
+<div id="dashboard">
+    <div class="admin-header">
+        <h1>SHREE DEVI TRAVELS <span>ADMIN</span></h1>
+        <button class="btn-logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
 
-<!-- ================================================= -->
-<!-- FIREBASE -->
-<!-- ================================================= -->
+    <!-- 📊 STATS DASHBOARD SUMMARY -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <i class="fa-solid fa-users"></i>
+            <div class="stat-number" id="statTotalCustomers">0</div>
+            <div class="stat-label">Trips Booked</div>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-user-check" style="color:#00e676"></i>
+            <div class="stat-number" id="statRegisteredUsers" style="color:#00e676">0</div>
+            <div class="stat-label">Registered Accounts</div>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-calendar-day"></i>
+            <div class="stat-number" id="statTodayTrips">0</div>
+            <div class="stat-label">Today's Trips</div>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-route"></i>
+            <div class="stat-number" id="statScheduledTrips">0</div>
+            <div class="stat-label">Scheduled</div>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-sack-dollar" style="color:#00e676"></i>
+            <div class="stat-number" id="statNetProfit" style="color:#00e676">₹0</div>
+            <div class="stat-label">Net Profit</div>
+        </div>
+    </div>
 
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab active" onclick="showSection('customers',this)"><i class="fa-solid fa-users"></i> Customers</button>
+        <button class="tab" onclick="showSection('registeredUsersSection',this)"><i class="fa-solid fa-id-card-clip"></i> Logged-in Users</button>
+        <button class="tab" onclick="showSection('driverDuty',this)"><i class="fa-solid fa-taxi"></i> Driver Duty</button>
+        <button class="tab" onclick="showSection('billingSection',this)"><i class="fa-solid fa-file-invoice-dollar"></i> Bill / Invoice</button>
+        <button class="tab" onclick="showSection('notifManagerSection',this)"><i class="fa-solid fa-bell"></i> Notifications</button>
+        <button class="tab" onclick="showSection('broadcastSection',this)"><i class="fa-solid fa-bullhorn"></i> Broadcast Offers</button>
+        <button class="tab" onclick="showSection('feedback',this)"><i class="fa-solid fa-comments"></i> Feedback</button>
+        <button class="tab" onclick="showSection('addCustomer',this)"><i class="fa-solid fa-user-plus"></i> Add Trip</button>
+        <button class="tab" onclick="showSection('posts',this)"><i class="fa-solid fa-newspaper"></i> Posts</button>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div id="customers" class="section active">
+        <div class="panel">
+            <div class="customer-top-bar">
+                <h2><i class="fa-solid fa-users-gear"></i> Customer Database (Trips)</h2>
+                <button onclick="exportToCSV()" style="background:linear-gradient(45deg, #10b981, #059669);font-size:12px;padding:8px 14px;">
+                    <i class="fa-solid fa-file-excel"></i> Export Excel
+                </button>
+            </div>
+
+            <!-- 📅 QUICK TRIP FILTERS -->
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="setTripFilter('all', this)">All Trips</button>
+                <button class="filter-btn" onclick="setTripFilter('today', this)">🔥 Today</button>
+                <button class="filter-btn" onclick="setTripFilter('tomorrow', this)">⚡ Tomorrow</button>
+                <button class="filter-btn" onclick="setTripFilter('Scheduled', this)">🟡 Scheduled</button>
+                <button class="filter-btn" onclick="setTripFilter('Completed', this)">🟢 Completed</button>
+                <button class="filter-btn" onclick="setTripFilter('Cancelled', this)">🔴 Cancelled</button>
+            </div>
+
+            <input class="search" type="text" id="searchCustomer" placeholder="🔎 Search by name, phone, or location..." oninput="searchCustomers()">
+            <div id="customerCount" class="small">Loading customers...</div>
+            <div id="customerGrid" class="customer-grid"></div>
+        </div>
+    </div>
+
+    <!-- 👥 REGISTERED / LOGGED-IN USERS TAB -->
+    <div id="registeredUsersSection" class="section">
+        <div class="panel">
+            <div class="customer-top-bar">
+                <h2><i class="fa-solid fa-id-card-clip"></i> Customer User Accounts</h2>
+                <span id="registeredUserCountBadge" class="small" style="color:#00c6ff;font-weight:bold;">Total: 0 Accounts</span>
+            </div>
+            <p style="font-size:13px;color:#88a0b0;margin-bottom:12px;">Customers who created an account / logged into the website:</p>
+
+            <input type="text" id="searchRegisteredUser" placeholder="🔎 Search user by name, phone or email..." oninput="filterRegisteredUsers()">
+
+            <div class="users-table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Customer Name</th>
+                            <th>Mobile Number</th>
+                            <th>Email Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registeredUsersTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🚖 DRIVER DUTY TAB -->
+    <div id="driverDuty" class="section">
+        <div class="panel">
+            <h2><i class="fa-solid fa-taxi"></i> Automatic Driver Duty Dispatch</h2>
+            <p style="font-size:13px;color:#88a0b0;margin-bottom:12px;">Select customer trip details and enter driver WhatsApp number to automatically send duty slip:</p>
+            
+            <label style="font-size:11.5px;color:#cbd5e1;font-weight:bold;">Select Customer Trip</label>
+            <select id="driverTripCustomerSelect" onchange="previewDriverDutyAuto()">
+                <option value="">Select Trip / Customer</option>
+            </select>
+
+            <div id="driverDutyPreview" class="driver-preview-card" style="display:none;"></div>
+
+            <label style="font-size:11.5px;color:#cbd5e1;font-weight:bold;margin-top:10px;display:block;">Driver WhatsApp Number</label>
+            <input type="tel" id="autoDriverPhone" placeholder="Enter Driver 10-digit mobile number">
+
+            <button class="btn-primary" style="background:linear-gradient(45deg, #7b2cbf, #9d4edd);margin-top:12px;" onclick="sendAutoDriverDuty()">
+                <i class="fa-brands fa-whatsapp"></i> Dispatch Duty Slip to Driver
+            </button>
+        </div>
+    </div>
+
+    <!-- 🧾 BILL & INVOICE GENERATOR -->
+    <div id="billingSection" class="section">
+        <div class="panel">
+            <h2><i class="fa-solid fa-file-invoice-dollar"></i> WhatsApp Bill & Receipt Generator</h2>
+            <p style="font-size:13px;color:#88a0b0;margin-bottom:12px;">Generate an official branded travel invoice and send directly to customer WhatsApp:</p>
+
+            <label style="font-size:11.5px;color:#cbd5e1;font-weight:bold;">Select Existing Customer (Optional)</label>
+            <select id="billCustomerSelect" onchange="autofillBillFromCustomer()">
+                <option value="">Select Customer to Auto-fill</option>
+            </select>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="text" id="billCustName" placeholder="Customer Name" oninput="calculateAndPreviewBill()">
+                <input type="tel" id="billCustPhone" placeholder="Customer Phone e.g. 9876543210" oninput="calculateAndPreviewBill()">
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="text" id="billRoute" placeholder="Route (e.g. Manipal to Airport)" oninput="calculateAndPreviewBill()">
+                <input type="text" id="billVehicle" placeholder="Vehicle (e.g. Innova Crysta)" oninput="calculateAndPreviewBill()">
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="number" id="billBaseFare" placeholder="Base Fare (₹)" oninput="calculateAndPreviewBill()">
+                <input type="number" id="billTollParking" placeholder="Toll / Parking (₹)" oninput="calculateAndPreviewBill()">
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="number" id="billDriverBata" placeholder="Driver Bata (₹)" oninput="calculateAndPreviewBill()">
+                <input type="number" id="billDiscount" placeholder="Discount (₹)" oninput="calculateAndPreviewBill()">
+            </div>
+
+            <div id="billPreview" class="bill-preview-card" style="display:none;"></div>
+
+            <button class="btn-primary" style="background:linear-gradient(45deg, #eab308, #ca8a04);color:black;margin-top:12px;" onclick="sendBillToCustomer()">
+                <i class="fa-brands fa-whatsapp"></i> Send Official Bill via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- 🔔 NOTIFICATION MANAGER SECTION -->
+    <div id="notifManagerSection" class="section">
+        <div class="panel">
+            <h2><i class="fa-solid fa-bell"></i> Manage In-App Notifications</h2>
+            <p style="font-size:13px;color:#88a0b0;margin-bottom:12px;">Add or publish notifications that appear when customers click the bell icon on the website:</p>
+            
+            <input type="text" id="adminNotifTitle" placeholder="Notification Title (e.g. 🎉 Spin & Win Live!)">
+            <textarea id="adminNotifText" placeholder="Notification Details (e.g. Try your luck to get up to 15% discount on rides.)"></textarea>
+            
+            <button class="btn-primary" onclick="publishAdminNotification()">
+                <i class="fa-solid fa-paper-plane"></i> Publish to Bell Icon
+            </button>
+
+            <div style="margin-top:20px;">
+                <h3 style="font-size:14px;color:#00c6ff;margin-bottom:10px;">Active Notifications List</h3>
+                <div id="adminNotifList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📢 CUSTOM OFFER & WHATSAPP BROADCASTER -->
+    <div id="broadcastSection" class="section">
+        <div class="panel">
+            <h2><i class="fa-solid fa-bullhorn"></i> Custom Offer & WhatsApp Broadcaster</h2>
+            <p style="font-size:13px;color:#88a0b0;margin-bottom:14px;">Type your custom offer details below (message automatically compiles in real-time):</p>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="text" id="offerTitle" placeholder="🎉 Offer Title (e.g. Dasara Festival Special)" oninput="generateCustomOfferMsg()">
+                <input type="text" id="offerDiscount" placeholder="🏷️ Discount / Deal (e.g. Flat ₹300 OFF / 15% OFF)" oninput="generateCustomOfferMsg()">
+            </div>
+
+            <input type="text" id="offerRoutes" placeholder="📍 Applicable Routes (e.g. Manipal to Airport, Bangalore, Goa)" oninput="generateCustomOfferMsg()">
+            <input type="text" id="offerVehicles" placeholder="🚘 Vehicles (e.g. Innova Crysta, Tempo Traveller, Taisor)" oninput="generateCustomOfferMsg()">
+            
+            <label style="font-size:11.5px;color:#cbd5e1;font-weight:bold;margin-top:6px;display:block;">Final Message Preview (Editable):</label>
+            <textarea id="broadcastMessageText" style="min-height:140px;"></textarea>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px;flex-wrap:wrap;gap:8px;">
+                <h3 style="font-size:14px;color:#00c6ff;">Customer Queue (<span id="queueCount">0</span> Reminder ON Customers)</h3>
+                <button onclick="startAutoBroadcastQueue()" style="background:linear-gradient(45deg, #10b981, #059669);font-size:12px;padding:8px 16px;">
+                    <i class="fa-solid fa-bolt"></i> Send Next in Queue
+                </button>
+            </div>
+            <div id="broadcastList" style="max-height:260px;overflow-y:auto;padding-right:4px;"></div>
+        </div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div id="feedback" class="section">
+        <div class="panel">
+            <h2><i class="fa-solid fa-comment-dots"></i> Request Customer Review</h2>
+            <p style="font-size:13px;color:#88a0b0;margin-bottom:10px;">Select a customer to generate and send an official Google Review request via WhatsApp:</p>
+            <select id="feedbackCustomer" onchange="previewFeedback()">
+                <option value="">Select Customer</option>
+            </select>
+            <div id="feedbackPreview" class="feedback-preview" style="display:none"></div>
+            <button class="btn-primary" style="background:linear-gradient(45deg, #00c853, #00e676);margin-top:14px;" onclick="sendFeedback()">
+                <i class="fa-brands fa-whatsapp"></i> Send Review Request via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- ADD CUSTOMER (WITH PROFIT & EXPENSE TRACKER) -->
+    <div id="addCustomer" class="section">
+        <div class="panel">
+            <h2 id="customerFormTitle"><i class="fa-solid fa-user-plus"></i> Add New Trip Record</h2>
+            <input type="text" id="customerName" placeholder="Customer Full Name">
+            <input type="tel" id="customerPhone" placeholder="WhatsApp Number e.g. 9876543210">
+            <input type="text" id="pickupLocation" placeholder="📍 Pickup Location">
+            <input type="text" id="dropLocation" placeholder="🏁 Drop Destination">
+            <input type="date" id="travelDate">
+            <input type="text" id="vehicle" placeholder="🚕 Vehicle / Trip Package">
+            
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="number" id="tripFare" placeholder="💰 Total Fare (₹) e.g. 3000">
+                <input type="number" id="tripExpense" placeholder="⛽ Fuel/Driver Expense (₹) e.g. 1800">
+            </div>
+            
+            <select id="tripStatus">
+                <option value="Scheduled">🟡 Status: Scheduled</option>
+                <option value="Completed">🟢 Status: Completed</option>
+                <option value="Cancelled">🔴 Status: Cancelled</option>
+            </select>
+
+            <select id="reminder">
+                <option value="true">🔔 Monthly Travel Reminder ON</option>
+                <option value="false">🔕 Monthly Travel Reminder OFF</option>
+            </select>
+
+            <button class="btn-primary" onclick="saveCustomer()">
+                <i class="fa-solid fa-floppy-disk"></i> Save Trip Record
+            </button>
+            <button id="cancelEdit" class="btn-primary" style="background:rgba(255,255,255,0.1);margin-top:8px;display:none;" onclick="cancelEdit()">
+                Cancel Edit
+            </button>
+        </div>
+    </div>
+
+    <!-- POSTS -->
+    <div id="posts" class="section">
+        <div class="panel">
+            <h2><i class="fa-solid fa-pen-to-square"></i> Create Travel Post / Update</h2>
+            <input type="text" id="title" placeholder="Post Title">
+            <input type="file" id="image" accept="image/jpeg,image/png,image/webp" onchange="previewImage(event)">
+            <img id="imagePreview" class="image-preview" alt="Selected Image">
+            <textarea id="content" placeholder="Post description & updates..."></textarea>
+            <button class="btn-primary" id="publishButton" onclick="addPost()">
+                <i class="fa-solid fa-paper-plane"></i> Publish Post
+            </button>
+            <div id="uploadProgress" class="progress"></div>
+            <div class="post-note">
+                💡 <b>Image Guidelines:</b> JPG, PNG or WebP only. Maximum file size: 10 MB.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 🚘 DRIVER DETAILS MODAL -->
+<div class="driver-modal-overlay" id="driverModal">
+    <div class="driver-modal-card">
+        <button class="driver-modal-close" onclick="closeDriverModal()"><i class="fa-solid fa-xmark"></i></button>
+        <div class="driver-modal-header">
+            <i class="fa-solid fa-id-card"></i>
+            <h3>Share Driver Details</h3>
+            <p>Type driver & vehicle info to send to customer</p>
+        </div>
+
+        <div class="trip-preview-box" id="driverTripPreview"></div>
+
+        <div style="margin-bottom:8px;">
+            <input type="text" id="modalDriverName" placeholder="Driver Full Name (e.g. Ramesh)">
+        </div>
+        <div style="margin-bottom:8px;">
+            <input type="tel" id="modalDriverPhone" placeholder="Driver Phone Number (e.g. 9876543210)">
+        </div>
+        <div style="margin-bottom:8px;">
+            <input type="text" id="modalCarNumber" placeholder="Vehicle No. (e.g. KA 20 AB 1234)">
+        </div>
+        <div style="margin-bottom:12px;">
+            <input type="text" id="modalCarModel" placeholder="Car Model (e.g. Innova Crysta / Ertiga)">
+        </div>
+
+        <button class="btn-primary" style="background:linear-gradient(45deg, #00c6ff, #0072ff);" onclick="sendDriverDetailsToCustomer()">
+            <i class="fa-brands fa-whatsapp"></i> Send Details to Customer
+        </button>
+    </div>
+</div>
+
+<!-- 🔴 DELETE CONFIRMATION MODAL -->
+<div class="confirm-modal-overlay" id="confirmDeleteModal">
+    <div class="confirm-modal-card">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <h3 id="confirmTitle">Permanent Delete?</h3>
+        <p id="confirmDeleteText">Are you sure you want to permanently delete this customer record?</p>
+        <div class="confirm-actions">
+            <button class="confirm-btn-cancel" onclick="closeConfirmModal()">Cancel</button>
+            <button class="confirm-btn-danger" id="confirmExecuteBtn">Delete</button>
+        </div>
+    </div>
+</div>
+
+<!-- 🟢 TOAST NOTIFICATION -->
+<div class="app-toast" id="appToast">
+    <i class="fa-solid fa-circle-check" id="toastIcon"></i>
+    <span id="toastMsg">Action completed successfully</span>
+</div>
+
+<!-- FIREBASE SDK & APP LOGIC -->
 <script type="module">
-
-
-/* ================================================= */
-/* FIREBASE IMPORTS */
-/* ================================================= */
-
-import {
-    initializeApp
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-
-import {
-    getAuth,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-
-import {
-    getFirestore,
-    collection,
-    addDoc,
-    getDocs,
-    doc,
-    updateDoc,
-    deleteDoc,
-    serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-
-import {
-    getStorage,
-    ref,
-    uploadBytes,
-    getDownloadURL
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-
-
-/* ================================================= */
-/* FIREBASE CONFIG */
-/* ================================================= */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const firebaseConfig = {
-
-    apiKey:
-    "AIzaSyAhjwzCxbJGCH9gugYwOSi1y8a_KMF9i4A",
-
-    authDomain:
-    "shree-devi-travels-cab-manipal.firebaseapp.com",
-
-    projectId:
-    "shree-devi-travels-cab-manipal",
-
-    storageBucket:
-    "shree-devi-travels-cab-manipal.firebasestorage.app",
-
-    messagingSenderId:
-    "1053219618665",
-
-    appId:
-    "1:1053219618665:web:8425445106e1b3e494c7f8"
-
+    apiKey: "AIzaSyAhjwzCxbJGCH9gugYwOSi1y8a_KMF9i4A",
+    authDomain: "shree-devi-travels-cab-manipal.firebaseapp.com",
+    projectId: "shree-devi-travels-cab-manipal",
+    storageBucket: "shree-devi-travels-cab-manipal.firebasestorage.app",
+    messagingSenderId: "1053219618665",
+    appId: "1:1053219618665:web:8425445106e1b3e494c7f8"
 };
 
-
-/* ================================================= */
-/* INITIALIZE */
-/* ================================================= */
-
-const app =
-initializeApp(firebaseConfig);
-
-const auth =
-getAuth(app);
-
-const db =
-getFirestore(app);
-
-const storage =
-getStorage(app);
-
-
-/* ================================================= */
-/* GLOBAL VARIABLES */
-/* ================================================= */
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
 
 let customers = [];
-
+let registeredUsersList = [];
+let newsCount = 0;
 let editingCustomerId = null;
+let pendingDeleteCallback = null;
+let activeCustomerForDriver = null;
+let currentFilter = 'all';
+let broadcastIndex = 0;
 
+/* 🟢 SHOW TOAST */
+window.showToast = function(msg, isSuccess = true){
+    const toast = document.getElementById("appToast");
+    const icon = document.getElementById("toastIcon");
+    const text = document.getElementById("toastMsg");
 
-/* ================================================= */
+    text.innerText = msg;
+    if(isSuccess){
+        icon.className = "fa-solid fa-circle-check";
+        icon.style.color = "#00e676";
+        toast.style.borderColor = "#00c6ff";
+    }else{
+        icon.className = "fa-solid fa-circle-exclamation";
+        icon.style.color = "#ef4444";
+        toast.style.borderColor = "#ef4444";
+    }
+
+    toast.classList.add("show");
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3200);
+};
+
+/* 🔴 CONFIRMATION MODAL */
+window.showConfirmModal = function(title, text, callback){
+    document.getElementById("confirmTitle").innerText = title;
+    document.getElementById("confirmDeleteText").innerText = text;
+    document.getElementById("confirmDeleteModal").style.display = "flex";
+    pendingDeleteCallback = callback;
+};
+
+window.closeConfirmModal = function(){
+    document.getElementById("confirmDeleteModal").style.display = "none";
+    pendingDeleteCallback = null;
+};
+
+document.getElementById("confirmExecuteBtn").onclick = async function(){
+    if(typeof pendingDeleteCallback === "function"){
+        const cb = pendingDeleteCallback;
+        closeConfirmModal();
+        await cb();
+    }
+};
+
+/* 🔔 ADMIN NOTIFICATION PUBLISHER */
+window.publishAdminNotification = function(){
+    const title = document.getElementById("adminNotifTitle").value.trim();
+    const text = document.getElementById("adminNotifText").value.trim();
+
+    if(!title || !text){
+        window.showToast("Please enter both title and message.", false);
+        return;
+    }
+
+    let existingNotifs = JSON.parse(localStorage.getItem("sdtm_admin_notifications") || "[]");
+    const newNotif = { id: Date.now(), title: title, text: text, date: new Date().toLocaleDateString() };
+    
+    existingNotifs.unshift(newNotif);
+    localStorage.setItem("sdtm_admin_notifications", JSON.stringify(existingNotifs));
+
+    document.getElementById("adminNotifTitle").value = "";
+    document.getElementById("adminNotifText").value = "";
+
+    loadAdminNotificationsList();
+    window.showToast("Notification published successfully to Bell Icon!");
+};
+
+function loadAdminNotificationsList(){
+    const container = document.getElementById("adminNotifList");
+    if(!container) return;
+
+    let existingNotifs = JSON.parse(localStorage.getItem("sdtm_admin_notifications") || "[]");
+    container.innerHTML = "";
+
+    if(existingNotifs.length === 0){
+        container.innerHTML = "<p style='color:#88a0b0;font-size:12px;'>No active notifications published yet.</p>";
+        return;
+    }
+
+    existingNotifs.forEach((n, idx) => {
+        const div = document.createElement("div");
+        div.style.cssText = "background:rgba(255,255,255,0.05);border:1px solid rgba(0,198,255,0.2);padding:10px 12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;";
+        div.innerHTML = `
+            <div>
+                <b style="color:#00e676;">${escapeHTML(n.title)}</b><br>
+                <span style="color:#cbd5e1;">${escapeHTML(n.text)}</span>
+            </div>
+            <button onclick="deleteAdminNotification(${n.id})" style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.4);color:#ff6b6b;padding:6px 10px;border-radius:10px;font-size:11px;cursor:pointer;">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+        `;
+        container.appendChild(div);
+    });
+}
+
+window.deleteAdminNotification = function(id){
+    let existingNotifs = JSON.parse(localStorage.getItem("sdtm_admin_notifications") || "[]");
+    existingNotifs = existingNotifs.filter(n => n.id !== id);
+    localStorage.setItem("sdtm_admin_notifications", JSON.stringify(existingNotifs));
+    loadAdminNotificationsList();
+    window.showToast("Notification removed!");
+};
+
+/* 👥 LOAD AND RENDER REGISTERED USERS (FROM LOCAL STORAGE) */
+function loadRegisteredUsers(){
+    registeredUsersList = JSON.parse(localStorage.getItem("sdtm_registered_users") || "[]");
+    renderRegisteredUsers(registeredUsersList);
+    updateDashboardStats();
+}
+
+function renderRegisteredUsers(list){
+    const tbody = document.getElementById("registeredUsersTableBody");
+    const badge = document.getElementById("registeredUserCountBadge");
+    if(!tbody) return;
+
+    if(badge) badge.innerText = `Total: ${list.length} Accounts`;
+    tbody.innerHTML = "";
+
+    if(list.length === 0){
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#88a0b0;padding:20px;">No registered accounts found yet.</td></tr>`;
+        return;
+    }
+
+    list.forEach((u, idx) => {
+        const tr = document.createElement("tr");
+        const cleanPhone = (u.phone || "").replace(/\D/g, "");
+        tr.innerHTML = `
+            <td>${idx + 1}</td>
+            <td style="font-weight:bold;color:#00c6ff;"><i class="fa-solid fa-user"></i> ${escapeHTML(u.name || "Customer")}</td>
+            <td>
+                <a href="tel:${cleanPhone}" style="color:#00e676;text-decoration:none;font-weight:bold;">
+                    <i class="fa-solid fa-phone"></i> ${escapeHTML(u.phone || "")}
+                </a>
+            </td>
+            <td>${u.email ? escapeHTML(u.email) : '<span style="color:#64748b;">Not provided</span>'}</td>
+            <td>
+                <div style="display:flex;gap:6px;">
+                    <a href="https://wa.me/91${cleanPhone}" target="_blank" style="background:linear-gradient(45deg,#00c853,#00e676);color:white;padding:6px 10px;border-radius:12px;font-size:11px;text-decoration:none;font-weight:bold;display:inline-flex;align-items:center;gap:3px;">
+                        <i class="fa-brands fa-whatsapp"></i> Chat
+                    </a>
+                    <button onclick="deleteRegisteredUser('${escapeHTML(u.phone)}')" style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.4);color:#ff6b6b;padding:6px 10px;border-radius:12px;font-size:11px;cursor:pointer;">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+window.filterRegisteredUsers = function(){
+    const query = document.getElementById("searchRegisteredUser").value.toLowerCase().trim();
+    if(!query){
+        renderRegisteredUsers(registeredUsersList);
+        return;
+    }
+    const filtered = registeredUsersList.filter(u => 
+        (u.name || "").toLowerCase().includes(query) ||
+        (u.phone || "").includes(query) ||
+        (u.email || "").toLowerCase().includes(query)
+    );
+    renderRegisteredUsers(filtered);
+};
+
+window.deleteRegisteredUser = function(phone){
+    window.showConfirmModal("Delete User Account?", `Are you sure you want to remove account with phone: ${phone}?`, () => {
+        registeredUsersList = registeredUsersList.filter(u => u.phone !== phone);
+        localStorage.setItem("sdtm_registered_users", JSON.stringify(registeredUsersList));
+        
+        const currentSession = JSON.parse(localStorage.getItem("sdtm_customer_user") || "null");
+        if(currentSession && currentSession.phone === phone){
+            localStorage.removeItem("sdtm_customer_user");
+        }
+        
+        filterRegisteredUsers();
+        updateDashboardStats();
+        window.showToast("User account deleted successfully!");
+    });
+};
+
+/* 📊 DASHBOARD STATS (CANCELLED TRIPS EXCLUDED FROM PROFIT) */
+function updateDashboardStats(){
+    const today = new Date().toISOString().slice(0,10);
+    const total = customers.length;
+    const scheduled = customers.filter(c => (c.status || "Scheduled") === "Scheduled").length;
+    const todayTrips = customers.filter(c => c.travelDate === today && c.status !== "Cancelled").length;
+    const regUsersCount = registeredUsersList.length;
+
+    let netProfit = 0;
+    customers.forEach(c => {
+        if(c.status !== "Cancelled"){
+            const fare = parseFloat(c.fare) || 0;
+            const exp = parseFloat(c.expense) || 0;
+            netProfit += (fare - exp);
+        }
+    });
+
+    document.getElementById("statTotalCustomers").innerText = total;
+    document.getElementById("statRegisteredUsers").innerText = regUsersCount;
+    document.getElementById("statScheduledTrips").innerText = scheduled;
+    document.getElementById("statTodayTrips").innerText = todayTrips;
+    document.getElementById("statNetProfit").innerText = "₹" + netProfit.toLocaleString();
+}
+
+/* 📅 FILTER CUSTOMERS */
+window.setTripFilter = function(filter, btn){
+    currentFilter = filter;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    if(btn) btn.classList.add("active");
+    filterCustomers();
+};
+
+function filterCustomers(){
+    const today = new Date().toISOString().slice(0,10);
+    const tomDate = new Date();
+    tomDate.setDate(tomDate.getDate() + 1);
+    const tomorrow = tomDate.toISOString().slice(0,10);
+
+    const query = document.getElementById("searchCustomer").value.toLowerCase().trim();
+
+    let list = customers.filter(c => {
+        if(currentFilter === 'today') return c.travelDate === today;
+        if(currentFilter === 'tomorrow') return c.travelDate === tomorrow;
+        if(currentFilter === 'Scheduled') return (c.status || 'Scheduled') === 'Scheduled';
+        if(currentFilter === 'Completed') return c.status === 'Completed';
+        if(currentFilter === 'Cancelled') return c.status === 'Cancelled';
+        return true;
+    });
+
+    if(query){
+        list = list.filter(c => (
+            (c.name || "").toLowerCase().includes(query) ||
+            (c.phone || "").includes(query) ||
+            (c.pickupLocation || "").toLowerCase().includes(query) ||
+            (c.dropLocation || "").toLowerCase().includes(query) ||
+            (c.vehicle || "").toLowerCase().includes(query)
+        ));
+    }
+
+    displayCustomers(list);
+}
+
+/* 📁 EXPORT TO CSV */
+window.exportToCSV = function(){
+    if(!customers.length){
+        window.showToast("No customer records to export.", false);
+        return;
+    }
+
+    let csv = "Name,Phone,Pickup,Drop,Travel Date,Vehicle,Fare (INR),Expense (INR),Profit (INR),Status,Reminder\n";
+    customers.forEach(c => {
+        const isCancelled = (c.status === "Cancelled");
+        const fare = parseFloat(c.fare) || 0;
+        const exp = parseFloat(c.expense) || 0;
+        const profit = isCancelled ? 0 : (fare - exp);
+
+        const row = [
+            `"${c.name || ''}"`,
+            `"${c.phone || ''}"`,
+            `"${c.pickupLocation || ''}"`,
+            `"${c.dropLocation || ''}"`,
+            `"${c.travelDate || ''}"`,
+            `"${c.vehicle || ''}"`,
+            `"${fare}"`,
+            `"${exp}"`,
+            `"${profit}"`,
+            `"${c.status || 'Scheduled'}"`,
+            `"${c.reminder ? 'ON' : 'OFF'}"`
+        ];
+        csv += row.join(",") + "\n";
+    });
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    link.setAttribute("href", url);
+    link.setAttribute("download", `ShreeDevi_Bookings_${new Date().toISOString().slice(0,10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.showToast("Customer database exported to CSV!");
+};
+
+/* 🧾 BILL & INVOICE SYSTEM */
+function loadBillingCustomerDropdown(){
+    const select = document.getElementById("billCustomerSelect");
+    if(!select) return;
+
+    select.innerHTML = '<option value="">Select Customer to Auto-fill</option>';
+    customers.forEach(c => {
+        const option = document.createElement("option");
+        option.value = c.id;
+        option.textContent = `${c.name} (${c.pickupLocation || 'Pickup'} ➔ ${c.dropLocation || 'Drop'})`;
+        select.appendChild(option);
+    });
+}
+
+window.autofillBillFromCustomer = function(){
+    const id = document.getElementById("billCustomerSelect").value;
+    if(!id) return;
+    const c = customers.find(item => item.id === id);
+    if(!c) return;
+
+    document.getElementById("billCustName").value = c.name || "";
+    document.getElementById("billCustPhone").value = (c.phone || "").replace(/^91/, "");
+    document.getElementById("billRoute").value = `${c.pickupLocation || ''} to ${c.dropLocation || ''}`;
+    document.getElementById("billVehicle").value = c.vehicle || "Cab";
+    document.getElementById("billBaseFare").value = c.fare || "";
+    document.getElementById("billTollParking").value = "";
+    document.getElementById("billDriverBata").value = "";
+    document.getElementById("billDiscount").value = "";
+
+    calculateAndPreviewBill();
+};
+
+window.openBillForCustomer = function(id){
+    showSection('billingSection', document.querySelectorAll('.tab')[3]);
+    document.getElementById("billCustomerSelect").value = id;
+    autofillBillFromCustomer();
+};
+
+window.calculateAndPreviewBill = function(){
+    const name = document.getElementById("billCustName").value.trim() || "Customer";
+    const route = document.getElementById("billRoute").value.trim() || "Local / Outstation";
+    const vehicle = document.getElementById("billVehicle").value.trim() || "Cab";
+
+    const base = parseFloat(document.getElementById("billBaseFare").value) || 0;
+    const toll = parseFloat(document.getElementById("billTollParking").value) || 0;
+    const bata = parseFloat(document.getElementById("billDriverBata").value) || 0;
+    const discount = parseFloat(document.getElementById("billDiscount").value) || 0;
+
+    const total = base + toll + bata - discount;
+    const billPreview = document.getElementById("billPreview");
+
+    const billMsg = `🧾 *SHREE DEVI TRAVELS MANIPAL*
+━━━━━━━━━━━━━━━━━━
+📄 *TRAVEL INVOICE / TRIP RECEIPT*
+
+👤 *Customer Name:* ${name}
+📍 *Trip Route:* ${route}
+🚘 *Vehicle:* ${vehicle}
+📅 *Date:* ${new Date().toLocaleDateString()}
+━━━━━━━━━━━━━━━━━━
+💵 *Base Fare:* ₹${base}
+🛣️ *Toll / Parking:* ₹${toll}
+👨‍✈️ *Driver Bata:* ₹${bata}
+🏷️ *Discount:* -₹${discount}
+━━━━━━━━━━━━━━━━━━
+💰 *TOTAL AMOUNT PAYABLE: ₹${total}*
+━━━━━━━━━━━━━━━━━━
+*Payment Mode:* UPI / Cash / Online
+📞 *Support:* 6362635718
+*Thank you for travelling with us!* 🙏`;
+
+    billPreview.innerText = billMsg;
+    billPreview.style.display = "block";
+};
+
+window.sendBillToCustomer = function(){
+    let phone = document.getElementById("billCustPhone").value.trim().replace(/\D/g, "");
+    if(phone.length === 10) phone = "91" + phone;
+
+    if(phone.length !== 12 || !phone.startsWith("91")){
+        window.showToast("Please enter a valid 10-digit customer phone number.", false);
+        return;
+    }
+
+    const billText = document.getElementById("billPreview").innerText;
+    if(!billText){
+        window.showToast("Please enter billing details first.", false);
+        return;
+    }
+
+    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(billText), "_blank");
+    window.showToast("Invoice opened in WhatsApp!");
+};
+
+/* 📢 CUSTOM BROADCAST BUILDER & SEQUENTIAL SENDER */
+window.generateCustomOfferMsg = function(){
+    const title = document.getElementById("offerTitle").value.trim() || "SPECIAL TRAVEL OFFER";
+    const discount = document.getElementById("offerDiscount").value.trim() || "Best Discounted Rates";
+    const routes = document.getElementById("offerRoutes").value.trim() || "Local & Outstation Trips";
+    const vehicles = document.getElementById("offerVehicles").value.trim() || "All Premium Vehicles";
+
+    const customMsg = `✨ *${title.toUpperCase()} - SHREE DEVI TRAVELS* 🚖
+━━━━━━━━━━━━━━━━━━
+🎉 *EXCLUSIVE CUSTOMER OFFER*
+
+Dear Valued Customer,
+Greetings from *SHREE DEVI TRAVELS MANIPAL*! 🙏✨
+
+We are excited to bring you a special travel deal:
+
+🏷️ *Offer:* ${discount}
+📍 *Applicable Routes:* ${routes}
+🚘 *Vehicles Available:* ${vehicles}
+
+✔️ Sanitized & Air-Conditioned Cabs
+✔️ 24/7 Doorstep Pickup & Professional Drivers
+✔️ Outstation, Airport & Family Tour Packages
+
+📞 *Call / WhatsApp to Book:* 6362635718 / 7019849902
+🌐 *Website:* https://shreedevitravels.github.io/Shree_devi_travels_manipal/
+
+━━━━━━━━━━━━━━━━━━
+*Your Journey, Our Responsibility!* ❤️`;
+
+    document.getElementById("broadcastMessageText").value = customMsg;
+};
+
+function renderBroadcastQueue(){
+    const container = document.getElementById("broadcastList");
+    const countBadge = document.getElementById("queueCount");
+    if(!container) return;
+
+    const reminderCustomers = customers.filter(c => c.reminder === true);
+    if(countBadge) countBadge.innerText = reminderCustomers.length;
+    container.innerHTML = "";
+
+    if(reminderCustomers.length === 0){
+        container.innerHTML = "<p style='color:#88a0b0;font-size:12px;'>No customers with Reminder ON.</p>";
+        return;
+    }
+
+    reminderCustomers.forEach((c, idx) => {
+        const item = document.createElement("div");
+        item.className = "broadcast-customer-item";
+        item.innerHTML = `
+            <div>
+                <b>#${idx + 1} ${escapeHTML(c.name)}</b> (${escapeHTML(c.phone)})
+            </div>
+            <button onclick="sendSingleBroadcast('${escapeHTML(c.phone)}')" style="background:linear-gradient(45deg,#00c853,#00e676);font-size:11px;padding:6px 12px;border-radius:14px;color:white;">
+                <i class="fa-brands fa-whatsapp"></i> Send
+            </button>
+        `;
+        container.appendChild(item);
+    });
+}
+
+window.sendSingleBroadcast = function(phone){
+    const msg = document.getElementById("broadcastMessageText").value.trim();
+    if(!msg){
+        window.showToast("Please enter an offer message.", false);
+        return;
+    }
+    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
+};
+
+window.startAutoBroadcastQueue = function(){
+    const reminderCustomers = customers.filter(c => c.reminder === true);
+    const msg = document.getElementById("broadcastMessageText").value.trim();
+
+    if(!msg){
+        window.showToast("Please enter or generate an offer message first.", false);
+        return;
+    }
+
+    if(reminderCustomers.length === 0){
+        window.showToast("No customers found with Reminder ON.", false);
+        return;
+    }
+
+    if(broadcastIndex >= reminderCustomers.length){
+        broadcastIndex = 0;
+    }
+
+    const currentCustomer = reminderCustomers[broadcastIndex];
+    window.open("https://wa.me/" + currentCustomer.phone + "?text=" + encodeURIComponent(msg), "_blank");
+    broadcastIndex++;
+
+    if(broadcastIndex < reminderCustomers.length){
+        window.showToast(`Sent to ${currentCustomer.name} (${broadcastIndex}/${reminderCustomers.length}). Click button to send next.`);
+    }else{
+        window.showToast(`🎉 Sent to last customer (${broadcastIndex}/${reminderCustomers.length})!`);
+    }
+};
+
+/* 🚘 DRIVER DETAILS MODAL */
+window.closeDriverModal = function(){
+    document.getElementById("driverModal").style.display = "none";
+    activeCustomerForDriver = null;
+};
+
+window.sendDriverDetailsToCustomer = function(){
+    if(!activeCustomerForDriver) return;
+
+    const driverName = document.getElementById("modalDriverName").value.trim();
+    const driverPhone = document.getElementById("modalDriverPhone").value.trim();
+    const carNumber = document.getElementById("modalCarNumber").value.trim();
+    const carModel = document.getElementById("modalCarModel").value.trim();
+
+    if(!driverName || !driverPhone || !carNumber){
+        window.showToast("Please enter Driver Name, Phone and Car Number.", false);
+        return;
+    }
+
+    const c = activeCustomerForDriver;
+    const pickup = c.pickupLocation || "Pickup Location";
+    const drop = c.dropLocation || "Destination";
+    const date = c.travelDate || "As Scheduled";
+    const vehicle = carModel || c.vehicle || "Cab";
+
+    const customerMsg = `🚖 *SHREE DEVI TRAVELS MANIPAL*
+━━━━━━━━━━━━━━━━━━
+✅ *BOOKING CONFIRMED & DRIVER ASSIGNED*
+
+Dear *${c.name}*,
+Greetings from Shree Devi Travels! Your vehicle has been assigned for your upcoming trip.
+
+👨‍✈️ *Driver Details:*
+👤 *Driver Name:* ${driverName}
+📞 *Driver Contact:* ${driverPhone}
+🚘 *Vehicle:* ${vehicle}
+🔢 *Vehicle No:* ${carNumber}
+
+📍 *Route:* ${pickup} ➔ ${drop}
+📅 *Journey Date:* ${date}
+━━━━━━━━━━━━━━━━━━
+Our driver will contact you before arrival. For any assistance:
+📞 +91 63626 35718 / +91 70198 49902
+
+*Thank you for choosing Shree Devi Travels! Wish you a safe journey.* 🙏`;
+
+    closeDriverModal();
+    window.open("https://wa.me/" + c.phone + "?text=" + encodeURIComponent(customerMsg), "_blank");
+    window.showToast("Opening WhatsApp to send Driver Details to Customer...");
+};
+
+/* 🚖 AUTOMATIC DRIVER DUTY */
+function loadDriverDropdown(){
+    const select = document.getElementById("driverTripCustomerSelect");
+    if(!select) return;
+
+    select.innerHTML = '<option value="">Select Trip / Customer</option>';
+    customers.forEach(c => {
+        const option = document.createElement("option");
+        option.value = c.id;
+        option.textContent = `${c.name} (${c.pickupLocation || 'Pickup'} ➔ ${c.dropLocation || 'Drop'})`;
+        select.appendChild(option);
+    });
+}
+
+window.previewDriverDutyAuto = function(){
+    const id = document.getElementById("driverTripCustomerSelect").value;
+    const preview = document.getElementById("driverDutyPreview");
+
+    if(!id){
+        preview.style.display = "none";
+        preview.innerText = "";
+        return;
+    }
+
+    const c = customers.find(item => item.id === id);
+    if(!c){
+        preview.style.display = "none";
+        return;
+    }
+
+    const pickup = c.pickupLocation || "Pickup Location";
+    const drop = c.dropLocation || "Drop Location";
+    const date = c.travelDate || "As Scheduled";
+    const vehicle = c.vehicle || "Assigned Cab";
+    const fare = c.fare ? `₹${c.fare}` : "Standard Fare";
+    const mapsPickup = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(pickup + " Manipal");
+
+    const dutyMessage = `🚖 *SHREE DEVI TRAVELS - DRIVER DUTY SLIP*
+━━━━━━━━━━━━━━━━━━
+🚨 *NEW TRIP ASSIGNED*
+
+👤 *Customer Name:* ${c.name}
+📞 *Call Customer:* ${c.phone}
+📍 *Pickup Location:* ${pickup}
+🗺️ *Map Route Link:* ${mapsPickup}
+🏁 *Drop Destination:* ${drop}
+📅 *Journey Date:* ${date}
+🚘 *Vehicle Type:* ${vehicle}
+💰 *Trip Fare:* ${fare}
+━━━━━━━━━━━━━━━━━━
+*Authorized By:* Shree Devi Travels Manipal
+📞 6362635718`;
+
+    preview.innerText = dutyMessage;
+    preview.style.display = "block";
+};
+
+window.sendAutoDriverDuty = function(){
+    const id = document.getElementById("driverTripCustomerSelect").value;
+    const phoneInput = document.getElementById("autoDriverPhone");
+    const driverPhone = phoneInput.value.trim();
+
+    if(!id){
+        window.showToast("Please select a trip first.", false);
+        return;
+    }
+
+    let cleanPhone = driverPhone.replace(/\D/g, "");
+    if(cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+
+    if(cleanPhone.length !== 12 || !cleanPhone.startsWith("91")){
+        window.showToast("Please enter a valid 10-digit driver mobile number.", false);
+        return;
+    }
+
+    const c = customers.find(item => item.id === id);
+    if(!c) return;
+
+    const pickup = c.pickupLocation || "Pickup Location";
+    const drop = c.dropLocation || "Drop Location";
+    const date = c.travelDate || "As Scheduled";
+    const vehicle = c.vehicle || "Assigned Cab";
+    const fare = c.fare ? `₹${c.fare}` : "Standard Fare";
+    const mapsPickup = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(pickup + " Manipal");
+
+    const dutyMessage = `🚖 *SHREE DEVI TRAVELS - DRIVER DUTY SLIP*
+━━━━━━━━━━━━━━━━━━
+🚨 *NEW TRIP ASSIGNED*
+
+👤 *Customer Name:* ${c.name}
+📞 *Call Customer:* ${c.phone}
+📍 *Pickup Location:* ${pickup}
+🗺️ *Map Route Link:* ${mapsPickup}
+🏁 *Drop Destination:* ${drop}
+📅 *Journey Date:* ${date}
+🚘 *Vehicle Type:* ${vehicle}
+💰 *Trip Fare:* ${fare}
+━━━━━━━━━━━━━━━━━━
+*Authorized By:* Shree Devi Travels Manipal
+📞 6362635718`;
+
+    window.open("https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(dutyMessage), "_blank");
+    window.showToast("Duty slip dispatched to Driver WhatsApp!");
+};
+
 /* LOGIN */
-/* ================================================= */
-
 window.login = async function(){
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const errorBox = document.getElementById("loginError");
+    const button = document.getElementById("loginButton");
 
-    const email =
-    document
-    .getElementById("email")
-    .value
-    .trim();
-
-    const password =
-    document
-    .getElementById("password")
-    .value;
-
-    const errorBox =
-    document
-    .getElementById("loginError");
-
-    const button =
-    document
-    .getElementById("loginButton");
-
-
-    errorBox.innerHTML="";
-
+    errorBox.innerHTML = "";
 
     if(!email || !password){
-
-        errorBox.innerHTML =
-        "⚠️ Enter email and password.";
-
+        errorBox.innerHTML = "⚠️ Enter email and password.";
         return;
-
     }
 
-
-    button.disabled=true;
-
-    button.innerText="⏳ Logging in...";
-
+    button.disabled = true;
+    button.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Logging in...`;
 
     try{
-
-        await signInWithEmailAndPassword(
-            auth,
-            email,
-            password
-        );
-
-    }
-
-    catch(error){
-
+        await signInWithEmailAndPassword(auth, email, password);
+        window.showToast("Welcome to Admin Portal!");
+    }catch(error){
         console.error(error);
-
-
-        let message =
-        "Login failed.";
-
-
-        if(
-            error.code ===
-            "auth/invalid-credential"
-        ){
-
-            message =
-            "❌ Invalid email or password.";
-
+        let message = "Login failed.";
+        if(error.code === "auth/invalid-credential"){
+            message = "❌ Invalid email or password.";
+        }else if(error.code === "auth/user-not-found"){
+            message = "❌ Admin account not found.";
+        }else if(error.code === "auth/wrong-password"){
+            message = "❌ Incorrect password.";
+        }else if(error.code === "auth/too-many-requests"){
+            message = "⚠️ Too many attempts. Try again later.";
+        }else{
+            message = "❌ " + error.message;
         }
-
-        else if(
-            error.code ===
-            "auth/user-not-found"
-        ){
-
-            message =
-            "❌ Admin account not found.";
-
-        }
-
-        else if(
-            error.code ===
-            "auth/wrong-password"
-        ){
-
-            message =
-            "❌ Incorrect password.";
-
-        }
-
-        else if(
-            error.code ===
-            "auth/too-many-requests"
-        ){
-
-            message =
-            "⚠️ Too many attempts. Try again later.";
-
-        }
-
-        else{
-
-            message =
-            "❌ " + error.message;
-
-        }
-
-
-        errorBox.innerHTML =
-        message;
-
+        errorBox.innerHTML = message;
+    }finally{
+        button.disabled = false;
+        button.innerHTML = `<i class="fa-solid fa-lock"></i> Login to Portal`;
     }
-
-    finally{
-
-        button.disabled=false;
-
-        button.innerText="🔐 LOGIN";
-
-    }
-
 };
 
-
-/* ================================================= */
-/* AUTH STATE */
-/* ================================================= */
-
-onAuthStateChanged(
-auth,
-async(user)=>{
-
+/* AUTH STATE LISTENER */
+onAuthStateChanged(auth, async(user)=>{
     if(user){
-
-        document
-        .getElementById("loginCard")
-        .style.display="none";
-
-
-        document
-        .getElementById("dashboard")
-        .style.display="block";
-
-
+        document.getElementById("loginCard").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
         await loadCustomers();
-
+        loadRegisteredUsers();
+        loadAdminNotificationsList();
+        generateCustomOfferMsg();
+    }else{
+        document.getElementById("loginCard").style.display = "block";
+        document.getElementById("dashboard").style.display = "none";
     }
-
-    else{
-
-        document
-        .getElementById("loginCard")
-        .style.display="block";
-
-
-        document
-        .getElementById("dashboard")
-        .style.display="none";
-
-    }
-
 });
 
-
-/* ================================================= */
 /* LOGOUT */
-/* ================================================= */
-
-window.logout = async function(){
-
-    try{
-
-        await signOut(auth);
-
-    }
-
-    catch(error){
-
-        alert(
-            "Logout failed: " +
-            error.message
-        );
-
-    }
-
+window.logout = function(){
+    window.showConfirmModal("Logout Session?", "Are you sure you want to log out of the admin portal?", async () => {
+        try{
+            await signOut(auth);
+            window.showToast("Logged out successfully");
+        }catch(error){
+            window.showToast("Logout failed: " + error.message, false);
+        }
+    });
 };
 
-
-/* ================================================= */
 /* TABS */
-/* ================================================= */
+window.showSection = function(id, button){
+    document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
 
-window.showSection =
-function(id,button){
+    const section = document.getElementById(id);
+    if(section) section.classList.add("active");
+    if(button) button.classList.add("active");
 
-    document
-    .querySelectorAll(".section")
-    .forEach(section=>{
-
-        section
-        .classList
-        .remove("active");
-
-    });
-
-
-    document
-    .querySelectorAll(".tab")
-    .forEach(tab=>{
-
-        tab
-        .classList
-        .remove("active");
-
-    });
-
-
-    const section =
-    document.getElementById(id);
-
-
-    if(section){
-
-        section.classList.add("active");
-
-    }
-
-
-    if(button){
-
-        button.classList.add("active");
-
-    }
-
-
-    if(id==="feedback"){
-
-        loadFeedbackCustomers();
-
-    }
-
+    if(id === "registeredUsersSection") loadRegisteredUsers();
+    if(id === "feedback") loadFeedbackCustomers();
+    if(id === "driverDuty") loadDriverDropdown();
+    if(id === "billingSection") loadBillingCustomerDropdown();
+    if(id === "notifManagerSection") loadAdminNotificationsList();
+    if(id === "broadcastSection") renderBroadcastQueue();
 };
 
-
-/* ================================================= */
 /* IMAGE PREVIEW */
-/* ================================================= */
-
-window.previewImage =
-function(event){
-
-    const file =
-    event.target.files[0];
-
-    const preview =
-    document.getElementById(
-        "imagePreview"
-    );
-
+window.previewImage = function(event){
+    const file = event.target.files[0];
+    const preview = document.getElementById("imagePreview");
 
     if(!file){
-
-        preview.style.display="none";
-        preview.src="";
-
+        preview.style.display = "none";
+        preview.src = "";
         return;
-
     }
 
-
-    const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
-
-
-    if(
-        !allowedTypes.includes(
-            file.type
-        )
-    ){
-
-        alert(
-            "Please select JPG, PNG or WebP image."
-        );
-
-        event.target.value="";
-
-        preview.style.display="none";
-
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if(!allowedTypes.includes(file.type)){
+        window.showToast("Please select a valid JPG, PNG or WebP image.", false);
+        event.target.value = "";
+        preview.style.display = "none";
         return;
-
     }
 
-
-    if(
-        file.size >
-        10 * 1024 * 1024
-    ){
-
-        alert(
-            "Image size must be below 10 MB."
-        );
-
-        event.target.value="";
-
-        preview.style.display="none";
-
+    if(file.size > 10 * 1024 * 1024){
+        window.showToast("Image size must be below 10 MB.", false);
+        event.target.value = "";
+        preview.style.display = "none";
         return;
-
     }
 
-
-    const reader =
-    new FileReader();
-
-
-    reader.onload =
-    function(e){
-
-        preview.src =
-        e.target.result;
-
-        preview.style.display="block";
-
+    const reader = new FileReader();
+    reader.onload = function(e){
+        preview.src = e.target.result;
+        preview.style.display = "block";
     };
-
-
     reader.readAsDataURL(file);
-
 };
 
-
-/* ================================================= */
 /* ADD POST */
-/* ================================================= */
+window.addPost = async function(){
+    const title = document.getElementById("title").value.trim();
+    const content = document.getElementById("content").value.trim();
+    const imageInput = document.getElementById("image");
+    const file = imageInput.files[0];
+    const progress = document.getElementById("uploadProgress");
+    const button = document.getElementById("publishButton");
 
-window.addPost =
-async function(){
-
-    const title =
-    document
-    .getElementById("title")
-    .value
-    .trim();
-
-
-    const content =
-    document
-    .getElementById("content")
-    .value
-    .trim();
-
-
-    const imageInput =
-    document
-    .getElementById("image");
-
-
-    const file =
-    imageInput.files[0];
-
-
-    const progress =
-    document
-    .getElementById("uploadProgress");
-
-
-    const message =
-    document
-    .getElementById("postMsg");
-
-
-    const button =
-    document
-    .getElementById("publishButton");
-
-
-    message.innerHTML="";
-    progress.innerHTML="";
-
+    progress.innerHTML = "";
 
     if(!title){
-
-        alert(
-            "Please enter post title."
-        );
-
+        window.showToast("Please enter post title.", false);
         return;
-
     }
-
-
     if(!content){
-
-        alert(
-            "Please enter post content."
-        );
-
+        window.showToast("Please enter post content.", false);
         return;
-
     }
-
-
     if(!auth.currentUser){
-
-        alert(
-            "Your admin session has expired. Please login again."
-        );
-
+        window.showToast("Admin session expired. Please login again.", false);
         return;
-
     }
 
-
-    button.disabled=true;
-
+    button.disabled = true;
 
     try{
-
-        let imageURL="";
-
-
-        /* IMAGE */
-
+        let imageURL = "";
         if(file){
+            progress.innerHTML = "⏳ Uploading image to storage...";
+            const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+            const fileName = Date.now() + "_" + safeName;
+            const storageRef = ref(storage, "news-images/" + fileName);
 
-            const allowedTypes = [
-                "image/jpeg",
-                "image/png",
-                "image/webp"
-            ];
-
-
-            if(
-                !allowedTypes.includes(
-                    file.type
-                )
-            ){
-
-                throw new Error(
-                    "Only JPG, PNG and WebP images are allowed."
-                );
-
-            }
-
-
-            if(
-                file.size >
-                10 * 1024 * 1024
-            ){
-
-                throw new Error(
-                    "Image size must be below 10 MB."
-                );
-
-            }
-
-
-            progress.innerHTML =
-            "⏳ Uploading image...";
-
-
-            const safeName =
-            file.name
-            .replace(
-                /[^a-zA-Z0-9._-]/g,
-                "_"
-            );
-
-
-            const fileName =
-            Date.now() +
-            "_" +
-            safeName;
-
-
-            const storageRef =
-            ref(
-                storage,
-                "news-images/" +
-                fileName
-            );
-
-
-            await uploadBytes(
-                storageRef,
-                file,
-                {
-                    contentType:file.type
-                }
-            );
-
-
-            imageURL =
-            await getDownloadURL(
-                storageRef
-            );
-
-
-            progress.innerHTML =
-            "✅ Image uploaded.";
-
+            await uploadBytes(storageRef, file, { contentType: file.type });
+            imageURL = await getDownloadURL(storageRef);
+            progress.innerHTML = "✅ Image uploaded.";
         }
 
-
-        /* FIRESTORE */
-
-        progress.innerHTML =
-        "⏳ Publishing post...";
-
-
-        await addDoc(
-
-            collection(
-                db,
-                "news"
-            ),
-
-            {
-
-                title:title,
-
-                content:content,
-
-                image:imageURL,
-
-                likes:0,
-
-                createdAt:
-                serverTimestamp(),
-
-                createdBy:
-                auth.currentUser.email || ""
-
-            }
-
-        );
-
-
-        progress.innerHTML="";
-
-        message.innerHTML =
-        "✅ Post Published Successfully";
-
-
-        /* CLEAR */
-
-        document
-        .getElementById("title")
-        .value="";
-
-
-        document
-        .getElementById("content")
-        .value="";
-
-
-        imageInput.value="";
-
-
-        const preview =
-        document.getElementById(
-            "imagePreview"
-        );
-
-
-        preview.src="";
-        preview.style.display="none";
-
-    }
-
-    catch(error){
-
-        console.error(
-            "POST ERROR:",
-            error
-        );
-
-
-        progress.innerHTML="";
-
-
-        alert(
-            "❌ Upload/Publish failed:\n\n" +
-            error.message
-        );
-
-    }
-
-    finally{
-
-        button.disabled=false;
-
-    }
-
-};
-
-
-/* ================================================= */
-/* SAVE CUSTOMER */
-/* ================================================= */
-
-window.saveCustomer =
-async function(){
-
-    const name =
-    document
-    .getElementById("customerName")
-    .value
-    .trim();
-
-
-    let phone =
-    document
-    .getElementById("customerPhone")
-    .value
-    .trim();
-
-
-    const pickupLocation =
-    document
-    .getElementById("pickupLocation")
-    .value
-    .trim();
-
-
-    const dropLocation =
-    document
-    .getElementById("dropLocation")
-    .value
-    .trim();
-
-
-    const travelDate =
-    document
-    .getElementById("travelDate")
-    .value;
-
-
-    const vehicle =
-    document
-    .getElementById("vehicle")
-    .value
-    .trim();
-
-
-    const reminder =
-    document
-    .getElementById("reminder")
-    .value === "true";
-
-
-    const message =
-    document
-    .getElementById("customerMsg");
-
-
-    message.innerHTML="";
-
-
-    if(!name){
-
-        alert(
-            "Customer name is required."
-        );
-
-        return;
-
-    }
-
-
-    if(!phone){
-
-        alert(
-            "WhatsApp number is required."
-        );
-
-        return;
-
-    }
-
-
-    phone =
-    phone.replace(/\D/g,"");
-
-
-    if(phone.length===10){
-
-        phone =
-        "91" +
-        phone;
-
-    }
-
-
-    if(
-        phone.length !== 12 ||
-        !phone.startsWith("91")
-    ){
-
-        alert(
-            "Please enter a valid Indian WhatsApp number."
-        );
-
-        return;
-
-    }
-
-
-    const data = {
-
-        name:name,
-
-        phone:phone,
-
-        pickupLocation:
-        pickupLocation,
-
-        dropLocation:
-        dropLocation,
-
-        travelDate:
-        travelDate,
-
-        vehicle:
-        vehicle,
-
-        reminder:
-        reminder,
-
-        updatedAt:
-        serverTimestamp()
-
-    };
-
-
-    try{
-
-        if(editingCustomerId){
-
-            await updateDoc(
-
-                doc(
-                    db,
-                    "customers",
-                    editingCustomerId
-                ),
-
-                data
-
-            );
-
-
-            message.innerHTML =
-            "✅ Customer Updated Successfully";
-
-        }
-
-        else{
-
-            await addDoc(
-
-                collection(
-                    db,
-                    "customers"
-                ),
-
-                {
-
-                    ...data,
-
-                    createdAt:
-                    serverTimestamp(),
-
-                    createdBy:
-                    auth.currentUser.email || ""
-
-                }
-
-            );
-
-
-            message.innerHTML =
-            "✅ Customer Added Successfully";
-
-        }
-
-
-        clearCustomerForm();
-
-        await loadCustomers();
-
-    }
-
-    catch(error){
-
-        console.error(error);
-
-        alert(
-            "Customer save failed:\n\n" +
-            error.message
-        );
-
-    }
-
-};
-
-
-/* ================================================= */
-/* LOAD CUSTOMERS */
-/* ================================================= */
-
-async function loadCustomers(){
-
-    try{
-
-        const snapshot =
-        await getDocs(
-
-            collection(
-                db,
-                "customers"
-            )
-
-        );
-
-
-        customers=[];
-
-
-        snapshot.forEach(item=>{
-
-            customers.push({
-
-                id:item.id,
-
-                ...item.data()
-
-            });
-
+        progress.innerHTML = "⏳ Publishing post...";
+        await addDoc(collection(db, "news"), {
+            title: title,
+            content: content,
+            image: imageURL,
+            likes: 0,
+            createdAt: serverTimestamp(),
+            createdBy: auth.currentUser.email || ""
         });
 
+        progress.innerHTML = "";
+        window.showToast("Post Published Successfully!");
+        newsCount++;
+        updateDashboardStats();
 
-        displayCustomers(
-            customers
-        );
+        document.getElementById("title").value = "";
+        document.getElementById("content").value = "";
+        imageInput.value = "";
+        const preview = document.getElementById("imagePreview");
+        preview.src = "";
+        preview.style.display = "none";
+    }catch(error){
+        console.error("POST ERROR:", error);
+        progress.innerHTML = "";
+        window.showToast("Publish failed: " + error.message, false);
+    }finally{
+        button.disabled = false;
+    }
+};
 
+/* SAVE CUSTOMER (WITH EXPENSE & FARE) */
+window.saveCustomer = async function(){
+    const name = document.getElementById("customerName").value.trim();
+    let phone = document.getElementById("customerPhone").value.trim();
+    const pickupLocation = document.getElementById("pickupLocation").value.trim();
+    const dropLocation = document.getElementById("dropLocation").value.trim();
+    const travelDate = document.getElementById("travelDate").value;
+    const vehicle = document.getElementById("vehicle").value.trim();
+    const tripFare = document.getElementById("tripFare").value.trim();
+    const tripExpense = document.getElementById("tripExpense").value.trim();
+    const status = document.getElementById("tripStatus").value;
+    const reminder = document.getElementById("reminder").value === "true";
 
-        loadFeedbackCustomers();
-
+    if(!name){
+        window.showToast("Customer name is required.", false);
+        return;
+    }
+    if(!phone){
+        window.showToast("WhatsApp phone number is required.", false);
+        return;
     }
 
-    catch(error){
+    phone = phone.replace(/\D/g, "");
+    if(phone.length === 10){
+        phone = "91" + phone;
+    }
 
+    if(phone.length !== 12 || !phone.startsWith("91")){
+        window.showToast("Please enter a valid 10-digit Indian mobile number.", false);
+        return;
+    }
+
+    const data = {
+        name: name,
+        phone: phone,
+        pickupLocation: pickupLocation,
+        dropLocation: dropLocation,
+        travelDate: travelDate,
+        vehicle: vehicle,
+        fare: tripFare || "0",
+        expense: tripExpense || "0",
+        status: status,
+        reminder: reminder,
+        updatedAt: serverTimestamp()
+    };
+
+    try{
+        if(editingCustomerId){
+            await updateDoc(doc(db, "customers", editingCustomerId), data);
+            window.showToast("Trip Record Updated Successfully!");
+        }else{
+            await addDoc(collection(db, "customers"), {
+                ...data,
+                createdAt: serverTimestamp(),
+                createdBy: auth.currentUser.email || ""
+            });
+            window.showToast("Trip Record Added Successfully!");
+        }
+
+        clearCustomerForm();
+        await loadCustomers();
+    }catch(error){
         console.error(error);
-
-
-        document
-        .getElementById("customerGrid")
-        .innerHTML =
-        "<p>❌ Unable to load customers. Check Firebase rules.</p>";
-
+        window.showToast("Save failed: " + error.message, false);
     }
+};
 
+/* LOAD CUSTOMERS */
+async function loadCustomers(){
+    try{
+        const snapshot = await getDocs(collection(db, "customers"));
+        customers = [];
+        snapshot.forEach(item => {
+            customers.push({ id: item.id, ...item.data() });
+        });
+        filterCustomers();
+        loadFeedbackCustomers();
+        loadDriverDropdown();
+        loadBillingCustomerDropdown();
+        renderBroadcastQueue();
+        updateDashboardStats();
+    }catch(error){
+        console.error(error);
+        document.getElementById("customerGrid").innerHTML = "<p>❌ Unable to load customer records.</p>";
+    }
 }
 
-
-/* ================================================= */
-/* DISPLAY CUSTOMERS */
-/* ================================================= */
-
+/* DISPLAY CUSTOMERS (CANCELLED STATUS PROFIT FIXED) */
 function displayCustomers(list){
+    const grid = document.getElementById("customerGrid");
+    document.getElementById("customerCount").innerText = "Showing Trips: " + list.length;
+    grid.innerHTML = "";
 
-    const grid =
-    document
-    .getElementById(
-        "customerGrid"
-    );
-
-
-    document
-    .getElementById(
-        "customerCount"
-    )
-    .innerText =
-    "Total Customers: " +
-    list.length;
-
-
-    grid.innerHTML="";
-
-
-    if(list.length===0){
-
-        grid.innerHTML =
-        "<p>No customers found.</p>";
-
+    if(list.length === 0){
+        grid.innerHTML = "<p style='color:#88a0b0;padding:10px;'>No matching trip records found.</p>";
         return;
-
     }
 
+    list.forEach(customer => {
+        const div = document.createElement("div");
+        div.className = "customer-card";
+        
+        const reminderText = customer.reminder 
+            ? "<span class='status on'><i class='fa-solid fa-bell'></i> ON</span>" 
+            : "<span class='status off'><i class='fa-solid fa-bell-slash'></i> OFF</span>";
 
-    list.forEach(customer=>{
+        const tripStatus = customer.status || "Scheduled";
+        let statusClass = "status-scheduled";
+        if(tripStatus === "Completed") statusClass = "status-completed";
+        if(tripStatus === "Cancelled") statusClass = "status-cancelled";
 
-        const div =
-        document.createElement("div");
+        const rawPhone = (customer.phone || "").replace(/\D/g, "");
+        const isCancelled = (tripStatus === "Cancelled");
+        const fare = parseFloat(customer.fare) || 0;
+        const exp = parseFloat(customer.expense) || 0;
+        const profit = isCancelled ? 0 : (fare - exp);
 
-
-        div.className="customer";
-
-
-        const reminderText =
-
-        customer.reminder
-
-        ?
-
-        "<span class='status on'>ON</span>"
-
-        :
-
-        "<span class='status off'>OFF</span>";
-
-
-        /*
-        IMPORTANT:
-        Data is escaped before being inserted.
-        */
+        const profitDisplay = isCancelled 
+            ? `<span style="color:#ef4444;font-weight:bold;">₹0 (Cancelled)</span>` 
+            : `<span style="color:#00e676;font-weight:bold;">₹${profit}</span>`;
 
         div.innerHTML = `
-
-            <h3>
-                👤
-                ${escapeHTML(
-                    customer.name || ""
-                )}
-            </h3>
-
-            <p>
-                📱
-                ${escapeHTML(
-                    customer.phone || ""
-                )}
-            </p>
-
-            <p>
-                📍 Pickup:
-                ${escapeHTML(
-                    customer.pickupLocation ||
-                    "Not added"
-                )}
-            </p>
-
-            <p>
-                📍 Drop:
-                ${escapeHTML(
-                    customer.dropLocation ||
-                    "Not added"
-                )}
-            </p>
-
-            <p>
-                📅 Travel:
-                ${escapeHTML(
-                    customer.travelDate ||
-                    "Not added"
-                )}
-            </p>
-
-            <p>
-                🚕
-                ${escapeHTML(
-                    customer.vehicle ||
-                    "Not added"
-                )}
-            </p>
-
-            <p>
-                🔔 Monthly Reminder:
-                ${reminderText}
-            </p>
-
-            <div class="customer-buttons">
-
-                <button
-                class="whatsapp"
-                data-action="whatsapp"
-                data-id="${escapeHTML(customer.id)}">
-
-                    💬 WhatsApp
-
-                </button>
-
-                <button
-                class="feedback-btn"
-                data-action="feedback"
-                data-id="${escapeHTML(customer.id)}">
-
-                    📝 Feedback
-
-                </button>
-
-                <button
-                class="edit"
-                data-action="edit"
-                data-id="${escapeHTML(customer.id)}">
-
-                    ✏️ Edit
-
-                </button>
-
-                <button
-                class="delete"
-                data-action="delete"
-                data-id="${escapeHTML(customer.id)}">
-
-                    🗑️ Delete
-
-                </button>
-
+            <div>
+                <h3>
+                    <span><i class="fa-solid fa-circle-user"></i> ${escapeHTML(customer.name || "")}</span>
+                    <span class="trip-status-tag ${statusClass}">${tripStatus}</span>
+                </h3>
+                <p><i class="fa-solid fa-phone" style="color:#00c6ff"></i> <b>Phone:</b> ${escapeHTML(customer.phone || "")}</p>
+                <p><i class="fa-solid fa-location-dot" style="color:#00e676"></i> <b>Pickup:</b> ${escapeHTML(customer.pickupLocation || "Not specified")}</p>
+                <p><i class="fa-solid fa-flag-checkered" style="color:#ff9800"></i> <b>Drop:</b> ${escapeHTML(customer.dropLocation || "Not specified")}</p>
+                <p><i class="fa-solid fa-calendar-day" style="color:#00c6ff"></i> <b>Date:</b> ${escapeHTML(customer.travelDate || "Not specified")}</p>
+                <p><i class="fa-solid fa-car" style="color:#f3e5ab"></i> <b>Vehicle:</b> ${escapeHTML(customer.vehicle || "Standard")}</p>
+                <p><i class="fa-solid fa-indian-rupee-sign" style="color:#10b981"></i> <b>Fare:</b> ₹${fare} • <b>Profit:</b> ${profitDisplay}</p>
+                <p><b>Reminder:</b> ${reminderText}</p>
             </div>
-
+            <div class="customer-buttons">
+                <a class="btn-call" href="tel:${rawPhone}"><i class="fa-solid fa-phone"></i> Call</a>
+                <button class="btn-whatsapp" data-action="whatsapp" data-id="${escapeHTML(customer.id)}"><i class="fa-brands fa-whatsapp"></i> Chat</button>
+                <button class="btn-dispatch" data-action="sendToCustomer" data-id="${escapeHTML(customer.id)}"><i class="fa-solid fa-user-check"></i> Driver</button>
+                <button class="btn-bill" data-action="bill" data-id="${escapeHTML(customer.id)}"><i class="fa-solid fa-receipt"></i> Bill</button>
+                <button class="btn-feedback" data-action="feedback" data-id="${escapeHTML(customer.id)}"><i class="fa-solid fa-star"></i> Review</button>
+                <button class="btn-edit" data-action="edit" data-id="${escapeHTML(customer.id)}"><i class="fa-solid fa-pen"></i> Edit</button>
+                <button class="btn-delete" data-action="delete" data-id="${escapeHTML(customer.id)}"><i class="fa-solid fa-trash"></i> Delete</button>
+            </div>
         `;
-
-
         grid.appendChild(div);
-
     });
-
 }
 
-
-/* ================================================= */
-/* CUSTOMER BUTTON EVENTS */
-/* ================================================= */
-
-document
-.getElementById("customerGrid")
-.addEventListener(
-"click",
-function(event){
-
-    const button =
-    event.target.closest("button");
-
-
+/* DELEGATED CLICKS */
+document.getElementById("customerGrid").addEventListener("click", function(event){
+    const button = event.target.closest("button");
     if(!button) return;
 
-
-    const id =
-    button.dataset.id;
-
-
-    const action =
-    button.dataset.action;
-
-
+    const id = button.dataset.id;
+    const action = button.dataset.action;
     if(!id) return;
 
-
-    if(action==="whatsapp"){
-
-        openWhatsAppById(id);
-
-    }
-
-
-    if(action==="feedback"){
-
-        openFeedbackForCustomer(id);
-
-    }
-
-
-    if(action==="edit"){
-
-        editCustomer(id);
-
-    }
-
-
-    if(action==="delete"){
-
-        deleteCustomer(id);
-
-    }
-
+    if(action === "whatsapp") openWhatsAppById(id);
+    if(action === "sendToCustomer") openDriverModalForCustomer(id);
+    if(action === "bill") openBillForCustomer(id);
+    if(action === "feedback") openFeedbackForCustomer(id);
+    if(action === "edit") editCustomer(id);
+    if(action === "delete") deleteCustomer(id);
 });
 
-
-/* ================================================= */
-/* WHATSAPP */
-/* ================================================= */
-
-function openWhatsAppById(id){
-
-    const customer =
-    customers.find(
-        item=>item.id===id
-    );
-
-
+/* 🚖 DRIVER MODAL OPEN */
+function openDriverModalForCustomer(id){
+    const customer = customers.find(item => item.id === id);
     if(!customer){
-
-        alert(
-            "Customer not found."
-        );
-
+        window.showToast("Customer details not found.", false);
         return;
-
     }
 
+    activeCustomerForDriver = customer;
+    const preview = document.getElementById("driverTripPreview");
+    preview.innerHTML = `
+        👤 <b>Customer:</b> ${escapeHTML(customer.name)} (${escapeHTML(customer.phone)})<br>
+        📍 <b>Route:</b> ${escapeHTML(customer.pickupLocation || 'Pickup')} ➔ ${escapeHTML(customer.dropLocation || 'Drop')}<br>
+        📅 <b>Date:</b> ${escapeHTML(customer.travelDate || 'Today')} • 🚘 <b>Booked:</b> ${escapeHTML(customer.vehicle || 'Standard')}
+    `;
 
-    const message =
+    document.getElementById("modalDriverName").value = "Vikram";
+    document.getElementById("modalDriverPhone").value = "6362635718";
+    document.getElementById("modalCarNumber").value = "KA20AC8892";
+    document.getElementById("modalCarModel").value = customer.vehicle || "";
 
-`Greetings from SHREE DEVI TRAVELS MANIPAL 🚖✨
+    document.getElementById("driverModal").style.display = "flex";
+    setTimeout(() => document.getElementById("modalDriverName").focus(), 100);
+}
+
+/* WHATSAPP OUTREACH */
+function openWhatsAppById(id){
+    const customer = customers.find(item => item.id === id);
+    if(!customer){
+        window.showToast("Customer not found.", false);
+        return;
+    }
+
+    const message = `Greetings from SHREE DEVI TRAVELS MANIPAL 🚖✨
 
 Dear ${customer.name},
 
@@ -2060,197 +2135,57 @@ Thank you for choosing SHREE DEVI TRAVELS MANIPAL. 🙏
 
 Your Journey, Our Responsibility.`;
 
-
-    const whatsappURL =
-    "https://wa.me/" +
-    customer.phone +
-    "?text=" +
-    encodeURIComponent(message);
-
-
-    window.open(
-        whatsappURL,
-        "_blank"
-    );
-
+    const whatsappURL = "https://wa.me/" + customer.phone + "?text=" + encodeURIComponent(message);
+    window.open(whatsappURL, "_blank");
 }
 
-
-window.openWhatsApp =
-openWhatsAppById;
-
-
-/* ================================================= */
-/* FEEDBACK CUSTOMER LIST */
-/* ================================================= */
-
+/* FEEDBACK DROPDOWN */
 function loadFeedbackCustomers(){
-
-    const select =
-    document.getElementById(
-        "feedbackCustomer"
-    );
-
-
+    const select = document.getElementById("feedbackCustomer");
     if(!select) return;
 
+    const oldValue = select.value;
+    select.innerHTML = '<option value="">Select Customer</option>';
 
-    const oldValue =
-    select.value;
-
-
-    select.innerHTML =
-    '<option value="">Select Customer</option>';
-
-
-    customers.forEach(customer=>{
-
-        const option =
-        document.createElement(
-            "option"
-        );
-
-
-        option.value =
-        customer.id;
-
-
-        option.textContent =
-        (
-            customer.name ||
-            "Unnamed Customer"
-        ) +
-        " - " +
-        (
-            customer.phone ||
-            ""
-        );
-
-
-        select.appendChild(
-            option
-        );
-
+    customers.forEach(customer => {
+        const option = document.createElement("option");
+        option.value = customer.id;
+        option.textContent = (customer.name || "Customer") + " (" + (customer.phone || "") + ")";
+        select.appendChild(option);
     });
 
-
-    if(
-        customers.some(
-            c=>c.id===oldValue
-        )
-    ){
-
-        select.value=oldValue;
-
+    if(customers.some(c => c.id === oldValue)){
+        select.value = oldValue;
     }
-
 }
 
-
-/* ================================================= */
-/* OPEN FEEDBACK */
-/* ================================================= */
-
-window.openFeedbackForCustomer =
-function(id){
-
-    const customer =
-    customers.find(
-        item=>item.id===id
-    );
-
-
+/* OPEN FEEDBACK DIRECTLY */
+window.openFeedbackForCustomer = function(id){
+    const customer = customers.find(item => item.id === id);
     if(!customer) return;
 
-
     showFeedbackTab();
-
-
-    document
-    .getElementById(
-        "feedbackCustomer"
-    )
-    .value=id;
-
-
+    document.getElementById("feedbackCustomer").value = id;
     previewFeedback();
-
 };
 
-
-/* ================================================= */
-/* SHOW FEEDBACK TAB */
-/* ================================================= */
-
 function showFeedbackTab(){
+    document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
 
-    document
-    .querySelectorAll(".section")
-    .forEach(section=>{
-
-        section
-        .classList
-        .remove("active");
-
-    });
-
-
-    document
-    .querySelectorAll(".tab")
-    .forEach(tab=>{
-
-        tab
-        .classList
-        .remove("active");
-
-    });
-
-
-    document
-    .getElementById(
-        "feedback"
-    )
-    .classList
-    .add("active");
-
-
-    document
-    .querySelectorAll(".tab")
-    .forEach(tab=>{
-
-        if(
-            tab.textContent
-            .includes("Feedback")
-        ){
-
+    document.getElementById("feedback").classList.add("active");
+    document.querySelectorAll(".tab").forEach(tab => {
+        if(tab.textContent.includes("Feedback")){
             tab.classList.add("active");
-
         }
-
     });
-
 }
 
-
-/* ================================================= */
-/* FEEDBACK MESSAGE */
-/* ================================================= */
-
 function createFeedbackMessage(customer){
+    const pickup = customer.pickupLocation || "your pickup location";
+    const drop = customer.dropLocation || "your destination";
 
-    const pickup =
-    customer.pickupLocation ||
-    "your pickup location";
-
-
-    const drop =
-    customer.dropLocation ||
-    "your destination";
-
-
-    return
-
-`Greetings from SHREE DEVI TRAVELS, MANIPAL. 🚖
+    return `Greetings from SHREE DEVI TRAVELS, MANIPAL. 🚖
 
 Dear ${customer.name},
 
@@ -2258,15 +2193,10 @@ We hope your journey from ${pickup} to ${drop} was comfortable, safe, and enjoya
 
 We would sincerely appreciate your valuable feedback about your travel experience with us.
 
-Your reviews and suggestions help us improve our services and continue providing the best possible experience to our customers.
-
 Please take a moment to share your feedback on Google:
-
 https://share.google/2EfZMbkvTz5Cuyokj
 
 Thank you for choosing SHREE DEVI TRAVELS, MANIPAL. We truly appreciate your trust and support.
-
-We look forward to serving you again on your future journeys.
 
 Warm Regards,
 SHREE DEVI TRAVELS, MANIPAL Team
@@ -2274,549 +2204,134 @@ SHREE DEVI TRAVELS, MANIPAL Team
 📞 +91 6362635718 / +91 7019849902
 📧 shreedevitravelsofficial@gmail.com
 🌐 https://shreedevitravels.github.io/Shree_devi_travels_manipal/`;
-
 }
 
-
-/* ================================================= */
-/* FEEDBACK PREVIEW */
-/* ================================================= */
-
-window.previewFeedback =
-function(){
-
-    const id =
-    document
-    .getElementById(
-        "feedbackCustomer"
-    )
-    .value;
-
-
-    const preview =
-    document
-    .getElementById(
-        "feedbackPreview"
-    );
-
+window.previewFeedback = function(){
+    const id = document.getElementById("feedbackCustomer").value;
+    const preview = document.getElementById("feedbackPreview");
 
     if(!id){
-
-        preview.style.display="none";
-        preview.innerText="";
-
+        preview.style.display = "none";
+        preview.innerText = "";
         return;
-
     }
 
-
-    const customer =
-    customers.find(
-        item=>item.id===id
-    );
-
-
+    const customer = customers.find(item => item.id === id);
     if(!customer){
-
-        preview.style.display="none";
-
+        preview.style.display = "none";
         return;
-
     }
 
-
-    preview.innerText =
-    createFeedbackMessage(
-        customer
-    );
-
-
-    preview.style.display="block";
-
+    preview.innerText = createFeedbackMessage(customer);
+    preview.style.display = "block";
 };
 
-
-/* ================================================= */
-/* SEND FEEDBACK */
-/* ================================================= */
-
-window.sendFeedback =
-function(){
-
-    const id =
-    document
-    .getElementById(
-        "feedbackCustomer"
-    )
-    .value;
-
-
+window.sendFeedback = function(){
+    const id = document.getElementById("feedbackCustomer").value;
     if(!id){
-
-        alert(
-            "Please select a customer."
-        );
-
+        window.showToast("Please select a customer first.", false);
         return;
-
     }
 
-
-    const customer =
-    customers.find(
-        item=>item.id===id
-    );
-
-
+    const customer = customers.find(item => item.id === id);
     if(!customer){
-
-        alert(
-            "Customer not found."
-        );
-
+        window.showToast("Customer not found.", false);
         return;
-
     }
 
-
-    const message =
-    createFeedbackMessage(
-        customer
-    );
-
-
-    const whatsappURL =
-    "https://wa.me/" +
-    customer.phone +
-    "?text=" +
-    encodeURIComponent(
-        message
-    );
-
-
-    window.open(
-        whatsappURL,
-        "_blank"
-    );
-
+    const message = createFeedbackMessage(customer);
+    const whatsappURL = "https://wa.me/" + customer.phone + "?text=" + encodeURIComponent(message);
+    window.open(whatsappURL, "_blank");
 };
 
-
-/* ================================================= */
 /* EDIT CUSTOMER */
-/* ================================================= */
-
-window.editCustomer =
-function(id){
-
-    const customer =
-    customers.find(
-        item=>item.id===id
-    );
-
-
+window.editCustomer = function(id){
+    const customer = customers.find(item => item.id === id);
     if(!customer) return;
 
+    editingCustomerId = id;
+    document.getElementById("customerFormTitle").innerHTML = `<i class="fa-solid fa-user-pen"></i> Edit Trip Details`;
+    document.getElementById("customerName").value = customer.name || "";
+    document.getElementById("customerPhone").value = (customer.phone || "").replace(/^91/, "");
+    document.getElementById("pickupLocation").value = customer.pickupLocation || "";
+    document.getElementById("dropLocation").value = customer.dropLocation || "";
+    document.getElementById("travelDate").value = customer.travelDate || "";
+    document.getElementById("vehicle").value = customer.vehicle || "";
+    document.getElementById("tripFare").value = customer.fare || "";
+    document.getElementById("tripExpense").value = customer.expense || "";
+    document.getElementById("tripStatus").value = customer.status || "Scheduled";
+    document.getElementById("reminder").value = customer.reminder ? "true" : "false";
 
-    editingCustomerId=id;
+    document.getElementById("cancelEdit").style.display = "inline-flex";
 
+    document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
 
-    document
-    .getElementById(
-        "customerFormTitle"
-    )
-    .innerText =
-    "✏️ EDIT CUSTOMER";
-
-
-    document
-    .getElementById(
-        "customerName"
-    )
-    .value =
-    customer.name || "";
-
-
-    document
-    .getElementById(
-        "customerPhone"
-    )
-    .value =
-    customer.phone || "";
-
-
-    document
-    .getElementById(
-        "pickupLocation"
-    )
-    .value =
-    customer.pickupLocation || "";
-
-
-    document
-    .getElementById(
-        "dropLocation"
-    )
-    .value =
-    customer.dropLocation || "";
-
-
-    document
-    .getElementById(
-        "travelDate"
-    )
-    .value =
-    customer.travelDate || "";
-
-
-    document
-    .getElementById(
-        "vehicle"
-    )
-    .value =
-    customer.vehicle || "";
-
-
-    document
-    .getElementById(
-        "reminder"
-    )
-    .value =
-    customer.reminder
-    ? "true"
-    : "false";
-
-
-    document
-    .getElementById(
-        "cancelEdit"
-    )
-    .style.display="block";
-
-
-    document
-    .querySelectorAll(".section")
-    .forEach(section=>{
-
-        section
-        .classList
-        .remove("active");
-
-    });
-
-
-    document
-    .querySelectorAll(".tab")
-    .forEach(tab=>{
-
-        tab
-        .classList
-        .remove("active");
-
-    });
-
-
-    document
-    .getElementById(
-        "addCustomer"
-    )
-    .classList
-    .add("active");
-
-
-    document
-    .querySelectorAll(".tab")
-    .forEach(tab=>{
-
-        if(
-            tab.textContent
-            .includes("Add Customer")
-        ){
-
+    document.getElementById("addCustomer").classList.add("active");
+    document.querySelectorAll(".tab").forEach(tab => {
+        if(tab.textContent.includes("Add Trip")){
             tab.classList.add("active");
-
         }
-
     });
 
-
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
-    });
-
+    window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
-
-/* ================================================= */
 /* DELETE CUSTOMER */
-/* ================================================= */
+window.deleteCustomer = function(id){
+    const customer = customers.find(item => item.id === id);
+    const customerName = customer?.name || "this customer";
 
-window.deleteCustomer =
-async function(id){
-
-    const customer =
-    customers.find(
-        item=>item.id===id
-    );
-
-
-    const customerName =
-    customer?.name ||
-    "this customer";
-
-
-    const yes =
-    confirm(
-        "Delete " +
-        customerName +
-        " permanently?"
-    );
-
-
-    if(!yes) return;
-
-
-    try{
-
-        await deleteDoc(
-
-            doc(
-                db,
-                "customers",
-                id
-            )
-
-        );
-
-
-        await loadCustomers();
-
-
-        alert(
-            "✅ Customer deleted successfully."
-        );
-
-    }
-
-    catch(error){
-
-        console.error(error);
-
-
-        alert(
-            "❌ Delete failed:\n\n" +
-            error.message
-        );
-
-    }
-
-};
-
-
-/* ================================================= */
-/* SEARCH */
-/* ================================================= */
-
-window.searchCustomers =
-function(){
-
-    const value =
-    document
-    .getElementById(
-        "searchCustomer"
-    )
-    .value
-    .toLowerCase()
-    .trim();
-
-
-    const filtered =
-    customers.filter(
-        customer=>{
-
-            return (
-
-                (
-                    customer.name ||
-                    ""
-                )
-                .toLowerCase()
-                .includes(value)
-
-                ||
-
-                (
-                    customer.phone ||
-                    ""
-                )
-                .includes(value)
-
-                ||
-
-                (
-                    customer.pickupLocation ||
-                    ""
-                )
-                .toLowerCase()
-                .includes(value)
-
-                ||
-
-                (
-                    customer.dropLocation ||
-                    ""
-                )
-                .toLowerCase()
-                .includes(value)
-
-                ||
-
-                (
-                    customer.vehicle ||
-                    ""
-                )
-                .toLowerCase()
-                .includes(value)
-
-            );
-
+    window.showConfirmModal(
+        "Permanent Delete?",
+        `Are you sure you want to permanently delete the trip record for "${customerName}"? This action cannot be undone.`,
+        async () => {
+            try{
+                await deleteDoc(doc(db, "customers", id));
+                await loadCustomers();
+                window.showToast("Trip Record Deleted Successfully!");
+            }catch(error){
+                console.error(error);
+                window.showToast("Delete failed: " + error.message, false);
+            }
         }
     );
-
-
-    displayCustomers(
-        filtered
-    );
-
 };
 
+/* SEARCH */
+window.searchCustomers = function(){
+    filterCustomers();
+};
 
-/* ================================================= */
 /* CANCEL EDIT */
-/* ================================================= */
-
-window.cancelEdit =
-function(){
-
+window.cancelEdit = function(){
     clearCustomerForm();
-
 };
-
-
-/* ================================================= */
-/* CLEAR FORM */
-/* ================================================= */
 
 function clearCustomerForm(){
-
-    editingCustomerId=null;
-
-
-    document
-    .getElementById(
-        "customerName"
-    )
-    .value="";
-
-
-    document
-    .getElementById(
-        "customerPhone"
-    )
-    .value="";
-
-
-    document
-    .getElementById(
-        "pickupLocation"
-    )
-    .value="";
-
-
-    document
-    .getElementById(
-        "dropLocation"
-    )
-    .value="";
-
-
-    document
-    .getElementById(
-        "travelDate"
-    )
-    .value="";
-
-
-    document
-    .getElementById(
-        "vehicle"
-    )
-    .value="";
-
-
-    document
-    .getElementById(
-        "reminder"
-    )
-    .value="true";
-
-
-    document
-    .getElementById(
-        "customerFormTitle"
-    )
-    .innerText =
-    "➕ ADD CUSTOMER";
-
-
-    document
-    .getElementById(
-        "cancelEdit"
-    )
-    .style.display="none";
-
+    editingCustomerId = null;
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("pickupLocation").value = "";
+    document.getElementById("dropLocation").value = "";
+    document.getElementById("travelDate").value = "";
+    document.getElementById("vehicle").value = "";
+    document.getElementById("tripFare").value = "";
+    document.getElementById("tripExpense").value = "";
+    document.getElementById("tripStatus").value = "Scheduled";
+    document.getElementById("reminder").value = "true";
+    document.getElementById("customerFormTitle").innerHTML = `<i class="fa-solid fa-user-plus"></i> Add New Trip Record`;
+    document.getElementById("cancelEdit").style.display = "none";
 }
-
-
-/* ================================================= */
-/* HTML SECURITY */
-/* ================================================= */
 
 function escapeHTML(value){
-
     return String(value)
-
-    .replace(
-        /&/g,
-        "&amp;"
-    )
-
-    .replace(
-        /</g,
-        "&lt;"
-    )
-
-    .replace(
-        />/g,
-        "&gt;"
-    )
-
-    .replace(
-        /"/g,
-        "&quot;"
-    )
-
-    .replace(
-        /'/g,
-        "&#039;"
-    );
-
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }
-
-
 </script>
-
 </body>
-
 </html>
