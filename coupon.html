@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coupon Center | SHREE DEVI TRAVELS MANIPAL</title>
 
-<meta name="description" content="Apply special promo codes and Spin the Wheel to unlock exclusive travel discounts with SHREE DEVI TRAVELS MANIPAL.">
-<meta name="author" content="SHREE DEVI TRAVELS MANIPAL">
+<meta name="description" content="Apply special promo codes and Spin the Wheel to unlock exclusive travel discounts with SHREE DEVI TRAVELS MANIPAL.[span_1](start_span)[span_1](end_span)">
+<meta name="author" content="SHREE DEVI TRAVELS MANIPAL[span_2](start_span)[span_2](end_span)">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <!-- Confetti Library -->
@@ -461,7 +461,7 @@ button{
     <h1>Have a Promo Code?</h1>
     <p class="desc-text">
         Enter your special coupon or promo code to unlock exclusive discounts with
-        <b style="color:#00c6ff;">Shree Devi Travels Manipal</b>.
+        <b style="color:#00c6ff;">Shree Devi Travels Manipal</b>[span_3](start_span)[span_3](end_span).
     </p>
 
     <div class="coupon-input-wrap">
@@ -645,11 +645,6 @@ function checkSpinStatus() {
         spinBtn.disabled = true;
         spinBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Claimed & Expired`;
         statusText.innerHTML = `⚠️ Already Claimed: <b style="color:#ef4444;">${wonCode}</b> (${wonDiscount}). This code is now used & expired!`;
-        
-        // Auto fill previously won coupon code in input
-        if (wonCode && !document.getElementById("coupon").value) {
-            document.getElementById("coupon").value = wonCode;
-        }
     }
 }
 
@@ -687,7 +682,6 @@ function spinWheel() {
 
         checkSpinStatus();
 
-        document.getElementById("coupon").value = winner.code;
         currentAppliedCoupon = winner.code;
         currentDiscount = winner.discount;
 
@@ -730,6 +724,9 @@ function applyCoupon(){
 function closePopup(){
     document.getElementById("couponPopup").style.display = "none";
     
+    // 💡 Input box naalli iruva coupon code clear madalagide
+    document.getElementById("coupon").value = "";
+    
     // Triggers smooth slide-down animation effect for the booking form
     let detailsForm = document.getElementById("detailsForm");
     detailsForm.classList.add("show");
@@ -748,7 +745,7 @@ function sendBooking(){
         return;
     }
 
-    let msg = `🚖 SHREE DEVI TRAVELS MANIPAL
+    let msg = `🚖 SHREE DEVI TRAVELS MANIPAL[span_4](start_span)[span_4](end_span)
 ━━━━━━━━━━━━━━━━━━
 🎁 COUPON DISCOUNT BOOKING
 
