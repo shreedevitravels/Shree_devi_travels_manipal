@@ -929,21 +929,13 @@ button:disabled{
     <div id="broadcastSection" class="section">
         <div class="panel">
             <h2><i class="fa-solid fa-bullhorn"></i> Custom Offer & WhatsApp Broadcaster</h2>
-            <p style="font-size:13px;color:#88a0b0;margin-bottom:14px;">Type your custom offer details below (message automatically compiles in real-time):</p>
+            <p style="font-size:13px;color:#88a0b0;margin-bottom:14px;">Type the exact message you want to send. No customer name will be added.</p>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <input type="text" id="offerTitle" placeholder="🎉 Offer Title (e.g. Dasara Festival Special)" oninput="generateCustomOfferMsg()">
-                <input type="text" id="offerDiscount" placeholder="🏷️ Discount / Deal (e.g. Flat ₹300 OFF / 15% OFF)" oninput="generateCustomOfferMsg()">
-            </div>
-
-            <input type="text" id="offerRoutes" placeholder="📍 Applicable Routes (e.g. Manipal to Airport, Bangalore, Goa)" oninput="generateCustomOfferMsg()">
-            <input type="text" id="offerVehicles" placeholder="🚘 Vehicles (e.g. Innova Crysta, Tempo Traveller, Taisor)" oninput="generateCustomOfferMsg()">
-            
-            <label style="font-size:11.5px;color:#cbd5e1;font-weight:bold;margin-top:6px;display:block;">Final Message Preview (Editable):</label>
-            <textarea id="broadcastMessageText" style="min-height:140px;"></textarea>
+            <label style="font-size:11.5px;color:#cbd5e1;font-weight:bold;margin-top:6px;display:block;">Your Broadcast Message:</label>
+            <textarea id="broadcastMessageText" placeholder="Type your message here..." style="min-height:140px;"></textarea>
 
             <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px;flex-wrap:wrap;gap:8px;">
-                <h3 style="font-size:14px;color:#00c6ff;">Customer Queue (<span id="queueCount">0</span> Reminder ON Customers)</h3>
+                <h3 style="font-size:14px;color:#00c6ff;">Customer Queue (<span id="queueCount">0</span> Customers)</h3>
                 <button onclick="startAutoBroadcastQueue()" style="background:linear-gradient(45deg, #10b981, #059669);font-size:12px;padding:8px 16px;">
                     <i class="fa-solid fa-bolt"></i> Send Next in Queue
                 </button>
@@ -1517,16 +1509,18 @@ function renderBroadcastQueue(){
     const countBadge = document.getElementById("queueCount");
     if(!container) return;
 
-    const reminderCustomers = customers.filter(c => c.reminder === true);
-    if(countBadge) countBadge.innerText = reminderCustomers.length;
+    // Broadcast includes every saved customer with a usable phone number,
+    // regardless of the Reminder ON/OFF setting.
+    const broadcastCustomers = customers.filter(c => String(c.phone || "").replace(/\D/g, "").length >= 10);
+    if(countBadge) countBadge.innerText = broadcastCustomers.length;
     container.innerHTML = "";
 
-    if(reminderCustomers.length === 0){
-        container.innerHTML = "<p style='color:#88a0b0;font-size:12px;'>No customers with Reminder ON.</p>";
+    if(broadcastCustomers.length === 0){
+        container.innerHTML = "<p style='color:#88a0b0;font-size:12px;'>No saved customers with valid phone numbers.</p>";
         return;
     }
 
-    reminderCustomers.forEach((c, idx) => {
+    broadcastCustomers.forEach((c, idx) => {
         const item = document.createElement("div");
         item.className = "broadcast-customer-item";
         item.innerHTML = `
@@ -1551,31 +1545,32 @@ window.sendSingleBroadcast = function(phone){
 };
 
 window.startAutoBroadcastQueue = function(){
-    const reminderCustomers = customers.filter(c => c.reminder === true);
+    const broadcastCustomers = customers.filter(c => String(c.phone || "").replace(/\D/g, "").length >= 10);
     const msg = document.getElementById("broadcastMessageText").value.trim();
 
     if(!msg){
-        window.showToast("Please enter or generate an offer message first.", false);
+        window.showToast("Please type your broadcast message first.", false);
         return;
     }
 
-    if(reminderCustomers.length === 0){
-        window.showToast("No customers found with Reminder ON.", false);
+    if(broadcastCustomers.length === 0){
+        window.showToast("No saved customers with valid phone numbers.", false);
         return;
     }
 
-    if(broadcastIndex >= reminderCustomers.length){
+    if(broadcastIndex >= broadcastCustomers.length){
         broadcastIndex = 0;
     }
 
-    const currentCustomer = reminderCustomers[broadcastIndex];
+    const currentCustomer = broadcastCustomers[broadcastIndex];
     window.open("https://wa.me/" + currentCustomer.phone + "?text=" + encodeURIComponent(msg), "_blank");
     broadcastIndex++;
 
-    if(broadcastIndex < reminderCustomers.length){
-        window.showToast(`Sent to ${currentCustomer.name} (${broadcastIndex}/${reminderCustomers.length}). Click button to send next.`);
+    if(broadcastIndex < broadcastCustomers.length){
+        window.showToast(`WhatsApp opened for customer ${broadcastIndex}/${broadcastCustomers.length}. Tap Send in WhatsApp, then click Send Next.`);
     }else{
-        window.showToast(`🎉 Sent to last customer (${broadcastIndex}/${reminderCustomers.length})!`);
+        window.showToast(`WhatsApp opened for the last customer (${broadcastIndex}/${broadcastCustomers.length}). Tap Send in WhatsApp.`);
+        broadcastIndex = 0;
     }
 };
 
