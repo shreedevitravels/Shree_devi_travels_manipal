@@ -6,8 +6,12 @@
 <title>Booking History & Status | SHREE DEVI TRAVELS MANIPAL</title>
 
 <meta name="description" content="View and manage your previous trip booking requests and live ride status with SHREE DEVI TRAVELS MANIPAL.">
+<meta name="theme-color" content="#070914">
 <meta name="author" content="SHREE DEVI TRAVELS MANIPAL">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
@@ -317,6 +321,50 @@ body{
 @media(max-width:480px){
     .card-grid{ grid-template-columns:1fr; }
 }
+
+/* ---------- Matching design (same as Coupon page) ---------- */
+:root{--blue:#4285f4;--purple:#9b72cb;--pink:#d96570;--cyan:#24c1e0;--grad:linear-gradient(90deg,#4285f4,#9b72cb 50%,#d96570);--card:rgba(16,20,34,.72)}
+body{font-family:'Figtree','Segoe UI',Arial,sans-serif;background:#070914;overflow-x:hidden}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:1000000;pointer-events:none;
+  background:linear-gradient(90deg,#4285f4,#24c1e0,#9b72cb,#d96570,#fbbc04,#4285f4);background-size:300% 100%;
+  box-shadow:0 0 14px rgba(66,133,244,.65),0 2px 22px rgba(155,114,203,.45);animation:topLineFlow 8s linear infinite}
+@keyframes topLineFlow{to{background-position:300% 0}}
+.bg-glow{background:
+  radial-gradient(520px 460px at 100% 0%,rgba(155,114,203,.38),transparent 70%),
+  radial-gradient(480px 420px at 0% 22%,rgba(66,133,244,.26),transparent 70%),
+  radial-gradient(560px 480px at 100% 100%,rgba(217,101,112,.22),transparent 70%),
+  linear-gradient(180deg,#070914,#0a0c18);overflow:hidden}
+.bg-glow::before{content:"";position:absolute;width:min(105vw,560px);height:min(105vw,560px);right:-26vw;bottom:-22vw;border-radius:50%;
+  border:clamp(36px,9vw,70px) solid rgba(155,114,203,.07);box-shadow:inset 0 0 0 1px rgba(217,101,112,.55)}
+.nav-header,.card,.empty{
+  background:linear-gradient(var(--card),var(--card)) padding-box,
+  linear-gradient(135deg,rgba(66,133,244,.7),rgba(155,114,203,.5),rgba(217,101,112,.7)) border-box;
+  border:1px solid transparent}
+.nav-back{color:var(--cyan)}.nav-back:hover{text-shadow:none}
+.nav-title{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:800}
+/* inner design of each booking card */
+.card{position:relative;overflow:hidden;isolation:isolate;padding:18px 18px 18px 22px}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(220px 160px at 100% 0%,rgba(155,114,203,.25),transparent 70%),
+  radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px) 0 0/16px 16px}
+.card::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,var(--blue),var(--purple),var(--pink))}
+.card:hover{border-color:transparent}
+.card-name{font-family:'Bricolage Grotesque','Figtree',sans-serif;color:#fff}
+.card-name i{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.card-header{border-bottom:1px dashed rgba(155,114,203,.45)}
+.card-label{color:var(--cyan)}
+.card-row{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04)}
+.history-driver-card{background:linear-gradient(135deg,rgba(66,133,244,.14),rgba(155,114,203,.12));border-color:rgba(155,114,203,.4)}
+.history-driver-avatar{background:var(--grad);box-shadow:0 0 14px rgba(155,114,203,.5)}
+.history-driver-card div[style*="#00c6ff"]{color:var(--cyan)!important}
+.card-actions{border-top:1px dashed rgba(155,114,203,.45)}
+.btn.repeat,.btn-book-now{background:var(--grad);background-size:200% 100%;box-shadow:0 8px 22px rgba(66,133,244,.35)}
+.btn.repeat:hover{background-position:100% 0;box-shadow:0 12px 28px rgba(155,114,203,.45)}
+.empty{color:#a9b0c9;position:relative}
+.empty i{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:42px}
+.bottom-bar{background:rgba(10,12,24,.9);border-top:1px solid rgba(155,114,203,.55)}
+.bottom-bar a.active,.bottom-bar a:hover{color:var(--cyan);text-shadow:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 
@@ -348,7 +396,7 @@ body{
 
 <script>
 function renderBookings(){
-    let data = JSON.parse(localStorage.getItem("shreeDeviBookings")) || JSON.parse(localStorage.getItem("bookings")) ||[span_0](start_span)[span_0](end_span);
+    let data = JSON.parse(localStorage.getItem("shreeDeviBookings")) || JSON.parse(localStorage.getItem("bookings")) || [];
     let listContainer = document.getElementById("list");
     
     if(data.length === 0){
@@ -451,7 +499,7 @@ function callNow(){
 }
 
 function deleteBooking(i){
-    let data = JSON.parse(localStorage.getItem("shreeDeviBookings")) || JSON.parse(localStorage.getItem("bookings")) ||[span_1](start_span)[span_1](end_span);
+    let data = JSON.parse(localStorage.getItem("shreeDeviBookings")) || JSON.parse(localStorage.getItem("bookings")) || [];
     if(confirm("Are you sure you want to delete this booking history?")){
         data.splice(i, 1);
         localStorage.setItem("shreeDeviBookings", JSON.stringify(data));
@@ -461,7 +509,7 @@ function deleteBooking(i){
 }
 
 function repeatBooking(i){
-    let data = JSON.parse(localStorage.getItem("shreeDeviBookings")) || JSON.parse(localStorage.getItem("bookings")) ||[span_2](start_span)[span_2](end_span);
+    let data = JSON.parse(localStorage.getItem("shreeDeviBookings")) || JSON.parse(localStorage.getItem("bookings")) || [];
     let b = data[i];
 
     let msg = `🚖 SHREE DEVI TRAVELS MANIPAL

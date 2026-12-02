@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard | SHREE DEVI TRAVELS MANIPAL</title>
+<title>Admin Dashboard v3.0 | SHREE DEVI TRAVELS MANIPAL</title>
+<meta name="version" content="3.0">
 
 <meta name="description" content="Admin management portal for SHREE DEVI TRAVELS MANIPAL.">
 <meta name="author" content="SHREE DEVI TRAVELS MANIPAL">
@@ -742,7 +743,7 @@ button:disabled{
 <!-- DASHBOARD -->
 <div id="dashboard">
     <div class="admin-header">
-        <h1>SHREE DEVI TRAVELS <span>ADMIN</span></h1>
+        <h1>SHREE DEVI TRAVELS <span>ADMIN</span> <small style="font-size:11px;color:#88a0b0;font-weight:600;">v3.0</small></h1>
         <button class="btn-logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
     </div>
 
@@ -779,6 +780,7 @@ button:disabled{
     <div class="tabs">
         <button class="tab active" onclick="showSection('customers',this)"><i class="fa-solid fa-users"></i> Customers</button>
         <button class="tab" onclick="showSection('registeredUsersSection',this)"><i class="fa-solid fa-id-card-clip"></i> Logged-in Users</button>
+        <button class="tab" onclick="showSection('driversSection',this)"><i class="fa-solid fa-id-badge"></i> Drivers</button>
         <button class="tab" onclick="showSection('driverDuty',this)"><i class="fa-solid fa-taxi"></i> Driver Duty</button>
         <button class="tab" onclick="showSection('billingSection',this)"><i class="fa-solid fa-file-invoice-dollar"></i> Bill / Invoice</button>
         <button class="tab" onclick="showSection('notifManagerSection',this)"><i class="fa-solid fa-bell"></i> Notifications</button>
@@ -844,6 +846,23 @@ button:disabled{
         </div>
     </div>
 
+    <!-- 🪪 DRIVER MANAGEMENT TAB -->
+    <div id="driversSection" class="section">
+        <div class="panel">
+            <h2><i class="fa-solid fa-id-badge"></i> Driver Management</h2>
+            <p style="font-size:13px;color:#88a0b0;margin-bottom:12px;">Save your drivers once. Pick them later in Driver Duty without typing numbers.</p>
+            <input type="text" id="drvName" placeholder="Driver name">
+            <input type="tel" id="drvPhone" placeholder="Driver 10-digit mobile number">
+            <input type="text" id="drvVehicle" placeholder="Vehicle model (e.g. Innova Crysta)">
+            <input type="text" id="drvNumber" placeholder="Vehicle number (e.g. KA20AC8892)">
+            <button class="btn-primary" style="margin-top:10px;" onclick="addDriver()"><i class="fa-solid fa-user-plus"></i> Save Driver</button>
+        </div>
+        <div class="panel" style="margin-top:14px;">
+            <h2><i class="fa-solid fa-list"></i> Saved Drivers</h2>
+            <div id="driversList"><p style="color:#88a0b0;font-size:13px;">No drivers saved yet.</p></div>
+        </div>
+    </div>
+
     <!-- 🚖 DRIVER DUTY TAB -->
     <div id="driverDuty" class="section">
         <div class="panel">
@@ -856,6 +875,11 @@ button:disabled{
             </select>
 
             <div id="driverDutyPreview" class="driver-preview-card" style="display:none;"></div>
+
+            <label style="font-size:11.5px;color:#cbd5e1;font-weight:bold;margin-top:10px;display:block;">Saved Driver (optional)</label>
+            <select id="savedDriverSelect" onchange="pickSavedDriver()">
+                <option value="">Select saved driver</option>
+            </select>
 
             <label style="font-size:11.5px;color:#cbd5e1;font-weight:bold;margin-top:10px;display:block;">Driver WhatsApp Number</label>
             <input type="tel" id="autoDriverPhone" placeholder="Enter Driver 10-digit mobile number">
@@ -1730,6 +1754,91 @@ window.sendAutoDriverDuty = function(){
     window.showToast("Duty slip dispatched to Driver WhatsApp!");
 };
 
+/* 🪪 DRIVER MANAGEMENT (Firestore: drivers) */
+let driversList = [];
+
+async function loadDrivers(){
+    try{
+        const snapshot = await getDocs(collection(db, "drivers"));
+        driversList = [];
+        snapshot.forEach(item => driversList.push({ id: item.id, ...item.data() }));
+        driversList.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+    }catch(error){
+        console.error(error);
+        driversList = [];
+        window.showToast("Unable to load drivers. Check Firestore rules for 'drivers'.", false);
+    }
+    renderDrivers();
+    fillSavedDriverSelect();
+}
+
+function renderDrivers(){
+    const box = document.getElementById("driversList");
+    if(!box) return;
+    if(!driversList.length){
+        box.innerHTML = '<p style="color:#88a0b0;font-size:13px;">No drivers saved yet.</p>';
+        return;
+    }
+    box.innerHTML = driversList.map(d => `
+        <div class="driver-preview-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+            <div>
+                <b>${escapeHTML(d.name)}</b><br>
+                <span style="font-size:12px;color:#88a0b0;">📞 ${escapeHTML(d.phone)} &nbsp;|&nbsp; 🚘 ${escapeHTML(d.vehicle || "-")} ${escapeHTML(d.vehicleNumber || "")}</span>
+            </div>
+            <button onclick="deleteDriver('${d.id}')" style="background:#ef4444;font-size:12px;padding:8px 12px;"><i class="fa-solid fa-trash"></i></button>
+        </div>`).join("");
+}
+
+function fillSavedDriverSelect(){
+    const select = document.getElementById("savedDriverSelect");
+    if(!select) return;
+    select.innerHTML = '<option value="">Select saved driver</option>';
+    driversList.forEach(d => {
+        const option = document.createElement("option");
+        option.value = d.id;
+        option.textContent = d.name + " (" + d.phone + ")";
+        select.appendChild(option);
+    });
+}
+
+window.pickSavedDriver = function(){
+    const d = driversList.find(item => item.id === document.getElementById("savedDriverSelect").value);
+    if(d) document.getElementById("autoDriverPhone").value = d.phone;
+};
+
+window.addDriver = async function(){
+    const name = document.getElementById("drvName").value.trim();
+    let phone = document.getElementById("drvPhone").value.replace(/\D/g, "").slice(-10);
+    const vehicle = document.getElementById("drvVehicle").value.trim();
+    const vehicleNumber = document.getElementById("drvNumber").value.trim().toUpperCase();
+
+    if(!name || phone.length !== 10){
+        window.showToast("Enter driver name and a valid 10-digit mobile number.", false);
+        return;
+    }
+    try{
+        await addDoc(collection(db, "drivers"), { name, phone, vehicle, vehicleNumber, createdAt: serverTimestamp() });
+        ["drvName","drvPhone","drvVehicle","drvNumber"].forEach(id => document.getElementById(id).value = "");
+        window.showToast("Driver saved!");
+        await loadDrivers();
+    }catch(error){
+        console.error(error);
+        window.showToast("Could not save driver: " + error.message, false);
+    }
+};
+
+window.deleteDriver = function(id){
+    window.showConfirmModal("Delete Driver?", "This driver will be removed from your saved list.", async () => {
+        try{
+            await deleteDoc(doc(db, "drivers", id));
+            window.showToast("Driver deleted");
+            await loadDrivers();
+        }catch(error){
+            window.showToast("Delete failed: " + error.message, false);
+        }
+    });
+};
+
 /* LOGIN */
 window.login = async function(){
     const email = document.getElementById("email").value.trim();
@@ -1777,6 +1886,7 @@ onAuthStateChanged(auth, async(user)=>{
         document.getElementById("loginCard").style.display = "none";
         document.getElementById("dashboard").style.display = "block";
         await loadCustomers();
+        loadDrivers();
         loadRegisteredUsers();
         loadAdminNotificationsList();
         generateCustomOfferMsg();
@@ -1809,7 +1919,8 @@ window.showSection = function(id, button){
 
     if(id === "registeredUsersSection") loadRegisteredUsers();
     if(id === "feedback") loadFeedbackCustomers();
-    if(id === "driverDuty") loadDriverDropdown();
+    if(id === "driversSection") loadDrivers();
+    if(id === "driverDuty"){ loadDriverDropdown(); loadDrivers(); }
     if(id === "billingSection") loadBillingCustomerDropdown();
     if(id === "notifManagerSection") loadAdminNotificationsList();
     if(id === "broadcastSection") renderBroadcastQueue();

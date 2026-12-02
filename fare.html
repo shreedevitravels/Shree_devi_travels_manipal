@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SHREE DEVI TRAVELS MANIPAL | Fare Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 body {
@@ -139,6 +142,42 @@ body {
     font-size: 14px;
     font-weight: bold;
 }
+
+/* ---------- Matching design (same as Coupon / History) ---------- */
+:root{--blue:#4285f4;--purple:#9b72cb;--pink:#d96570;--cyan:#24c1e0;--grad:linear-gradient(90deg,#4285f4,#9b72cb 50%,#d96570);--card:rgba(16,20,34,.72)}
+body{font-family:'Figtree','Segoe UI',Arial,sans-serif;overflow-x:hidden;min-height:100vh;
+  background:radial-gradient(520px 460px at 100% 0%,rgba(155,114,203,.38),transparent 70%),
+  radial-gradient(480px 420px at 0% 22%,rgba(66,133,244,.26),transparent 70%),
+  radial-gradient(560px 480px at 100% 100%,rgba(217,101,112,.22),transparent 70%),
+  linear-gradient(180deg,#070914,#0a0c18) fixed}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:1000000;pointer-events:none;
+  background:linear-gradient(90deg,#4285f4,#24c1e0,#9b72cb,#d96570,#fbbc04,#4285f4);background-size:300% 100%;
+  box-shadow:0 0 14px rgba(66,133,244,.65),0 2px 22px rgba(155,114,203,.45);animation:topLineFlow 8s linear infinite}
+@keyframes topLineFlow{to{background-position:300% 0}}
+.section{position:relative;overflow:hidden;isolation:isolate;margin:20px auto;
+  background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,rgba(66,133,244,.7),rgba(155,114,203,.5),rgba(217,101,112,.7)) border-box;
+  border:1px solid transparent;box-shadow:0 15px 45px rgba(0,0,0,.55)}
+.section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(260px 200px at 100% 0%,rgba(155,114,203,.28),transparent 70%),
+  radial-gradient(240px 200px at 0% 100%,rgba(66,133,244,.22),transparent 70%),
+  radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/16px 16px}
+.section::after{content:"";position:absolute;width:190px;height:190px;right:-70px;bottom:-70px;z-index:-1;border-radius:50%;
+  border:26px solid rgba(217,101,112,.08);box-shadow:inset 0 0 0 1px rgba(217,101,112,.45)}
+.section-title{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.rate-chip{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px;padding:12px 18px;border-radius:30px;
+  background:rgba(255,255,255,.04);border:1px dashed rgba(36,193,224,.6);font-weight:700;font-size:14px}
+.rate-chip b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-family:'Bricolage Grotesque',sans-serif;font-size:18px}
+.input-box label{color:var(--cyan);font-weight:600;font-size:12px}
+.input-box input,.input-box select{border-radius:25px}
+.input-box select option{background:#10141f;color:#fff}
+.input-box input:focus,.input-box select:focus{border-color:var(--blue);background:rgba(66,133,244,.1);box-shadow:0 0 0 3px rgba(66,133,244,.28)}
+.main-btn{background:var(--grad);background-size:200% 100%;box-shadow:0 8px 22px rgba(66,133,244,.35)}
+.main-btn:hover{background-position:100% 0}
+#fareResultBox{position:relative;background:rgba(255,255,255,.04);border:1px dashed rgba(155,114,203,.7);border-radius:22px}
+#fareAmountDisplay{font-family:'Bricolage Grotesque',sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:32px!important}
+.back-link{color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -149,6 +188,7 @@ body {
 <section class="section">
     <h2 class="section-title">🧮 Cab Fare Calculator</h2>
     <p class="section-subtitle">Calculate fare for your trip & book instantly.</p>
+    <div class="rate-chip"><span>🚘 Toyota Taisor</span></div>
 
     <div class="input-box">
         <label>📍 Pickup Location</label>
@@ -179,15 +219,16 @@ body {
     <div id="fareResultBox">
         <div style="font-size:14px;color:#ddd;" id="tripTypeDisplay">-</div>
         <div style="font-size:14px;color:#ddd;margin-top:4px;" id="routeDisplay">-</div>
+        <div style="font-size:14px;color:#ddd;margin-top:4px;">🚘 <b>Toyota Taisor</b> • ₹18 per KM</div>
         <div style="font-size:14px;color:#ddd;margin-top:6px;">Estimated Total Fare:</div>
         <div id="fareAmountDisplay" style="font-size:26px;font-weight:bold;color:#00c6ff;margin-top:5px;">₹0</div>
         
         <!-- Professional Note in English and Kannada -->
         <div style="font-size:11px;color:#ffd700;margin-top:12px;line-height:1.4;text-align:left;">
-            <b>*Please note:</b> The fare displayed above is an estimate for reference purposes only and may vary based on actual trip conditions. Please call us for more details.<br>
-            <span style="font-size:10.5px;color:#bbb;">(ದಯವಿಟ್ಟು ಗಮನಿಸಿ: ಮೇಲೆ ತೋರಿಸಿರುವ ಬೆಲೆಯು ಕೇವಲ ಅಂದಾಜಿಗೆ ಮಾತ್ರ ಆಗಿದ್ದು, ವಾಸ್ತವಿಕ ಪರಿಸ್ಥಿತಿಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗಬಹುದು. ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ ಕರೆ ಮಾಡಿ.)</span>
+            <b>*Please note:</b> This fare is for <b>Toyota Taisor only</b> and is shown <b>only for customer reference</b>. The exact final price may vary (fall/rise) based on actual distance, route and trip conditions. Please call us to confirm the perfect price.<br>
+            <span style="font-size:10.5px;color:#bbb;">(ದಯವಿಟ್ಟು ಗಮನಿಸಿ: ಈ ಬೆಲೆ ಟೊಯೋಟಾ ಟೈಸರ್ ವಾಹನಕ್ಕೆ ಮಾತ್ರ ಅನ್ವಯ. ಇದು ಗ್ರಾಹಕರ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ; ನಿಖರವಾದ ಅಂತಿಮ ಬೆಲೆ ವಾಸ್ತವಿಕ ಪರಿಸ್ಥಿತಿಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗಬಹುದು. ಖಚಿತ ಬೆಲೆಗಾಗಿ ಕರೆ ಮಾಡಿ.)</span>
         </div>
-        <div style="font-size:11px;color:#aaa;margin-top:8px;text-align:left;">*Toll and parking charges extra as per actuals.</div>
+        <div style="font-size:11px;color:#aaa;margin-top:8px;text-align:left;"></div>
 
         <!-- Call Button -->
         <a href="tel:+916362635718" class="call-btn" id="callBtn">
@@ -220,7 +261,7 @@ function calculateFare() {
     var drop = document.getElementById("calcDrop").value.trim();
     var tripType = document.getElementById("calcTripType").value;
     var km = parseFloat(document.getElementById("calcKm").value);
-    var ratePerKm = 15; 
+    var ratePerKm = 18; // Toyota Taisor only 
 
     var resultBox = document.getElementById("fareResultBox");
     var display = document.getElementById("fareAmountDisplay");
@@ -260,8 +301,9 @@ function bookViaCalculatorWhatsApp() {
 📍 Pickup: ${pickup}
 🏁 Drop: ${drop}
 🔄 Trip Type: ${tripType}
+🚘 Vehicle: Toyota Taisor 
 🛣️ Distance: ${km} KM
-💰 Estimated Fare: ₹${finalCalculatedFare.toFixed(2)}
+💰 Estimated Fare: ₹${finalCalculatedFare.toFixed(2)} (approx, for reference only)
 ━━━━━━━━━━━━━━━━━━
 Your Journey, Our Responsibility`;
 
