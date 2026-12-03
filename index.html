@@ -4691,7 +4691,7 @@ function book(){
 
     var estimateText = window.sdtLastEstimate ? `💰 Estimated Fare: ₹${window.sdtLastEstimate.fare} (${window.sdtLastEstimate.km} km)\n` : "";
     var msg = `🚖 SHREE DEVI TRAVELS MANIPAL
-━━━━━━━━━━━━━━━━━━
+------------------
 🚗 NEW BOOKING REQUEST (Verified Customer)
 
 👤 Customer: ${name}
@@ -4704,11 +4704,11 @@ function book(){
 👥 Passengers: ${persons}
 🚘 Vehicle: ${vehicle}${referralText}
 ${estimateText}📝 Special Request: ${special || "None"}
-━━━━━━━━━━━━━━━━━━
+------------------
 Your Journey, Our Responsibility`;
 
     // Open WhatsApp
-    window.open("https://wa.me/916362635718?text=" + encodeURIComponent(msg), "_blank");
+    window.open(sdtWaUrl(msg), "_blank");
 
     // Redirect to history page directly after booking
     setTimeout(function(){
@@ -4757,9 +4757,14 @@ function sdtSendBookingEmail(b, special){
     }catch(e){ console.warn("Booking email error", e); }
 }
 
+/* WhatsApp link builder: api.whatsapp.com keeps emojis intact better than wa.me redirects */
+function sdtWaUrl(text){
+    return "https://api.whatsapp.com/send?phone=916362635718&text=" + encodeURIComponent(text);
+}
+
 /* ENQUIRIES (Tour / Corporate) */
 function sdtWhatsApp(text){
-    window.open("https://wa.me/916362635718?text=" + encodeURIComponent(text), "_blank");
+    window.open(sdtWaUrl(text), "_blank");
 }
 function sdtVal(id){
     var el = document.getElementById(id);
