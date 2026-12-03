@@ -4683,6 +4683,9 @@ function book(){
     localStorage.setItem("shreeDeviBookings", JSON.stringify(history));
     localStorage.setItem("bookings", JSON.stringify(history));
 
+    // Auto email to owner (silent, does not block booking)
+    sdtSendBookingEmail(bookingItem, special);
+
     var roundTripText = (tripType === "Round Trip") ? `\n📅 Return Date: ${returnDate}\n⏰ Return Time: ${returnTime || "Flexible"}` : "";
     var referralText = validRefCode ? `\n🎁 Referral Code: ${validRefCode} (Verified 5% OFF!)` : "";
 
@@ -4711,6 +4714,47 @@ Your Journey, Our Responsibility`;
     setTimeout(function(){
         window.location.href = "history.html";
     }, 1000);
+}
+
+
+/* ===== AUTO BOOKING EMAIL (Web3Forms) =====
+   1. Go to https://web3forms.com , enter shreedevitravelsofficial@gmail.com
+   2. They mail you an Access Key. Paste it below.
+   Every booking will then be emailed to that address automatically. */
+var SDT_EMAIL_KEY = "af0e9c6f-ee37-4877-9299-98569890a8b6";
+
+function sdtSendBookingEmail(b, special){
+    try{
+        if(!SDT_EMAIL_KEY || SDT_EMAIL_KEY.indexOf("PASTE_") === 0) return;
+        var est = window.sdtLastEstimate ? ("Rs " + window.sdtLastEstimate.fare + " (" + window.sdtLastEstimate.km + " km)") : "N/A";
+        var data = {
+            access_key: SDT_EMAIL_KEY,
+            subject: "New Booking " + b.id + " - " + b.name + " (" + b.pickup + " to " + b.drop + ")",
+            from_name: "Shree Devi Travels Website",
+            "Booking ID": b.id,
+            "Customer Name": b.name,
+            "Phone": b.phone,
+            "Pickup": b.pickup,
+            "Drop": b.drop,
+            "Travel Date": b.date,
+            "Pickup Time": b.time,
+            "Trip Type": b.tripType,
+            "Return Date": b.returnDate,
+            "Return Time": b.returnTime,
+            "Passengers": b.persons,
+            "Vehicle": b.vehicle,
+            "Referral / Discount": b.discount,
+            "Estimated Fare": est,
+            "Special Request": special || "None",
+            "Booked At": b.bookedAt
+        };
+        fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(data),
+            keepalive: true   // keeps working even though the page redirects to history.html
+        }).catch(function(e){ console.warn("Booking email failed", e); });
+    }catch(e){ console.warn("Booking email error", e); }
 }
 
 /* ENQUIRIES (Tour / Corporate) */
