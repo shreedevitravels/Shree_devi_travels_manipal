@@ -372,12 +372,6 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:1
 
 <div class="bg-glow"></div>
 
-<!-- Background Audio (Autoplay handling) -->
-<iframe src="music.mp3" allow="autoplay" style="display:none"></iframe>
-<audio id="bgmusic" loop autoplay playsinline>
-    <source src="music.mp3" type="audio/mpeg">
-</audio>
-
 <!-- TOP NAVBAR -->
 <div class="nav-header">
     <a href="index.html" class="nav-back"><i class="fa-solid fa-arrow-left"></i> Home</a>
@@ -528,21 +522,6 @@ function repeatBooking(i){
 Your Journey, Our Responsibility`;
 
     window.open("https://wa.me/916362635718?text=" + encodeURIComponent(msg), "_blank");
-}
-
-const bgmusic = document.getElementById("bgmusic");
-if(bgmusic){
-    bgmusic.volume = 0.00;
-    document.addEventListener("DOMContentLoaded", function(){
-        let playPromise = bgmusic.play();
-        if(playPromise !== undefined){
-            playPromise.catch(() => {
-                document.body.addEventListener("click", function(){
-                    bgmusic.play();
-                }, { once:true });
-            });
-        }
-    });
 }
 
 renderBookings();
