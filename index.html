@@ -4245,6 +4245,59 @@ function saveProfileChanges(){
     showPopup("✅ Updated", "Profile details updated successfully!");
 }
 
+/* ===== AUTO EMAIL TO OWNER ON REGISTER / LOGIN (uses the same Web3Forms key as bookings) ===== */
+function sdtNotifyOwner(kind, user, oncePerDay){
+    try{
+        if(typeof SDT_EMAIL_KEY === "undefined" || !SDT_EMAIL_KEY || SDT_EMAIL_KEY.indexOf("PASTE_") === 0) return;
+        if(oncePerDay){
+            var today = new Date().toISOString().slice(0, 10);
+            var k = "sdtm_login_notified_" + user.phone;
+            if(localStorage.getItem(k) === today) return;
+            localStorage.setItem(k, today);
+        }
+        fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+                access_key: SDT_EMAIL_KEY,
+                subject: kind + ": " + user.name + " (" + user.phone + ")",
+                from_name: "Shree Devi Travels Website",
+                "Event": kind,
+                "Customer Name": user.name,
+                "Phone": user.phone,
+                "Email": user.email || "N/A",
+                "Time": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
+            }),
+            keepalive: true
+        }).catch(function(e){ console.warn("Owner notification failed", e); });
+    }catch(e){ console.warn("Owner notification error", e); }
+}
+
+/* ===== WELCOME EMAIL TO CUSTOMER (EmailJS free plan) =====
+   Fill these 3 values after creating a free account at emailjs.com. Empty = feature is off. */
+var SDT_EMAILJS = { publicKey: "", serviceId: "", templateId: "" };
+
+function sdtSendWelcomeEmail(user){
+    try{
+        if(!user || !user.email || !SDT_EMAILJS.publicKey || !SDT_EMAILJS.serviceId || !SDT_EMAILJS.templateId) return;
+        var params = {
+            to_email: user.email,
+            to_name: user.name,
+            referral_code: (typeof getUserReferralCode === "function") ? getUserReferralCode(user.phone) : ""
+        };
+        function send(){
+            window.emailjs.init({ publicKey: SDT_EMAILJS.publicKey });
+            window.emailjs.send(SDT_EMAILJS.serviceId, SDT_EMAILJS.templateId, params)
+                .catch(function(e){ console.warn("Welcome email failed", e); });
+        }
+        if(window.emailjs){ send(); return; }
+        var sc = document.createElement("script");
+        sc.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js";
+        sc.onload = send;
+        document.head.appendChild(sc);
+    }catch(e){ console.warn("Welcome email error", e); }
+}
+
 function handleSignup(){
     var name = document.getElementById("regName").value.trim();
     var phone = document.getElementById("regPhone").value.trim();
@@ -4274,6 +4327,8 @@ function handleSignup(){
     localStorage.setItem("sdtm_registered_users", JSON.stringify(users));
     localStorage.setItem("sdtm_customer_user", JSON.stringify(newUser));
 
+    sdtNotifyOwner("New Customer Registered", newUser, false);
+    sdtSendWelcomeEmail(newUser);
     fillBookingFields();
     openProfileModal();
     showPopup("🎉 Welcome!", "Registration Successful! Your Referral Code is " + getUserReferralCode(phone));
@@ -4293,6 +4348,7 @@ function handleLogin(){
 
     if(user){
         localStorage.setItem("sdtm_customer_user", JSON.stringify(user));
+        sdtNotifyOwner("Customer Login", user, true);
         fillBookingFields();
         openProfileModal();
         showPopup("👋 Welcome Back", "Logged in successfully as " + user.name);
@@ -5011,6 +5067,14 @@ document.addEventListener("DOMContentLoaded", function(){
         }, 4000);
     }
 });
+</script>
+<script>
+/* Loading screen safety: always close it, even if the PC has "reduce motion / animations off" enabled */
+(function(){
+    function hideSplash(){ var s = document.getElementById("splash"); if(s){ s.style.display = "none"; } }
+    setTimeout(hideSplash, 5200);
+    window.addEventListener("load", function(){ setTimeout(hideSplash, 5200); });
+})();
 </script>
 </body>
 </html>
