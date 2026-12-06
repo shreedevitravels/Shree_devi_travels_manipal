@@ -335,7 +335,7 @@ justify-content:center;
 align-items:center;
 z-index:999999;
 animation:splashHide 1s ease forwards;
-animation-delay:4s;
+animation-delay:6.5s;
 }
 
 @keyframes splashHide{
@@ -2570,13 +2570,13 @@ header{
 @media (prefers-reduced-motion:reduce){header{animation:heroGradientShift 5s linear infinite !important}}
 /* PROFESSIONAL SPLASH */
 #splash{background:radial-gradient(ellipse at 50% 35%,#13233d 0%,#080d18 60%,#04060b 100%) !important;gap:0}
-#splash .sp-logo-wrap{width:128px;height:128px;border-radius:30px;background:#fff;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);animation:spRise .9s cubic-bezier(.2,.8,.2,1) both}
+#splash .sp-logo-wrap{width:128px;height:128px;border-radius:30px;background:#fff;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);animation:spRise 1.3s cubic-bezier(.2,.8,.2,1) both}
 #splash .sp-logo-wrap img{width:100%;height:100%;object-fit:contain;border-radius:20px;display:block}
-#splash .sp-name{margin-top:26px;color:#fff;font-weight:800;font-size:22px;letter-spacing:3px;animation:spRise .9s .2s cubic-bezier(.2,.8,.2,1) both}
-#splash .sp-city{margin-top:6px;font-weight:700;font-size:13px;letter-spacing:8px;padding-left:8px;background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:spRise .9s .3s cubic-bezier(.2,.8,.2,1) both}
-#splash .sp-tag{margin-top:18px;color:#fbbf24;font-size:14px;font-style:italic;font-weight:500;animation:spRise .9s .45s cubic-bezier(.2,.8,.2,1) both}
+#splash .sp-name{margin-top:26px;color:#fff;font-weight:800;font-size:22px;letter-spacing:3px;animation:spRise 1.3s .3s cubic-bezier(.2,.8,.2,1) both}
+#splash .sp-city{margin-top:6px;font-weight:700;font-size:13px;letter-spacing:8px;padding-left:8px;background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:spRise 1.3s .5s cubic-bezier(.2,.8,.2,1) both}
+#splash .sp-tag{margin-top:18px;color:#fbbf24;font-size:14px;font-style:italic;font-weight:500;animation:spRise 1.3s .8s cubic-bezier(.2,.8,.2,1) both}
 #splash .sp-bar{margin-top:34px;width:150px;height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
-#splash .sp-bar span{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570);animation:spLoad 4s ease-in-out both}
+#splash .sp-bar span{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570);animation:spLoad 6.5s ease-in-out both}
 @keyframes spRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes spLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* Tempo Traveller photo zoomed out (full vehicle visible) */
@@ -5072,8 +5072,8 @@ document.addEventListener("DOMContentLoaded", function(){
 /* Loading screen safety: always close it, even if the PC has "reduce motion / animations off" enabled */
 (function(){
     function hideSplash(){ var s = document.getElementById("splash"); if(s){ s.style.display = "none"; } }
-    setTimeout(hideSplash, 5200);
-    window.addEventListener("load", function(){ setTimeout(hideSplash, 5200); });
+    setTimeout(hideSplash, 7700);
+    window.addEventListener("load", function(){ setTimeout(hideSplash, 7700); });
 })();
 </script>
 </body>
