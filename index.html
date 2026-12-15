@@ -2568,6 +2568,42 @@ header{
 }
 /* keep the hero colour loop running even when the phone has reduce-motion / battery saver on */
 @media (prefers-reduced-motion:reduce){header{animation:heroGradientShift 5s linear infinite !important}}
+/* NEW YEAR COUNTDOWN (professional card with running gradient light) */
+@property --ny-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+#nyBanner{display:none;width:calc(100% - 32px);max-width:var(--wrap,1100px);margin:16px auto 0;padding:22px 16px 20px;text-align:center;border-radius:24px;position:relative;overflow:hidden;isolation:isolate;
+ background-color:rgba(11,17,24,.72);
+ background-image:linear-gradient(240deg,rgba(36,193,224,.38),rgba(52,168,83,.34),rgba(66,133,244,.38),rgba(155,114,203,.38),rgba(217,101,112,.38),rgba(36,193,224,.38));
+ background-size:500% 100%;background-repeat:repeat-x;animation:nyBg 7s linear infinite;
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+@keyframes nyBg{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+#nyBanner::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;z-index:-1;pointer-events:none;
+ background:conic-gradient(from var(--ny-a),rgba(66,133,244,0) 0deg,#4285f4 60deg,#9b72cb 120deg,#d96570 180deg,#fbbf24 240deg,rgba(251,191,36,0) 300deg,rgba(66,133,244,0) 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:nySpin 4s linear infinite;filter:drop-shadow(0 0 6px rgba(155,114,203,.7))}
+#nyBanner::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;z-index:-1;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-18deg);animation:nySweep 5s ease-in-out infinite}
+@keyframes nySpin{to{--ny-a:360deg}}
+@keyframes nySweep{0%{left:-45%}60%,100%{left:120%}}
+#nyBanner .ny-ring{position:absolute;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:-1;
+ -webkit-mask-image:repeating-radial-gradient(circle at center,transparent 0 22px,#000 22px 25px),radial-gradient(circle at center,#000 35%,transparent 72%);
+ mask-image:repeating-radial-gradient(circle at center,transparent 0 22px,#000 22px 25px),radial-gradient(circle at center,#000 35%,transparent 72%);
+ -webkit-mask-composite:source-in;mask-composite:intersect;animation:nyHue 6s linear infinite !important}
+#nyBanner .ny-ring.a{top:-160px;left:-160px;background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)}
+#nyBanner .ny-ring.b{bottom:-160px;right:-160px;background:linear-gradient(315deg,#24c1e0,#9b72cb,#d96570)}
+@keyframes nyHue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+#nyBanner .ny-title{font-weight:700;font-size:12px;letter-spacing:4px;color:#94a3b8;margin-bottom:14px;text-transform:uppercase}
+#nyBanner .ny-cap{margin-top:12px;font-size:12px;letter-spacing:2px;color:#94a3b8;text-transform:uppercase;min-height:0}
+#nyBanner .ny-grid{display:flex;justify-content:center;gap:10px}
+#nyBanner .ny-box{min-width:68px;padding:12px 6px 9px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12)}
+#nyBanner .ny-box b{display:block;font-size:28px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
+#nyBanner .ny-box span{display:block;margin-top:4px;font-size:10px;color:#94a3b8;letter-spacing:1.5px}
+#nyBanner .ny-happy{display:none;padding:6px 0}
+#nyBanner .ny-happy h2{position:relative;z-index:1;margin:0 0 8px;font-size:clamp(19px,5.3vw,38px);white-space:nowrap;font-weight:800;background:linear-gradient(90deg,#fbbf24,#ff6b6b,#a78bfa,#38bdf8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#nyBanner .ny-happy p{position:relative;z-index:1;margin:0;color:#cbd5e1;font-size:14px;line-height:1.5}
+#nyBanner .ny-spark{position:absolute;top:-20px;font-size:18px;animation:nyFall linear infinite;pointer-events:none;opacity:.45;z-index:-1}
+@keyframes nyFall{to{transform:translateY(190px) rotate(360deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#nyBanner{animation:nyBg 7s linear infinite !important}#nyBanner::before{animation:nySpin 4s linear infinite !important}#nyBanner::after{animation:nySweep 5s ease-in-out infinite !important}}
+@media (max-width:400px){#nyBanner .ny-box{min-width:58px}#nyBanner .ny-box b{font-size:23px}}
 /* PROFESSIONAL SPLASH */
 #splash{background:radial-gradient(ellipse at 50% 35%,#13233d 0%,#080d18 60%,#04060b 100%) !important;gap:0}
 #splash .sp-logo-wrap{width:128px;height:128px;border-radius:30px;background:#fff;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);animation:spRise 1.3s cubic-bezier(.2,.8,.2,1) both}
@@ -2696,6 +2732,25 @@ header::after{
 </div>
 
 <!-- HEADER -->
+<!-- 🎆 NEW YEAR COUNTDOWN -->
+<section id="nyBanner" aria-live="polite">
+    <div class="ny-ring a"></div>
+    <div class="ny-ring b"></div>
+    <div id="nyCount">
+        <div class="ny-grid">
+            <div class="ny-box"><b id="nyD">0</b><span data-key="nyDays">DAYS</span></div>
+            <div class="ny-box"><b id="nyH">0</b><span data-key="nyHours">HOURS</span></div>
+            <div class="ny-box"><b id="nyM">0</b><span data-key="nyMins">MIN</span></div>
+            <div class="ny-box"><b id="nyS">0</b><span data-key="nySecs">SEC</span></div>
+        </div>
+        <div class="ny-cap" id="nyCap"></div>
+    </div>
+    <div class="ny-happy" id="nyHappy">
+        <h2 id="nyHappyTitle">🎉 Happy New Year! 🎉</h2>
+        <p id="nyWishLine" data-key="nyWish">Wishing you safe journeys and happy travels. - Shree Devi Travels Manipal</p>
+    </div>
+</section>
+
 <header id="home">
     <img src="logo.png" alt="SHREE DEVI TRAVELS MANIPAL Logo">
     <h1>SHREE DEVI TRAVELS MANIPAL</h1>
@@ -2703,7 +2758,7 @@ header::after{
 
     <div class="contact-box">
         <p>
-            📞 <a href="tel:6362635718">+91 63626 35718</a> &nbsp; | &nbsp; <a href="tel:7019849902">+91 70198 49902</a>
+            📞 <a href="tel:6362635718">+91 63626 35718</a>
         </p>
         <p>
             📧 <a href="mailto:shreedevitravelsofficial@gmail.com">shreedevitravelsofficial@gmail.com</a>
@@ -2719,6 +2774,7 @@ header::after{
         <a class="quick-book" href="#booking"><span data-key="btnBookRide">🚗 Book Your Ride</span></a>
     </div>
 </header>
+
 
 <!-- BANNER -->
 <div class="ad-banner">
@@ -3347,7 +3403,6 @@ header::after{
             <div class="icon">📞</div>
             <h3 data-key="contactCall">Call</h3>
             <a href="tel:6362635718">+91 63626 35718</a><br><br>
-            <a href="tel:7019849902">+91 70198 49902</a><br><br>
             <a href="#faq" data-key="contactFaq">❓ Frequently Asked Questions</a>
         </div>
 
@@ -3578,6 +3633,7 @@ header::after{
 /* 🌐 MULTILINGUAL DICTIONARY (English & Kannada) */
 var translations = {
     en: {
+        nyDays: "DAYS", nyHours: "HOURS", nyMins: "MIN", nySecs: "SEC", nyWish: "Wishing you safe journeys and happy travels. - Shree Devi Travels Manipal",
         btnCabService: "🌐 24/7 Cab Service",
         fareNote: "⚠️ This is only an approximate estimate. The actual fare may be slightly less or more. Final fare is confirmed on WhatsApp (tolls &amp; parking extra).",
         pkgTitle: "🏞️ Tour Packages", pkgSub: "Ready-made trips from Manipal & Udupi. Tap Enquire for the best quote.", pkgBtn: "Enquire",
@@ -3696,6 +3752,7 @@ var translations = {
         menuProfile: "👤 Profile", menuCoupon: "🎟️ Coupon Center", menuQuotation: "💰 Quotation", menuHistory: "📄 Booking History", menuNews: "📰 News", menuAdmin: "🔐 Admin", menuCall: "📞 Call", btnBookNow: "Book Now", btnRouteBook: "Book"
     },
     kn: {
+        nyDays: "ದಿನ", nyHours: "ಗಂಟೆ", nyMins: "ನಿಮಿಷ", nySecs: "ಸೆಕೆಂಡ್", nyWish: "ನಿಮ್ಮ ಪ್ರಯಾಣ ಸುರಕ್ಷಿತ ಮತ್ತು ಸಂತೋಷಕರವಾಗಿರಲಿ. - ಶ್ರೀ ದೇವಿ ಟ್ರಾವೆಲ್ಸ್ ಮಣಿಪಾಲ",
         btnCabService: "🌐 24/7 ಕ್ಯಾಬ್ ಸೇವೆ",
         fareNote: "⚠️ ಇದು ಕೇವಲ ಅಂದಾಜು ದರ. ನಿಜವಾದ ದರ ಸ್ವಲ್ಪ ಕಡಿಮೆ ಅಥವಾ ಜಾಸ್ತಿ ಆಗಬಹುದು. ಅಂತಿಮ ದರವನ್ನು WhatsApp ನಲ್ಲಿ ಖಚಿತಪಡಿಸಲಾಗುತ್ತದೆ (ಟೋಲ್ ಮತ್ತು ಪಾರ್ಕಿಂಗ್ ಹೆಚ್ಚುವರಿ).",
         pkgTitle: "🏞️ ಪ್ರವಾಸ ಪ್ಯಾಕೇಜ್‌ಗಳು", pkgSub: "ಮಣಿಪಾಲ ಮತ್ತು ಉಡುಪಿಯಿಂದ ಸಿದ್ಧ ಪ್ರವಾಸಗಳು. ಉತ್ತಮ ದರಕ್ಕಾಗಿ ವಿಚಾರಿಸಿ ಒತ್ತಿ.", pkgBtn: "ವಿಚಾರಿಸಿ",
@@ -4384,7 +4441,7 @@ var botKnowledge = [
     },
     {
         keys: ["contact", "phone", "number", "call", "mobile", "help", "support", "ನಂಬರ್", "ಫೋನ್", "ಕರೆ", "ಸಂಪರ್ಕ"],
-        reply: "📞 ಸಂಪರ್ಕ ವಿವರಗಳು:\n• Phone 1: +91 63626 35718\n• Phone 2: +91 70198 49902\n• WhatsApp: +91 63626 35718\n• Email: shreedevitravelsofficial@gmail.com\n• Instagram: @shree_devitravels_manipal"
+        reply: "📞 ಸಂಪರ್ಕ ವಿವರಗಳು:\n• Phone: +91 63626 35718\n• WhatsApp: +91 63626 35718\n• Email: shreedevitravelsofficial@gmail.com\n• Instagram: @shree_devitravels_manipal"
     },
     {
         keys: ["book", "booking", "reserve", "how to book", "ಬುಕ್", "ಬುಕಿಂಗ್"],
@@ -5074,6 +5131,108 @@ document.addEventListener("DOMContentLoaded", function(){
     function hideSplash(){ var s = document.getElementById("splash"); if(s){ s.style.display = "none"; } }
     setTimeout(hideSplash, 7700);
     window.addEventListener("load", function(){ setTimeout(hideSplash, 7700); });
+})();
+</script>
+<script>
+/* FESTIVAL / FUNCTION CARD (India time). Shows a countdown before an event and a greeting on the day.
+   To add an event: copy a line in SDT_EVENTS_DATED (one-off date) or SDT_EVENTS_FIXED (same date every year).
+   before = days the countdown is shown ahead, after = extra days the greeting stays after the event day. */
+(function(){
+    var IST = 19800000;
+    var SDT_EVENTS_FIXED = [
+        { md: "01-01", label: "", en: "Happy New Year {y}!", kn: "ಹೊಸ ವರ್ಷದ ಶುಭಾಶಯಗಳು {y}!", before: 31, after: 4 },
+        { md: "01-26", label: "Republic Day", en: "Happy Republic Day!", kn: "ಗಣರಾಜ್ಯೋತ್ಸವದ ಶುಭಾಶಯಗಳು!", before: 10, after: 0 },
+        { md: "08-15", label: "Independence Day", en: "Happy Independence Day!", kn: "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆಯ ಶುಭಾಶಯಗಳು!", before: 10, after: 0 },
+        { md: "11-01", label: "Kannada Rajyotsava", en: "Kannada Rajyotsava Shubhashayagalu!", kn: "ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವದ ಶುಭಾಶಯಗಳು!", before: 10, after: 0 },
+        { md: "12-25", label: "Christmas", en: "Merry Christmas!", kn: "ಕ್ರಿಸ್‌ಮಸ್ ಶುಭಾಶಯಗಳು!", before: 10, after: 0 }
+    ];
+    /* Dates that change every year (Karnataka dates). Please verify with your local panchang and add next year's dates. */
+    var SDT_EVENTS_DATED = [
+        { date: "2027-01-15", label: "Makara Sankranti", en: "Happy Makara Sankranti!", kn: "ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು!", before: 10, after: 0 },
+        { date: "2027-03-06", label: "Maha Shivaratri", en: "Happy Maha Shivaratri!", kn: "ಮಹಾ ಶಿವರಾತ್ರಿಯ ಶುಭಾಶಯಗಳು!", before: 10, after: 0 },
+        { date: "2027-04-07", label: "Ugadi", en: "Happy Ugadi!", kn: "ಯುಗಾದಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು!", before: 10, after: 0 },
+        { date: "2027-09-04", label: "Ganesh Chaturthi", en: "Happy Ganesh Chaturthi!", kn: "ಗಣೇಶ ಚತುರ್ಥಿಯ ಶುಭಾಶಯಗಳು!", before: 10, after: 0 },
+        { date: "2027-10-10", label: "Dasara", en: "Happy Dasara!", kn: "ದಸರಾ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು!", before: 10, after: 0 },
+        { date: "2027-10-30", label: "Deepavali", en: "Happy Deepavali!", kn: "ದೀಪಾವಳಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು!", before: 10, after: 1 }
+    ];
+
+    var banner = document.getElementById("nyBanner");
+    if(!banner) return;
+    var sparkMade = false;
+    function pad(n){ return n < 10 ? "0" + n : "" + n; }
+
+    function addSparks(){
+        if(sparkMade) return; sparkMade = true;
+        var icons = ["🎉","🎊","✨","🎆","🥳"];
+        for(var i = 0; i < 14; i++){
+            var el = document.createElement("span");
+            el.className = "ny-spark";
+            el.textContent = icons[i % icons.length];
+            el.style.left = (Math.random() * 94) + "%";
+            el.style.animationDuration = (3 + Math.random() * 3) + "s";
+            el.style.animationDelay = (Math.random() * 4) + "s";
+            banner.appendChild(el);
+        }
+    }
+    function removeSparks(){
+        if(!sparkMade) return; sparkMade = false;
+        banner.querySelectorAll(".ny-spark").forEach(function(e){ e.remove(); });
+    }
+
+    function buildEvents(year){
+        var list = [];
+        for(var y = year - 1; y <= year + 1; y++){
+            SDT_EVENTS_FIXED.forEach(function(e){
+                var p = e.md.split("-");
+                list.push({ start: Date.UTC(y, +p[0] - 1, +p[1]) - IST, y: y, e: e });
+            });
+        }
+        SDT_EVENTS_DATED.forEach(function(e){
+            var p = e.date.split("-");
+            list.push({ start: Date.UTC(+p[0], +p[1] - 1, +p[2]) - IST, y: +p[0], e: e });
+        });
+        return list;
+    }
+
+    function pickEvent(now){
+        var DAY = 86400000, list = buildEvents(new Date(now + IST).getUTCFullYear()), happy = null, soon = null;
+        list.forEach(function(it){
+            var e = it.e;
+            if(now >= it.start && now < it.start + (e.after + 1) * DAY){
+                if(!happy || it.start > happy.start) happy = it;
+            } else if(now < it.start && it.start - now <= e.before * DAY){
+                if(!soon || it.start < soon.start) soon = it;
+            }
+        });
+        return happy ? { mode: "happy", it: happy } : (soon ? { mode: "count", it: soon } : null);
+    }
+
+    function tick(){
+        var now = Date.now();
+        var count = document.getElementById("nyCount"), happy = document.getElementById("nyHappy");
+        var kn = (localStorage.getItem("sdtm_selected_lang") || "en") === "kn";
+        var pick = pickEvent(now);
+        if(!pick){ banner.style.display = "none"; removeSparks(); return; }
+
+        var e = pick.it.e, text = (kn ? e.kn : e.en).replace("{y}", pick.it.y);
+        banner.style.display = "block";
+        if(pick.mode === "happy"){
+            count.style.display = "none"; happy.style.display = "block";
+            document.getElementById("nyHappyTitle").textContent = "🎉 " + text + " 🎉";
+            addSparks();
+        } else {
+            var left = Math.max(0, pick.it.start - now);
+            count.style.display = "block"; happy.style.display = "none";
+            removeSparks();
+            document.getElementById("nyCap").textContent = e.label || "";
+            document.getElementById("nyD").textContent = Math.floor(left / 86400000);
+            document.getElementById("nyH").textContent = pad(Math.floor(left % 86400000 / 3600000));
+            document.getElementById("nyM").textContent = pad(Math.floor(left % 3600000 / 60000));
+            document.getElementById("nyS").textContent = pad(Math.floor(left % 60000 / 1000));
+        }
+    }
+    tick();
+    setInterval(tick, 1000);
 })();
 </script>
 </body>
