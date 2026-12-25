@@ -96,23 +96,21 @@ body {
     filter: brightness(1.1);
 }
 
-/* Fixed Result Box with box-sizing */
 #fareResultBox {
-    display: none; 
+    display: none;
     margin-top: 20px;
     padding: 20px 15px;
     background: rgba(0,198,255,0.1);
     border: 1px solid #00c6ff;
     border-radius: 18px;
     text-align: center;
-    box-sizing: border-box; /* Ensures padding stays inside the box width/height */
+    box-sizing: border-box;
 }
 
 #fareResultBox.show {
-    display: block; 
+    display: block;
 }
 
-/* Professional Toast Popup Style */
 #toastPopup {
     position: fixed;
     top: -60px;
@@ -143,7 +141,6 @@ body {
     font-weight: bold;
 }
 
-/* ---------- Matching design (same as Coupon / History) ---------- */
 :root{--blue:#4285f4;--purple:#9b72cb;--pink:#d96570;--cyan:#24c1e0;--grad:linear-gradient(90deg,#4285f4,#9b72cb 50%,#d96570);--card:rgba(16,20,34,.72)}
 body{font-family:'Figtree','Segoe UI',Arial,sans-serif;overflow-x:hidden;min-height:100vh;
   background:radial-gradient(520px 460px at 100% 0%,rgba(155,114,203,.38),transparent 70%),
@@ -182,7 +179,6 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:1
 </head>
 <body>
 
-<!-- Professional Toast Popup Notification -->
 <div id="toastPopup">Please fill out all fields correctly!</div>
 
 <section class="section">
@@ -215,27 +211,22 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:1
 
     <button class="main-btn" onclick="calculateFare()">Calculate Fare ➔</button>
 
-    <!-- Result Box -->
     <div id="fareResultBox">
         <div style="font-size:14px;color:#ddd;" id="tripTypeDisplay">-</div>
         <div style="font-size:14px;color:#ddd;margin-top:4px;" id="routeDisplay">-</div>
-        <div style="font-size:14px;color:#ddd;margin-top:4px;">🚘 <b>Toyota Taisor</b> • ₹18 per KM</div>
+        <div style="font-size:14px;color:#ddd;margin-top:4px;">🚘 <b>Toyota Taisor</b></div>
         <div style="font-size:14px;color:#ddd;margin-top:6px;">Estimated Total Fare:</div>
         <div id="fareAmountDisplay" style="font-size:26px;font-weight:bold;color:#00c6ff;margin-top:5px;">₹0</div>
-        
-        <!-- Professional Note in English and Kannada -->
+
         <div style="font-size:11px;color:#ffd700;margin-top:12px;line-height:1.4;text-align:left;">
             <b>*Please note:</b> This fare is for <b>Toyota Taisor only</b> and is shown <b>only for customer reference</b>. The exact final price may vary (fall/rise) based on actual distance, route and trip conditions. Please call us to confirm the perfect price.<br>
             <span style="font-size:10.5px;color:#bbb;">(ದಯವಿಟ್ಟು ಗಮನಿಸಿ: ಈ ಬೆಲೆ ಟೊಯೋಟಾ ಟೈಸರ್ ವಾಹನಕ್ಕೆ ಮಾತ್ರ ಅನ್ವಯ. ಇದು ಗ್ರಾಹಕರ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ; ನಿಖರವಾದ ಅಂತಿಮ ಬೆಲೆ ವಾಸ್ತವಿಕ ಪರಿಸ್ಥಿತಿಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗಬಹುದು. ಖಚಿತ ಬೆಲೆಗಾಗಿ ಕರೆ ಮಾಡಿ.)</span>
         </div>
-        <div style="font-size:11px;color:#aaa;margin-top:8px;text-align:left;"></div>
 
-        <!-- Call Button -->
         <a href="tel:+916362635718" class="call-btn" id="callBtn">
             <i class="fa-solid fa-phone"></i> Call Us for Details 📞
         </a>
 
-        <!-- WhatsApp Booking Button -->
         <button class="whatsapp-book-btn" id="whatsappBtn" onclick="bookViaCalculatorWhatsApp()">
             <i class="fa-brands fa-whatsapp"></i> Book via WhatsApp 🚀
         </button>
@@ -261,7 +252,7 @@ function calculateFare() {
     var drop = document.getElementById("calcDrop").value.trim();
     var tripType = document.getElementById("calcTripType").value;
     var km = parseFloat(document.getElementById("calcKm").value);
-    var ratePerKm = 18; // Toyota Taisor only 
+    var ratePerKm = 18; // Internal only; never shown to customers
 
     var resultBox = document.getElementById("fareResultBox");
     var display = document.getElementById("fareAmountDisplay");
@@ -276,7 +267,7 @@ function calculateFare() {
 
     var effectiveKm = km;
     if (tripType === "Round Trip") {
-        effectiveKm = km * 2; 
+        effectiveKm = km * 2;
     }
 
     finalCalculatedFare = effectiveKm * ratePerKm;
@@ -284,7 +275,7 @@ function calculateFare() {
     tripTypeDisplay.innerHTML = `🔄 <b>${tripType}</b> (${effectiveKm} KM total)`;
     routeDisplay.innerHTML = `📍 <b>${pickup}</b> ➔ <b>${drop}</b>`;
     display.innerText = "₹ " + finalCalculatedFare.toFixed(2);
-    
+
     resultBox.classList.add("show");
 }
 
@@ -301,7 +292,7 @@ function bookViaCalculatorWhatsApp() {
 📍 Pickup: ${pickup}
 🏁 Drop: ${drop}
 🔄 Trip Type: ${tripType}
-🚘 Vehicle: Toyota Taisor 
+🚘 Vehicle: Toyota Taisor
 🛣️ Distance: ${km} KM
 💰 Estimated Fare: ₹${finalCalculatedFare.toFixed(2)} (approx, for reference only)
 ━━━━━━━━━━━━━━━━━━
